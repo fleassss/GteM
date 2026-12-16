@@ -1,455 +1,1293 @@
 <!DOCTYPE html>
 <html lang="tr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>8. Sınıf Matematik Soru Havuzu - Akıllı Tahta</title>
-    <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
-        body { background: #f0f2f5; display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
-        
-        header { background: #1e293b; color: white; padding: 15px 25px; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 4px 6px rgba(0,0,0,0.1); z-index: 10; }
-        header h1 { font-size: 1.3rem; }
-        
-        .toolbar { display: flex; gap: 10px; align-items: center; background: #334155; padding: 8px 15px; border-radius: 8px; }
-        .toolbar button { background: #475569; color: white; border: none; padding: 6px 12px; border-radius: 5px; cursor: pointer; font-size: 0.9rem; display: flex; align-items: center; gap: 5px; transition: 0.2s; }
-        .toolbar button:hover, .toolbar button.active { background: #3b82f6; }
-        .toolbar input[type="color"] { border: none; width: 30px; height: 30px; cursor: pointer; background: none; }
-        
-        .main-container { display: flex; flex: 1; position: relative; overflow: hidden; }
-        
-        .question-area { flex: 1; padding: 30px; display: flex; flex-direction: column; gap: 25px; background: white; position: relative; z-index: 1; overflow-y: auto; }
-        
-        .question-card { max-width: 800px; margin: 0 auto; width: 100%; background: #fff; border: 1px solid #cbd5e1; border-radius: 10px; padding: 20px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-        .q-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; }
-        .q-number { font-size: 1.2rem; font-weight: bold; color: #1e293b; }
-        .q-text { font-size: 1.15rem; color: #334155; line-height: 1.5; margin-bottom: 15px; font-weight: 500; }
-        
-        .options { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; }
-        .option { background: #f8fafc; border: 2px solid #cbd5e1; padding: 10px 15px; border-radius: 6px; font-size: 1rem; color: #1e293b; font-weight: 500; }
-        
-        .answer-box { background: #fef08a; border: 1px solid #facc15; padding: 12px; border-radius: 6px; display: none; font-size: 1rem; color: #854d0e; font-weight: bold; }
-        
-        .creator-screen { text-align: center; padding: 40px; background: #1e293b; color: white; border-radius: 12px; max-width: 800px; margin: 0 auto; width: 100%; }
-        .creator-screen h2 { font-size: 2.5rem; color: #facc15; margin-bottom: 15px; }
-        .creator-screen p { font-size: 1.5rem; color: #38bdf8; font-weight: bold; }
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MÜTEAHHİT ONLINE 2.0 — 12 Bölge Emlak, Lüks Galeri, Canlı Borsa & Holding</title>
+  <style>
+    :root {
+      --bg: #070b12;
+      --panel: #0f1726;
+      --panel-2: #162238;
+      --border: #233352;
+      --gold: #f5b942;
+      --green: #10b981;
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --purple: #8b5cf6;
+      --cyan: #06b6d4;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
+    body { background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
 
-        #drawing-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 5; pointer-events: none; }
-        #drawing-canvas.active { pointer-events: auto; cursor: crosshair; }
-    </style>
+    /* AUTH SCREEN */
+    #authScreen {
+      position: fixed; inset: 0; background: radial-gradient(circle at top, #172645 0%, #05080f 80%);
+      display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 16px;
+    }
+    .auth-card {
+      width: 100%; max-width: 450px; background: var(--panel); border: 1px solid var(--border);
+      border-radius: 18px; padding: 28px; box-shadow: 0 25px 60px rgba(0,0,0,0.8);
+    }
+    .auth-logo { text-align: center; margin-bottom: 18px; }
+    .auth-logo h1 { font-size: 23px; color: var(--gold); letter-spacing: 0.5px; }
+    .auth-logo p { font-size: 12px; color: var(--muted); margin-top: 4px; }
+    .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; background: var(--bg); padding: 5px; border-radius: 10px; }
+    .auth-tab {
+      padding: 10px; border: none; border-radius: 8px; background: transparent; color: var(--muted);
+      font-weight: 700; cursor: pointer; transition: 0.2s;
+    }
+    .auth-tab.active { background: var(--gold); color: #090d16; }
+    .form-group { margin-bottom: 13px; }
+    .form-group label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 5px; font-weight: 600; }
+    .form-group input, .form-group select {
+      width: 100%; padding: 11px 13px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 14px; outline: none;
+    }
+    .form-group input:focus, .form-group select:focus { border-color: var(--gold); }
+    .btn {
+      padding: 10px 15px; border: none; border-radius: 9px; font-weight: 700; cursor: pointer;
+      font-size: 13px; transition: 0.16s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    }
+    .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+    .btn-gold { background: var(--gold); color: #090d16; width: 100%; font-size: 14px; padding: 12px; }
+    .btn-green { background: var(--green); color: #fff; }
+    .btn-red { background: var(--red); color: #fff; }
+    .btn-blue { background: var(--blue); color: #fff; }
+    .btn-purple { background: var(--purple); color: #fff; }
+    .btn-dark { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
+    .auth-msg { margin-top: 12px; font-size: 13px; text-align: center; min-height: 18px; }
+    .founder-hint {
+      margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: rgba(245, 185, 66, 0.08);
+      border: 1px dashed rgba(245, 185, 66, 0.4); font-size: 11.5px; color: #fcd34d; line-height: 1.45;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--panel); border-bottom: 1px solid var(--border); padding: 11px 18px;
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      position: sticky; top: 0; z-index: 100;
+    }
+    .brand { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .brand h2 { font-size: 17px; color: var(--gold); }
+    .badge-live {
+      background: rgba(16, 185, 129, 0.16); color: var(--green); border: 1px solid rgba(16, 185, 129, 0.4);
+      padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 800;
+    }
+    .badge-save {
+      background: rgba(59, 130, 246, 0.16); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4);
+      padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 700;
+    }
+    .badge-founder {
+      background: linear-gradient(90deg, #f59e0b, #ef4444); color: #fff;
+      padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 800;
+    }
+    .stats-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .stat-pill {
+      background: var(--bg); border: 1px solid var(--border); padding: 6px 11px; border-radius: 9px;
+      font-size: 12.5px; font-weight: 700;
+    }
+    .stat-pill span { color: var(--muted); font-weight: 500; font-size: 10.5px; display: block; }
+
+    /* NAVIGATION */
+    nav {
+      display: flex; flex-wrap: wrap; gap: 7px; padding: 10px 18px; background: #0a0f1a;
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-btn {
+      padding: 9px 13px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--panel); color: var(--muted); font-weight: 700; cursor: pointer; font-size: 12.5px;
+    }
+    .nav-btn.active { background: var(--gold); color: #0a0e17; border-color: var(--gold); }
+    .nav-btn.admin-tab { border-color: #ef4444; color: #fca5a5; display: none; }
+    .nav-btn.admin-tab.active { background: #ef4444; color: #fff; }
+
+    /* MAIN LAYOUT */
+    main { max-width: 1400px; margin: 0 auto; padding: 18px; }
+    .section { display: none; }
+    .section.active { display: block; }
+    .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 14px; }
+    @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
+      margin-bottom: 16px;
+    }
+    .card h3 { font-size: 15.5px; color: var(--gold); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+
+    /* FILTER CHIPS */
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .chip {
+      padding: 6px 11px; border-radius: 99px; background: var(--bg); border: 1px solid var(--border);
+      color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
+    }
+    .chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+
+    /* CONSTRUCTION CANVAS */
+    #siteCanvas {
+      width: 100%; height: 240px; background: linear-gradient(180deg, #0d1930 0%, #1a2d4d 72%, #292524 72%, #1c1917 100%);
+      border-radius: 12px; border: 1px solid var(--border); cursor: pointer; display: block;
+    }
+    .progress-wrap { background: var(--bg); height: 13px; border-radius: 99px; overflow: hidden; margin: 10px 0; border: 1px solid var(--border); }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--green)); width: 0%; transition: width 0.25s; }
+
+    /* PROPERTY & CAR CARDS */
+    .item-card {
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 13px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .item-card.owned { border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.04); }
+    .region-tag {
+      display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
+      background: rgba(59, 130, 246, 0.16); color: #60a5fa; margin-bottom: 4px;
+    }
+
+    /* STOCKS */
+    #stockChart { width: 100%; height: 215px; background: #060a10; border-radius: 10px; border: 1px solid var(--border); display: block; }
+    .stock-row {
+      display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.65fr; align-items: center; gap: 6px;
+      padding: 10px; border-bottom: 1px solid var(--border); font-size: 12.5px;
+    }
+    .stock-row:hover { background: rgba(255,255,255,0.025); }
+    .up { color: var(--green); font-weight: 700; }
+    .down { color: var(--red); font-weight: 700; }
+
+    /* CHAT & PLAYERS */
+    .chat-box {
+      height: 230px; overflow-y: auto; background: var(--bg); border: 1px solid var(--border);
+      border-radius: 10px; padding: 10px; margin-bottom: 10px; font-size: 13px;
+    }
+    .chat-msg { margin-bottom: 7px; line-height: 1.4; }
+    .chat-msg b { color: var(--gold); }
+    .player-item {
+      display: flex; align-items: center; justify-content: space-between; padding: 10px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px;
+    }
+
+    .admin-danger { border: 1px solid rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.05); }
+    .toast {
+      position: fixed; bottom: 18px; right: 18px; background: var(--panel-2); border-left: 4px solid var(--gold);
+      padding: 12px 16px; border-radius: 10px; box-shadow: 0 12px 30px rgba(0,0,0,0.65); z-index: 9999;
+      font-size: 13px; font-weight: 600; animation: slideIn 0.22s ease;
+    }
+    @keyframes slideIn { from { transform: translateX(35px); opacity: 0; } to { transform: translateX(0); opacity: 1; } }
+  </style>
 </head>
 <body>
 
-    <header>
-        <h1>8. Sınıf Matematik Soru Havuzu</h1>
-        <div class="toolbar">
-            <button id="penBtn" onclick="setTool('pen')">✏️ Kalem</button>
-            <button id="eraserBtn" onclick="setTool('eraser')">🧹 Silgi</button>
-            <input type="color" id="colorPicker" value="#000000" onchange="setColor(this.value)">
-            <button onclick="clearCanvas()">🗑️ Temizle</button>
-        </div>
-    </header>
-
-    <div class="main-container">
-        <canvas id="drawing-canvas"></canvas>
-        <div class="question-area">
-            
-            <!-- Soru 1 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 1</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">108 sayısının asal çarpanlarına ayrılmış hali aşağıdakilerden hangisidir?</div>
-                <div class="options">
-                    <div class="option">A) 2² · 3³</div>
-                    <div class="option">B) 2³ · 3²</div>
-                    <div class="option">C) 2² · 3²</div>
-                    <div class="option">D) 2³ · 3³</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: A (108 = 4 · 27 = 2² · 3³)</div>
-            </div>
-
-            <!-- Soru 2 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 2</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">72 ve 120 sayılarının En Büyük Ortak Böleni (EBOB) kaçtır?</div>
-                <div class="options">
-                    <div class="option">A) 12</div>
-                    <div class="option">B) 18</div>
-                    <div class="option">C) 24</div>
-                    <div class="option">D) 36</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: C (EBOB(72, 120) = 24)</div>
-            </div>
-
-            <!-- Soru 3 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 3</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">45 ve 60 sayılarının En Küçük Ortak Katı (EKOK) kaçtır?</div>
-                <div class="options">
-                    <div class="option">A) 120</div>
-                    <div class="option">B) 150</div>
-                    <div class="option">C) 180</div>
-                    <div class="option">D) 240</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: C (EKOK(45, 60) = 180)</div>
-            </div>
-
-            <!-- Soru 4 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 4</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">Aşağıdaki sayı çiftlerinden hangisi aralarında asaldır?</div>
-                <div class="options">
-                    <div class="option">A) (15, 21)</div>
-                    <div class="option">B) (8, 35)</div>
-                    <div class="option">C) (9, 27)</div>
-                    <div class="option">D) (14, 49)</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: B (8 ve 35 sayılarının 1'den başka ortak böleni yoktur.)</div>
-            </div>
-
-            <!-- Soru 5 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 5</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">2⁻⁴ ifadesinin değeri aşağıdakilerden hangisidir?</div>
-                <div class="options">
-                    <div class="option">A) -16</div>
-                    <div class="option">B) -1/16</div>
-                    <div class="option">C) 1/8</div>
-                    <div class="option">D) 1/16</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: D (2⁻⁴ = 1 / 2⁴ = 1/16)</div>
-            </div>
-
-            <!-- Soru 6 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 6</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">0,000045 sayısının bilimsel gösterimi aşağıdakilerden hangisidir?</div>
-                <div class="options">
-                    <div class="option">A) 4,5 · 10⁻⁵</div>
-                    <div class="option">B) 4,5 · 10⁻⁴</div>
-                    <div class="option">C) 45 · 10⁻⁶</div>
-                    <div class="option">D) 0,45 · 10⁻⁴</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: A (4,5 · 10⁻⁵)</div>
-            </div>
-
-            <!-- Soru 7 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 7</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">√196 sayısı hangi iki doğal sayı arasındadır?</div>
-                <div class="options">
-                    <div class="option">A) 12 ile 13</div>
-                    <div class="option">B) 13 ile 14</div>
-                    <div class="option">C) Tam olarak 14</div>
-                    <div class="option">D) 14 ile 15</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: C (196 sayısı 14'ün karesidir, yani tam olarak 14'tür.)</div>
-            </div>
-
-            <!-- Soru 8 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 8</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">√75 ifadesinin A√B şeklinde yazılışı aşağıdakilerden hangisidir?</div>
-                <div class="options">
-                    <div class="option">A) 3√5</div>
-                    <div class="option">B) 5√3</div>
-                    <div class="option">C) 25√3</div>
-                    <div class="option">D) 5√5</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: B (√75 = √(25 · 3) = 5√3)</div>
-            </div>
-
-            <!-- Soru 9 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 9</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">Alanları 196 m² olan kare şeklindeki bir bahçenin çevresi kaç metre?</div>
-                <div class="options">
-                    <div class="option">A) 48</div>
-                    <div class="option">B) 52</div>
-                    <div class="option">C) 56</div>
-                    <div class="option">D) 60</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: C (Kenar uzunluğu √196 = 14 m, Çevre = 14 · 4 = 56 m)</div>
-            </div>
-
-            <!-- Soru 10 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 10</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">Kenar uzunlukları √50 cm ve √8 cm olan dikdörtgenin alanı kaç cm² dir?</div>
-                <div class="options">
-                    <div class="option">A) 10</div>
-                    <div class="option">B) 20</div>
-                    <div class="option">C) 30</div>
-                    <div class="option">D) 40</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: B (Alan = √50 · √8 = √400 = 20)</div>
-            </div>
-
-            <!-- Soru 11 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 11</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">3√2 + 5√2 - 2√2 işleminin sonucu kaçtır?</div>
-                <div class="options">
-                    <div class="option">A) 6√2</div>
-                    <div class="option">B) 8√2</div>
-                    <div class="option">C) 10√2</div>
-                    <div class="option">D) 4√2</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: A ((3+5-2)√2 = 6√2)</div>
-            </div>
-
-            <!-- Soru 12 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 12</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">Kenar uzunlukları verilen bir üçgenin çevre uzunluğu √108 + √27 + √3 ise toplam çevre kaç birimdir?</div>
-                <div class="options">
-                    <div class="option">A) 8√3</div>
-                    <div class="option">B) 10√3</div>
-                    <div class="option">C) 12√3</div>
-                    <div class="option">D) 15√3</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: B (6√3 + 3√3 + 1√3 = 10√3)</div>
-            </div>
-
-            <!-- Soru 13 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 13</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">Bir torbada 1'den 20'ye kadar numaralandırılmış özdeş toplar vardır. Torbadan rastgele çekilen bir topun üzerindeki sayının asal sayı olma olasılığı nedir?</div>
-                <div class="options">
-                    <div class="option">A) 7/20</div>
-                    <div class="option">B) 8/20</div>
-                    <div class="option">C) 9/20</div>
-                    <div class="option">D) 1/2</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: B (Asal sayılar: 2,3,5,7,11,13,17,19 toplam 8 tane. 8/20)</div>
-            </div>
-
-            <!-- Soru 14 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 14</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">Hilesiz bir zar atıldığında üst yüzüne gelen sayının 4'ten büyük olma olasılığı kaçtır?</div>
-                <div class="options">
-                    <div class="option">A) 1/6</div>
-                    <div class="option">B) 1/3</div>
-                    <div class="option">C) 1/2</div>
-                    <div class="option">D) 2/3</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: B (4'ten büyükler: 5 ve 6 -> 2/6 = 1/3)</div>
-            </div>
-
-            <!-- Soru 15 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 15</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">Bir okulda düzenlenen kurada 'ANKARA' kelimesindeki harflerden rastgele seçilen bir harfin 'A' olma olasılığı nedir?</div>
-                <div class="options">
-                    <div class="option">A) 1/6</div>
-                    <div class="option">B) 2/6</div>
-                    <div class="option">C) 3/6</div>
-                    <div class="option">D) 4/6</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: C (A harfi 3 tanedir. Toplam 6 harf. 3/6 = 1/2)</div>
-            </div>
-
-            <!-- Soru 16 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 16</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">(x + 4) · (x - 3) cebirsel ifadesinin en sade hali aşağıdakilerden hangisidir?</div>
-                <div class="options">
-                    <div class="option">A) x² + x - 12</div>
-                    <div class="option">B) x² - x - 12</div>
-                    <div class="option">C) x² + 7x - 12</div>
-                    <div class="option">D) x² - 12</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: A (x² - 3x + 4x - 12 = x² + x - 12)</div>
-            </div>
-
-            <!-- Soru 17 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 17</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">9x² - 25 cebirsel ifadesinin çarpanlarına ayrılmış hali hangisidir?</div>
-                <div class="options">
-                    <div class="option">A) (3x-5)²</div>
-                    <div class="option">B) (3x-5)(3x+5)</div>
-                    <div class="option">C) (9x-5)(x+5)</div>
-                    <div class="option">D) (3x+5)²</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: B (İki kare farkı: (3x)² - 5² = (3x-5)(3x+5))</div>
-            </div>
-
-            <!-- Soru 18 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 18</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">Çevresi 12x + 16 olan kare şeklindeki bir bahçenin bir kenar uzunluğunu veren cebirsel ifade nedir?</div>
-                <div class="options">
-                    <div class="option">A) 3x + 4</div>
-                    <div class="option">B) 4x + 4</div>
-                    <div class="option">C) 6x + 8</div>
-                    <div class="option">D) 3x + 8</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: A ((12x + 16) / 4 = 3x + 4)</div>
-            </div>
-
-            <!-- Soru 19 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 19</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">Alanı x² + 8x + 16 olan bir karenin bir kenar uzunluğu kaç birimdir?</div>
-                <div class="options">
-                    <div class="option">A) x + 2</div>
-                    <div class="option">B) x + 4</div>
-                    <div class="option">C) x - 4</div>
-                    <div class="option">D) x + 8</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: B (x²+8x+16 = (x+4)² olduğundan kenar x+4'tür.)</div>
-            </div>
-
-            <!-- Soru 20 -->
-            <div class="question-card">
-                <div class="q-header">
-                    <span class="q-number">Soru 20</span>
-                    <button style="background: #d97706; color:white; border:none; padding:6px 12px; border-radius:5px; cursor:pointer;" onclick="toggleAnswer(this)">💡 Cevap</button>
-                </div>
-                <div class="q-text">Birler ve onlar basamağı toplamı 7 olan iki basamaklı kaç farklı asal sayı vardır?</div>
-                <div class="options">
-                    <div class="option">A) 1</div>
-                    <div class="option">B) 2</div>
-                    <div class="option">C) 3</div>
-                    <div class="option">D) 4</div>
-                </div>
-                <div class="answer-box">Doğru Cevap: B (Toplamı 7 olanlar: 16, 25, 34, 43, 52, 61, 70. Bunlardan asal olanlar 43 ve 61'dir. Toplam 2 tane.)</div>
-            </div>
-
-            <!-- Yapımcı Ekranı -->
-            <div class="creator-screen">
-                <h2>🏆 YAZILDI 🏆</h2>
-                <p>YAPIMCISI</p>
-                <p style="font-size: 2.2rem; color: #f87171; margin-top: 15px;">TOPRAK AŞTOPRAK</p>
-            </div>
-
-        </div>
+<!-- LOGIN / REGISTER SCREEN -->
+<div id="authScreen">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <h1>🏗️ MÜTEAHHİT ONLINE 2.0</h1>
+      <p>12 Bölge Emlak • Lüks Galeri • Canlı Borsa • Çok Oyunculu Holding</p>
     </div>
+    <div class="auth-tabs">
+      <button class="auth-tab active" id="tabLogin" onclick="switchAuth('login')">GİRİŞ YAP</button>
+      <button class="auth-tab" id="tabReg" onclick="switchAuth('register')">HESAP AÇ</button>
+    </div>
+    <div class="form-group">
+      <label>Kullanıcı Adı</label>
+      <input type="text" id="authUser" placeholder="Kullanıcı adınız..." autocomplete="off" />
+    </div>
+    <div class="form-group">
+      <label>Şifre</label>
+      <input type="password" id="authPass" placeholder="••••••••" onkeydown="if(event.key==='Enter') handleAuth()" />
+    </div>
+    <div class="form-group" id="companyGroup" style="display:none;">
+      <label>Holding / İnşaat Şirketi Adı</label>
+      <input type="text" id="authCompany" placeholder="Örn: Aştoprak İnşaat Holding A.Ş." />
+    </div>
+    <button class="btn btn-gold" id="authSubmitBtn" onclick="handleAuth()">HESABA GİRİŞ YAP</button>
+    <div class="auth-msg" id="authMsg"></div>
 
-    <script>
-        let currentTool = null;
-        let isDrawing = false;
-        
-        const canvas = document.getElementById('drawing-canvas');
-        const ctx = canvas.getContext('2d');
+    <div class="founder-hint">
+      💾 <b>Otomatik Hesap Kayıt Sistemi:</b> Tüm mülkleriniz, araçlarınız, borsa portföyünüz ve nakit paranız hesabınıza otomatik kaydedilir.<br/>
+      👑 <b>Tek Kurucu Kilidi:</b> İlk kayıt olan hesap sistemin <b>Tek Sahibi (Admin)</b> olarak kilitlenir; başka hiçbir hesap admin paneline erişemez.
+    </div>
+  </div>
+</div>
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        window.addEventListener('resize', resizeCanvas);
-        resizeCanvas();
+<!-- TOP BAR -->
+<header>
+  <div class="brand">
+    <h2>🏗️ MÜTEAHHİT ONLINE</h2>
+    <span class="badge-live">● CANLI PİYASA</span>
+    <span class="badge-save" id="saveIndicator">💾 Kayıtlı</span>
+    <span class="badge-founder" id="founderBadge" style="display:none;">👑 TEK KURUCU</span>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-pill"><span>MÜTEAHHİT / ŞİRKET</span><div id="uiPlayer">-</div></div>
+    <div class="stat-pill"><span>NAKİT BAKİYE</span><div id="uiCash" style="color:var(--green)">0 ₺</div></div>
+    <div class="stat-pill"><span>KİRA GELİRİ</span><div id="uiPassive" style="color:var(--gold)">+0 ₺/sn</div></div>
+    <div class="stat-pill"><span>İTİBAR PUANI</span><div id="uiRep" style="color:var(--cyan)">0 ⭐</div></div>
+    <div class="stat-pill"><span>HOLDİNG</span><div id="uiHolding" style="color:#60a5fa">Bağımsız</div></div>
+    <button class="btn btn-green" onclick="manualSave()" title="Hesabı Şimdi Kaydet">💾 Kaydet</button>
+    <button class="btn btn-dark" onclick="logout()">Çıkış</button>
+  </div>
+</header>
 
-        function toggleAnswer(btn) {
-            const card = btn.closest('.question-card');
-            const ansBox = card.querySelector('.answer-box');
-            if (ansBox) {
-                ansBox.style.display = ansBox.style.display === 'block' ? 'none' : 'block';
+<!-- NAVIGATION -->
+<nav>
+  <button class="nav-btn active" onclick="openTab('insaat', this)">🏗️ Şantiye & 12 Bölge İhale</button>
+  <button class="nav-btn" onclick="openTab('emlak', this)">🏘️ Hazır Ev & Villa Pazarları</button>
+  <button class="nav-btn" onclick="openTab('galeri', this)">🚘 Lüks Araç Galerisi & Garaj</button>
+  <button class="nav-btn" onclick="openTab('borsa', this)">📈 Canlı Borsa & Kripto</button>
+  <button class="nav-btn" onclick="openTab('ortaklik', this)">🤝 Online Holding & Sohbet</button>
+  <button class="nav-btn" onclick="openTab('siralama', this)">🏆 Zenginler Ligi</button>
+  <button class="nav-btn admin-tab" id="adminNavBtn" onclick="openTab('admin', this)">👑 KURUCU ADMIN PANELİ</button>
+</nav>
+
+<main>
+  <!-- 1. ŞANTİYE & PROJE İNŞAATI -->
+  <section id="tab-insaat" class="section active">
+    <div class="grid-2">
+      <div class="card">
+        <h3>
+          <span id="projectTitle">Aktif Şantiye: Boş Arsa</span>
+          <span id="projectFloorBadge" style="font-size:12px; color:var(--muted);">Kat: 0 / 0</span>
+        </h3>
+        <canvas id="siteCanvas" width="720" height="240" onclick="manualWork()"></canvas>
+        <div class="progress-wrap"><div class="progress-fill" id="buildProgress"></div></div>
+        <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
+          <span id="buildStatusText" style="font-size:12.5px; color:var(--muted);">Sağdan bir bölgeden ihale seçip inşaata başla!</span>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-blue" id="btnHammer" onclick="manualWork()" disabled>🔨 Hızlandır (+%4)</button>
+            <button class="btn btn-green" id="btnSellProject" onclick="finishProject('sell')" style="display:none;">💰 Peşin Sat</button>
+            <button class="btn btn-gold" id="btnRentProject" onclick="finishProject('rent')" style="display:none;">🏢 Kiraya Bağla</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🏙️ Bölgelere Göre İhale & İnşaat Projeleri</h3>
+        <div class="filter-bar" id="projectRegionFilter"></div>
+        <div id="projectList" style="max-height: 430px; overflow-y: auto; padding-right: 4px;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. HAZIR EV, VİLLA, YALI & REZİDANS PAZARI -->
+  <section id="tab-emlak" class="section">
+    <div class="card">
+      <h3>
+        <span>🏘️ Türkiye Geneli Hazır Konut, Villa & Yalı Portföyü (Anında Kira Geliri)</span>
+        <span id="ownedHomesCount" style="font-size:13px; color:var(--green);">Sahip Olunan Mülk: 0</span>
+      </h3>
+      <div class="filter-bar" id="homeRegionFilter"></div>
+      <div class="grid-3" id="homesGrid"></div>
+    </div>
+  </section>
+
+  <!-- 3. LÜKS ARAÇ GALERİSİ & GARAJ -->
+  <section id="tab-galeri" class="section">
+    <div class="card">
+      <h3>
+        <span>🚘 Lüks Otomobil Galerisi & Kişisel Garaj (İtibar & Holding Bonusu)</span>
+        <span id="ownedCarsCount" style="font-size:13px; color:var(--cyan);">Garajdaki Araç: 0 / 14</span>
+      </h3>
+      <div class="filter-bar" id="carCategoryFilter"></div>
+      <div class="grid-3" id="carsGrid"></div>
+    </div>
+  </section>
+
+  <!-- 4. CANLI BORSA & KRİPTO -->
+  <section id="tab-borsa" class="section">
+    <div class="grid-2">
+      <div class="card">
+        <h3>
+          <span id="chartAssetTitle">Canlı Grafik: TSF Gayrimenkul (TSFGY)</span>
+          <span id="chartAssetPrice" style="color:var(--green);">120 ₺</span>
+        </h3>
+        <canvas id="stockChart" width="720" height="215"></canvas>
+        <p style="font-size:12px; color:var(--muted); margin-top:8px;">
+          * Tüm hisseler ve kripto paralar anlık dalgalanır ve hesabınıza kaydedilir.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>📊 Canlı Borsa & Kripto Tahtası</h3>
+        <div id="stockBoard"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. ONLINE ORTAKLIK & HOLDİNG -->
+  <section id="tab-ortaklik" class="section">
+    <div class="grid-2">
+      <div class="card">
+        <h3>🤝 Çok Oyunculu Holding / Ortaklık</h3>
+        <div id="noHoldingView">
+          <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
+            Holding kuran veya bir holdinge katılan müteahhitler tüm inşaat satış ve kira gelirlerinden <b>+%25 ortaklık primi</b> kazanır!
+          </p>
+          <div class="form-group">
+            <label>Yeni Holding Adı</label>
+            <input type="text" id="newHoldingName" placeholder="Örn: Ege & Marmara Yapı Holding" />
+          </div>
+          <button class="btn btn-gold" onclick="createHolding()">🏢 Yeni Holding Kur (50.000 ₺)</button>
+          <hr style="border-color:var(--border); margin:16px 0;" />
+          <h4 style="font-size:14px; margin-bottom:10px;">Aktif Holdinglere Katıl</h4>
+          <div id="holdingList"></div>
+        </div>
+
+        <div id="activeHoldingView" style="display:none;">
+          <div style="background:var(--bg); padding:14px; border-radius:10px; border:1px solid var(--border); margin-bottom:12px;">
+            <div style="font-size:11px; color:var(--muted);">AKTİF ORTAKLIK</div>
+            <div id="myHoldingTitle" style="font-size:17px; font-weight:800; color:var(--gold); margin:4px 0;">-</div>
+            <div id="myHoldingVault" style="font-size:14px; color:var(--green); font-weight:700;">Ortak Kasa: 0 ₺</div>
+          </div>
+          <div style="display:flex; gap:8px; margin-bottom:14px;">
+            <input type="number" id="vaultDepositInput" placeholder="Kasaya aktarılacak ₺" style="flex:1; padding:10px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:#fff;" />
+            <button class="btn btn-green" onclick="depositHolding()">Kasaya Yatır</button>
+            <button class="btn btn-red" onclick="leaveHolding()">Ayrıl</button>
+          </div>
+          <h4 style="font-size:13px; color:var(--muted); margin-bottom:8px;">Holding Ortakları</h4>
+          <div id="holdingMembers"></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>💬 Canlı Müteahhit Sohbet Ağı</h3>
+        <div class="chat-box" id="chatBox"></div>
+        <div style="display:flex; gap:8px;">
+          <input type="text" id="chatInput" placeholder="Piyasaya veya ortaklara mesaj yaz..." style="flex:1; padding:10px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:#fff;" onkeydown="if(event.key==='Enter') sendChat()" />
+          <button class="btn btn-blue" onclick="sendChat()">Gönder</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. ZİNGİNLER LİGİ -->
+  <section id="tab-siralama" class="section">
+    <div class="card">
+      <h3>🏆 Müteahhitler Zenginler Ligi (Nakit + Mülk + Araç Serveti)</h3>
+      <div id="leaderboardList"></div>
+    </div>
+  </section>
+
+  <!-- 7. TEK KURUCU ADMIN PANELİ -->
+  <section id="tab-admin" class="section">
+    <div class="card admin-danger">
+      <h3>👑 TEK KURUCU / SAHİP YÖNETİM PANELİ (SADECE SANA ÖZEL)</h3>
+      <p style="font-size:13px; color:#fca5a5; margin-bottom:14px;">
+        Bu yönetim merkezi yalnızca <b>Tek Kurucu</b> hesabına açıktır. Oyunculara para basabilir, borsa fiyatlarını değiştirebilir, küresel duyuru geçebilir veya hesapları yönetebilirsin.
+      </p>
+
+      <div class="grid-3">
+        <div style="background:var(--bg); padding:14px; border-radius:10px; border:1px solid var(--border);">
+          <h4 style="color:var(--gold); margin-bottom:10px;">💰 Oyuncuya Para Ekle / Sil</h4>
+          <div class="form-group">
+            <label>Hedef Kullanıcı Adı</label>
+            <input type="text" id="admTargetUser" placeholder="Kullanıcı adı..." />
+          </div>
+          <div class="form-group">
+            <label>Miktar (₺)</label>
+            <input type="number" id="admCashAmount" value="2500000" />
+          </div>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-green" style="flex:1" onclick="adminGiveCash(1)">+ Para Bas</button>
+            <button class="btn btn-red" style="flex:1" onclick="adminGiveCash(-1)">- Para Sil</button>
+          </div>
+        </div>
+
+        <div style="background:var(--bg); padding:14px; border-radius:10px; border:1px solid var(--border);">
+          <h4 style="color:var(--gold); margin-bottom:10px;">📈 Borsa Pump / Dump</h4>
+          <div class="form-group">
+            <label>Varlık Seç</label>
+            <select id="admStockSelect"></select>
+          </div>
+          <div style="display:flex; gap:8px; margin-top:26px;">
+            <button class="btn btn-green" style="flex:1" onclick="adminManipulateStock(1.35)">🚀 %35 Uçur</button>
+            <button class="btn btn-red" style="flex:1" onclick="adminManipulateStock(0.65)">📉 %35 Çökert</button>
+          </div>
+        </div>
+
+        <div style="background:var(--bg); padding:14px; border-radius:10px; border:1px solid var(--border);">
+          <h4 style="color:var(--gold); margin-bottom:10px;">📢 Duyuru & Ban Sistemi</h4>
+          <div class="form-group">
+            <label>Küresel Duyuru</label>
+            <input type="text" id="admAnnounceText" placeholder="Duyuru metni..." />
+          </div>
+          <button class="btn btn-gold" style="margin-bottom:8px;" onclick="adminAnnounce()">📢 Duyuru Geç</button>
+          <button class="btn btn-red" style="width:100%;" onclick="adminBanUser()">🔨 Hedef Hesabı Banla</button>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;">
+        <h4 style="margin-bottom:8px;">Kayıtlı Tüm Hesaplar</h4>
+        <div id="adminUserTable"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  // =========================================================================
+  // VERİTABANI & ÇOK SEKMELİ CANLI SENKRONİZASYON (GITHUB PAGES UYUMLU)
+  // =========================================================================
+  const WORLD_KEY = "MUTEAHHIT_ONLINE_V2_DB";
+  const SESSION_KEY = "MUTEAHHIT_ACTIVE_SESSION";
+  const FOUNDER_LOCK_KEY = "MUTEAHHIT_SINGLE_FOUNDER_V2";
+  const channel = new BroadcastChannel("muteahhit_v2_sync");
+
+  const DEFAULT_STOCKS = {
+    TSFGY: { name: "TSF Gayrimenkul", price: 120, history: [110, 114, 112, 118, 120] },
+    DMRCL: { name: "Kardemir Çelik", price: 85, history: [88, 86, 84, 83, 85] },
+    CMNTH: { name: "Ege Çimento", price: 64, history: [60, 61, 63, 62, 64] },
+    OTOMT: { name: "Togg & Otomotiv", price: 240, history: [225, 230, 235, 238, 240] },
+    XAU:   { name: "Gram Altın (₺)", price: 3180, history: [3110, 3135, 3150, 3165, 3180] },
+    BTC:   { name: "Bitcoin (₺)", price: 3480000, history: [3400000, 3430000, 3420000, 3460000, 3480000] }
+  };
+
+  // 12 FARKLI BÖLGEDEN İNŞAAT PROJELERİ
+  const PROJECTS = [
+    { id: "p1", region: "İzmir / Kemalpaşa", name: "Kemalpaşa Kiraz Bahçesi Villaları", cost: 25000, sell: 44000, rent: 380, floors: 3, color: "#38bdf8" },
+    { id: "p2", region: "İzmir / Bornova", name: "Bornova Üniversite Öğrenci Rezidansı", cost: 85000, sell: 148000, rent: 1250, floors: 7, color: "#10b981" },
+    { id: "p3", region: "İzmir / Çeşme", name: "Alaçatı Taş Konak & Butik Otel", cost: 220000, sell: 390000, rent: 3400, floors: 4, color: "#06b6d4" },
+    { id: "p4", region: "İzmir / Alsancak", name: "Kordon Deniz Manzaralı Kule", cost: 480000, sell: 860000, rent: 7400, floors: 18, color: "#f59e0b" },
+    { id: "p5", region: "Ankara / Çankaya", name: "Çankaya Diplomatik İş Merkezi", cost: 750000, sell: 1350000, rent: 11500, floors: 22, color: "#6366f1" },
+    { id: "p6", region: "Antalya / Konyaaltı", name: "Akdeniz Ultra Her Şey Dahil Resort", cost: 1350000, sell: 2450000, rent: 21000, floors: 14, color: "#ec4899" },
+    { id: "p7", region: "Muğla / Bodrum", name: "Yalıkavak Marina Süper Lüks Villalar", cost: 2200000, sell: 4100000, rent: 34500, floors: 3, color: "#14b8a6" },
+    { id: "p8", region: "Bursa / Uludağ", name: "Uludağ Kış & Kayak Dağ Oteli", cost: 3100000, sell: 5800000, rent: 48000, floors: 9, color: "#8b5cf6" },
+    { id: "p9", region: "İstanbul / Kadıköy", name: "Bağdat Caddesi Prestij Konutları", cost: 4600000, sell: 8600000, rent: 72000, floors: 20, color: "#f97316" },
+    { id: "p10", region: "İstanbul / Maslak", name: "Maslak 1453 Finans Gökdeleni", cost: 7800000, sell: 14800000, rent: 125000, floors: 38, color: "#a855f7" },
+    { id: "p11", region: "İstanbul / Bebek", name: "Boğaz Hattı Tarihi Yalı Restorasyonu", cost: 14000000, sell: 27000000, rent: 225000, floors: 4, color: "#eab308" },
+    { id: "p12", region: "Trabzon / Uzungöl", name: "Karadeniz Yayla Eko-Turizm Kompleksi", cost: 950000, sell: 1720000, rent: 14800, floors: 5, color: "#22c55e" }
+  ];
+
+  // 12 FARKLI BÖLGEDEN HAZIR SATIN ALINABİLİR EV & VİLLALAR
+  const HOMES = [
+    { id: "h1", region: "İzmir / Kemalpaşa", name: "Kemalpaşa Müstakil Bahçeli Ev", price: 45000, rent: 420, rep: 15, desc: "Doğa içinde geniş bahçeli 3+1 müstakil ev." },
+    { id: "h2", region: "İzmir / Karşıyaka", name: "Bostanlı Sahil 4+1 Daire", price: 135000, rent: 1300, rep: 35, desc: "Vapur iskelesine yürüme mesafesinde modern daire." },
+    { id: "h3", region: "İzmir / Urla", name: "Urla Bağ Evi & Havuzlu Villa", price: 340000, rent: 3400, rep: 80, desc: "Özel yüzme havuzlu taş mimari bağ evi." },
+    { id: "h4", region: "Ankara / İncek", name: "İncek Göl Manzaralı Malikane", price: 580000, rent: 5900, rep: 130, desc: "Başkentin en seçkin bölgesinde akıllı villa." },
+    { id: "h5", region: "Antalya / Kaş", name: "Kalkan Sonsuzluk Havuzlu Villa", price: 890000, rent: 9200, rep: 200, desc: "Akdeniz'e hakim panoramik manzaralı tatil villası." },
+    { id: "h6", region: "İzmir / Çeşme", name: "Ilıca Plajı Sıfır Yazlık Köşk", price: 1450000, rent: 15200, rep: 320, desc: "Özel iskeleli ve termal havuzlu lüks yazlık." },
+    { id: "h7", region: "Muğla / Göcek", name: "Göcek Koy İçi Özel Yat Villası", price: 2400000, rent: 25500, rep: 500, desc: "Tekne bağlama iskelesi olan ultra lüks mülk." },
+    { id: "h8", region: "Nevşehir / Kapadokya", name: "Ürgüp Kaya Oyma Butik Konak", price: 1850000, rent: 19500, rep: 410, desc: "Balon manzaralı tarihi taş ve kaya konak." },
+    { id: "h9", region: "İstanbul / Beykoz", name: "Acarkent Orman İçi Tripleks Villa", price: 4200000, rent: 45000, rep: 850, desc: "Özel güvenlikli sitede 850 m² lüks malikane." },
+    { id: "h10", region: "İstanbul / Beşiktaş", name: "Zorlu Center Teraslı Penthouse", price: 7900000, rent: 86000, rep: 1500, desc: "Şehir ve Boğaz manzaralı akıllı rezidans katı." },
+    { id: "h11", region: "İstanbul / Sarıyer", name: "Yeniköy Boğaz'a Sıfır Tarihi Yalı", price: 18500000, rent: 210000, rep: 3500, desc: "Özel rıhtımlı, 14 odalı eşsiz Boğaz yalısı." },
+    { id: "h12", region: "Sapanca / Sakarya", name: "Sapanca Göl Kenarı Bungalov Köyü", price: 680000, rent: 7100, rep: 160, desc: "10 adet lüks bungalovdan oluşan turizm tesisi." }
+  ];
+
+  // 14 FARKLI ARAÇTAN OLUŞAN LÜKS GALERİ
+  const CARS = [
+    { id: "c1", cat: "Şehir & Giriş", name: "Fiat Egea Cross 1.6", price: 35000, rep: 10, bonus: 1, speed: "190 km/s", color: "#94a3b8" },
+    { id: "c2", cat: "Yerli & SUV", name: "TOGG T10X V2 Uzun Menzil", price: 95000, rep: 35, bonus: 2, speed: "185 km/s", color: "#06b6d4" },
+    { id: "c3", cat: "Sedan & Makam", name: "Volkswagen Passat Elegance", price: 140000, rep: 45, bonus: 3, speed: "220 km/s", color: "#3b82f6" },
+    { id: "c4", cat: "Sedan & Makam", name: "BMW 520i M Sport", price: 290000, rep: 90, bonus: 5, speed: "245 km/s", color: "#2563eb" },
+    { id: "c5", cat: "Sedan & Makam", name: "Mercedes-Benz E 300 AMG", price: 360000, rep: 115, bonus: 6, speed: "250 km/s", color: "#e2e8f0" },
+    { id: "c6", cat: "Yerli & SUV", name: "Range Rover Autobiography", price: 780000, rep: 240, bonus: 10, speed: "242 km/s", color: "#10b981" },
+    { id: "c7", cat: "Sedan & Makam", name: "Mercedes-Maybach S 680", price: 1450000, rep: 450, bonus: 15, speed: "250 km/s", color: "#f59e0b" },
+    { id: "c8", cat: "Yerli & SUV", name: "Mercedes-AMG G 63 Brabus", price: 1950000, rep: 600, bonus: 18, speed: "240 km/s", color: "#1e293b" },
+    { id: "c9", cat: "Süper Spor", name: "Porsche 911 Turbo S", price: 2600000, rep: 820, bonus: 22, speed: "330 km/s", color: "#ef4444" },
+    { id: "c10", cat: "Süper Spor", name: "Lamborghini Huracán EVO", price: 3800000, rep: 1200, bonus: 28, speed: "325 km/s", color: "#eab308" },
+    { id: "c11", cat: "Süper Spor", name: "Ferrari SF90 Stradale", price: 5400000, rep: 1750, bonus: 35, speed: "340 km/s", color: "#dc2626" },
+    { id: "c12", cat: "Hiper Otomobil", name: "Rolls-Royce Phantom VIII", price: 7200000, rep: 2400, bonus: 42, speed: "250 km/s", color: "#a855f7" },
+    { id: "c13", cat: "Hiper Otomobil", name: "Bugatti Chiron Super Sport", price: 15000000, rep: 5000, bonus: 60, speed: "440 km/s", color: "#0ea5e9" },
+    { id: "c14", cat: "Özel Filo", name: "VIP Kurumsal Helikopter (Bell 429)", price: 24000000, rep: 8500, bonus: 85, speed: "287 km/s", color: "#f97316" }
+  ];
+
+  let authMode = "login";
+  let currentUser = null;
+  let selectedStock = "TSFGY";
+  let filterProjectRegion = "TÜMÜ";
+  let filterHomeRegion = "TÜMÜ";
+  let filterCarCat = "TÜMÜ";
+
+  function loadWorld() {
+    let w = JSON.parse(localStorage.getItem(WORLD_KEY) || "null");
+    if (!w) {
+      w = {
+        users: {
+          "SankoYapi_Bot": { pass: "bot", company: "Sanko İnşaat A.Ş.", cash: 650000, passive: 3200, rep: 420, holding: "Ege Yapı Birliği", portfolio: {}, homes: ["h1", "h2"], cars: ["c2", "c4"], banned: false, isBot: true },
+          "BogazHolding_Bot": { pass: "bot", company: "Boğaz Yatırım", cash: 2450000, passive: 14500, rep: 1450, holding: "Marmara Konsorsiyumu", portfolio: {}, homes: ["h5", "h7"], cars: ["c7", "c9"], banned: false, isBot: true }
+        },
+        holdings: {
+          "Ege Yapı Birliği": { owner: "SankoYapi_Bot", vault: 350000, members: ["SankoYapi_Bot"] },
+          "Marmara Konsorsiyumu": { owner: "BogazHolding_Bot", vault: 1250000, members: ["BogazHolding_Bot"] }
+        },
+        stocks: JSON.parse(JSON.stringify(DEFAULT_STOCKS)),
+        chat: [
+          { sender: "SİSTEM", text: "Müteahhit Online 2.0 sunucusu aktif! 12 bölgeden emlak ve 14 lüks araç galeriye eklendi." }
+        ]
+      };
+      saveWorld(w);
+    }
+    return w;
+  }
+
+  function saveWorld(w) {
+    localStorage.setItem(WORLD_KEY, JSON.stringify(w));
+    const ind = document.getElementById("saveIndicator");
+    if (ind) {
+      ind.innerText = "💾 Kaydedildi (" + new Date().toLocaleTimeString("tr-TR") + ")";
+    }
+    channel.postMessage({ type: "SYNC" });
+  }
+
+  function manualSave() {
+    if (!currentUser) return;
+    const w = loadWorld();
+    saveWorld(w);
+    toast("💾 Hesabınız, mülkleriniz, araçlarınız ve bakiye durumunuz başarıyla kaydedildi!");
+  }
+
+  channel.onmessage = () => {
+    if (currentUser) renderAll();
+  };
+
+  function toast(msg) {
+    const el = document.createElement("div");
+    el.className = "toast";
+    el.innerText = msg;
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3400);
+  }
+
+  function formatTL(n) {
+    return Math.floor(n).toLocaleString("tr-TR") + " ₺";
+  }
+
+  // =========================================================================
+  // LOGIN / REGISTER & AUTO SESSION RESTORE
+  // =========================================================================
+  function switchAuth(mode) {
+    authMode = mode;
+    document.getElementById("tabLogin").classList.toggle("active", mode === "login");
+    document.getElementById("tabReg").classList.toggle("active", mode === "register");
+    document.getElementById("companyGroup").style.display = mode === "register" ? "block" : "none";
+    document.getElementById("authSubmitBtn").innerText = mode === "login" ? "HESABA GİRİŞ YAP" : "HESAP AÇ VE KAYDET";
+    document.getElementById("authMsg").innerText = "";
+  }
+
+  function handleAuth() {
+    const u = document.getElementById("authUser").value.trim();
+    const p = document.getElementById("authPass").value.trim();
+    const c = document.getElementById("authCompany").value.trim() || (u + " İnşaat A.Ş.");
+    const msg = document.getElementById("authMsg");
+
+    if (u.length < 3 || p.length < 3) {
+      msg.style.color = "#ef4444";
+      msg.innerText = "Kullanıcı adı ve şifre en az 3 karakter olmalıdır!";
+      return;
+    }
+
+    const w = loadWorld();
+    let singleFounder = localStorage.getItem(FOUNDER_LOCK_KEY);
+
+    if (authMode === "register") {
+      if (w.users[u]) {
+        msg.style.color = "#ef4444";
+        msg.innerText = "Bu kullanıcı adı zaten kayıtlı! Giriş Yap sekmesini kullanın.";
+        return;
+      }
+      let isFounder = false;
+      if (!singleFounder) {
+        localStorage.setItem(FOUNDER_LOCK_KEY, u);
+        singleFounder = u;
+        isFounder = true;
+      }
+
+      w.users[u] = {
+        pass: p,
+        company: c,
+        cash: 75000,
+        passive: 0,
+        rep: 0,
+        holding: null,
+        portfolio: {},
+        homes: [],
+        cars: [],
+        activeProject: null,
+        banned: false,
+        isFounder: isFounder
+      };
+      w.chat.push({ sender: "SİSTEM", text: `🏗️ ${c} (${u}) piyasaya katıldı!` });
+      saveWorld(w);
+      loginSuccess(u);
+    } else {
+      const userObj = w.users[u];
+      if (!userObj || userObj.pass !== p) {
+        msg.style.color = "#ef4444";
+        msg.innerText = "Kullanıcı adı veya şifre hatalı!";
+        return;
+      }
+      if (userObj.banned) {
+        msg.style.color = "#ef4444";
+        msg.innerText = "⛔ Bu hesap Kurucu Admin tarafından yasaklanmıştır!";
+        return;
+      }
+      // Eski kayıtlı hesaplarda eksik dizi varsa tamamla
+      userObj.homes = userObj.homes || [];
+      userObj.cars = userObj.cars || [];
+      userObj.portfolio = userObj.portfolio || {};
+      userObj.rep = userObj.rep || 0;
+      saveWorld(w);
+      loginSuccess(u);
+    }
+  }
+
+  function loginSuccess(username) {
+    currentUser = username;
+    localStorage.setItem(SESSION_KEY, username);
+    document.getElementById("authScreen").style.display = "none";
+
+    const isSingleFounder = (localStorage.getItem(FOUNDER_LOCK_KEY) === username);
+    if (isSingleFounder) {
+      document.getElementById("founderBadge").style.display = "inline-block";
+      document.getElementById("adminNavBtn").style.display = "inline-block";
+      toast("👑 Hoş geldin Tek Kurucu! Hesap verilerin yüklendi.");
+    } else {
+      document.getElementById("founderBadge").style.display = "none";
+      document.getElementById("adminNavBtn").style.display = "none";
+      toast("✅ Giriş başarılı! Kayıtlı verilerin yüklendi, " + username);
+    }
+
+    initFilters();
+    populateAdminSelect();
+    renderAll();
+  }
+
+  function logout() {
+    manualSave();
+    currentUser = null;
+    localStorage.removeItem(SESSION_KEY);
+    document.getElementById("authScreen").style.display = "flex";
+  }
+
+  function openTab(tabName, btn) {
+    document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
+    document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
+    document.getElementById("tab-" + tabName).classList.add("active");
+    btn.classList.add("active");
+    renderAll();
+  }
+
+  // =========================================================================
+  // FİLTRELER
+  // =========================================================================
+  function initFilters() {
+    const pRegions = ["TÜMÜ", ...new Set(PROJECTS.map(p => p.region.split(" / ")[0]))];
+    document.getElementById("projectRegionFilter").innerHTML = pRegions.map(r =>
+      `<button class="chip ${filterProjectRegion===r?'active':''}" onclick="filterProjectRegion='${r}'; initFilters(); renderAll();">${r}</button>`
+    ).join("");
+
+    const hRegions = ["TÜMÜ", ...new Set(HOMES.map(h => h.region.split(" / ")[0]))];
+    document.getElementById("homeRegionFilter").innerHTML = hRegions.map(r =>
+      `<button class="chip ${filterHomeRegion===r?'active':''}" onclick="filterHomeRegion='${r}'; initFilters(); renderAll();">${r}</button>`
+    ).join("");
+
+    const cCats = ["TÜMÜ", ...new Set(CARS.map(c => c.cat))];
+    document.getElementById("carCategoryFilter").innerHTML = cCats.map(c =>
+      `<button class="chip ${filterCarCat===c?'active':''}" onclick="filterCarCat='${c}'; initFilters(); renderAll();">${c}</button>`
+    ).join("");
+  }
+
+  // =========================================================================
+  // 1. ŞANTİYE & İNŞAAT İHALELERİ
+  // =========================================================================
+  function startProject(projId) {
+    const w = loadWorld();
+    const me = w.users[currentUser];
+    const proj = PROJECTS.find(x => x.id === projId);
+    if (!proj) return;
+    if (me.activeProject) return toast("⚠️ Zaten aktif bir şantiyen var!");
+    if (me.cash < proj.cost) return toast("❌ Yetersiz nakit! Gereken: " + formatTL(proj.cost));
+
+    me.cash -= proj.cost;
+    me.activeProject = { ...proj, progress: 0 };
+    saveWorld(w);
+    renderAll();
+    toast(`🏗️ ${proj.region} — ${proj.name} şantiyesi kuruldu!`);
+  }
+
+  function manualWork() {
+    const w = loadWorld();
+    const me = w.users[currentUser];
+    if (!me.activeProject || me.activeProject.progress >= 100) return;
+    me.activeProject.progress = Math.min(100, me.activeProject.progress + 4);
+    saveWorld(w);
+    renderConstruction(me);
+  }
+
+  function finishProject(mode) {
+    const w = loadWorld();
+    const me = w.users[currentUser];
+    const ap = me.activeProject;
+    if (!ap || ap.progress < 100) return;
+
+    const holdingBonus = me.holding ? 1.25 : 1.0;
+    const carBonus = 1 + ((me.cars || []).reduce((acc, id) => {
+      const c = CARS.find(x => x.id === id);
+      return acc + (c ? c.bonus : 0);
+    }, 0) / 100);
+    const totalMult = holdingBonus * carBonus;
+
+    if (mode === "sell") {
+      const earned = Math.floor(ap.sell * totalMult);
+      me.cash += earned;
+      me.rep += ap.floors * 5;
+      toast(`💰 Proje satıldı! Kazanılan: ${formatTL(earned)} (Bonus Dahil)`);
+    } else {
+      const rentAdd = Math.floor(ap.rent * totalMult);
+      me.passive += rentAdd;
+      me.rep += ap.floors * 8;
+      toast(`🏢 Kiraya verildi! Yeni kira geliri: +${formatTL(rentAdd)}/sn`);
+    }
+    me.activeProject = null;
+    saveWorld(w);
+    renderAll();
+  }
+
+  function renderConstruction(me) {
+    const filtered = PROJECTS.filter(p => filterProjectRegion === "TÜMÜ" || p.region.startsWith(filterProjectRegion));
+    document.getElementById("projectList").innerHTML = filtered.map(p => `
+      <div style="display:flex; justify-content:space-between; align-items:center; padding:11px; background:var(--bg); border:1px solid var(--border); border-radius:10px; margin-bottom:8px; gap:10px;">
+        <div>
+          <span class="region-tag">📍 ${p.region}</span>
+          <div style="font-weight:700; font-size:13.5px; color:${p.color}">${p.name} (${p.floors} Kat)</div>
+          <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">
+            Maliyet: <b>${formatTL(p.cost)}</b> • Satış: <b style="color:var(--green)">${formatTL(p.sell)}</b> • Kira: <b style="color:var(--gold)">+${formatTL(p.rent)}/sn</b>
+          </div>
+        </div>
+        <button class="btn btn-gold" style="width:auto; padding:8px 13px; font-size:12px; white-space:nowrap;" onclick="startProject('${p.id}')" ${me.activeProject ? "disabled" : ""}>İhaleyi Al</button>
+      </div>
+    `).join("");
+
+    const ap = me.activeProject;
+    const canvas = document.getElementById("siteCanvas");
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    ctx.fillStyle = "#334155";
+    ctx.fillRect(0, 175, canvas.width, 65);
+
+    if (!ap) {
+      document.getElementById("projectTitle").innerText = "Aktif Şantiye: Boş Arsa";
+      document.getElementById("projectFloorBadge").innerText = "Kat: 0 / 0";
+      document.getElementById("buildProgress").style.width = "0%";
+      document.getElementById("buildStatusText").innerText = "12 bölgeden bir ihale seçip inşaata başla!";
+      document.getElementById("btnHammer").disabled = true;
+      document.getElementById("btnSellProject").style.display = "none";
+      document.getElementById("btnRentProject").style.display = "none";
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = "bold 15px Segoe UI";
+      ctx.textAlign = "center";
+      ctx.fillText("BOŞ İNŞAAT ARSASI — SAĞDAN İHALE SEÇİN", canvas.width / 2, 110);
+      return;
+    }
+
+    const pct = Math.floor(ap.progress);
+    const builtFloors = Math.max(1, Math.floor((pct / 100) * ap.floors));
+    document.getElementById("projectTitle").innerText = `${ap.region} • ${ap.name}`;
+    document.getElementById("projectFloorBadge").innerText = `Kat: ${builtFloors} / ${ap.floors} (%${pct})`;
+    document.getElementById("buildProgress").style.width = pct + "%";
+
+    const bWidth = 175;
+    const bX = canvas.width / 2 - bWidth / 2;
+    const maxDrawH = 140;
+    const curH = Math.max(16, (pct / 100) * maxDrawH);
+    const bY = 175 - curH;
+
+    ctx.fillStyle = ap.color;
+    ctx.fillRect(bX, bY, bWidth, curH);
+    ctx.strokeStyle = "#f8fafc";
+    ctx.lineWidth = 2;
+    ctx.strokeRect(bX, bY, bWidth, curH);
+
+    ctx.fillStyle = "#fef08a";
+    for (let wy = bY + 7; wy < 168; wy += 15) {
+      for (let wx = bX + 16; wx < bX + bWidth - 18; wx += 28) {
+        ctx.fillRect(wx, wy, 13, 7);
+      }
+    }
+
+    if (pct < 100) {
+      ctx.strokeStyle = "#f59e0b";
+      ctx.lineWidth = 4;
+      ctx.beginPath();
+      ctx.moveTo(bX + bWidth + 35, 175);
+      ctx.lineTo(bX + bWidth + 35, bY - 22);
+      ctx.lineTo(bX + 35, bY - 22);
+      ctx.stroke();
+
+      document.getElementById("buildStatusText").innerText = "İnşaat sürüyor... Şantiyeye tıklayarak hızlandır!";
+      document.getElementById("btnHammer").disabled = false;
+      document.getElementById("btnSellProject").style.display = "none";
+      document.getElementById("btnRentProject").style.display = "none";
+    } else {
+      document.getElementById("buildStatusText").innerText = "✅ İnşaat bitti! Peşin sat veya kiraya bağla:";
+      document.getElementById("btnHammer").disabled = true;
+      document.getElementById("btnSellProject").style.display = "inline-flex";
+      document.getElementById("btnRentProject").style.display = "inline-flex";
+    }
+  }
+
+  // =========================================================================
+  // 2. HAZIR EV, VİLLA & YALI SATIN ALMA
+  // =========================================================================
+  function buyHome(homeId) {
+    const w = loadWorld();
+    const me = w.users[currentUser];
+    const h = HOMES.find(x => x.id === homeId);
+    if (!h) return;
+    me.homes = me.homes || [];
+    if (me.homes.includes(homeId)) return toast("✅ Bu mülkün tapusu zaten sende!");
+    if (me.cash < h.price) return toast("❌ Yetersiz bakiye! Gereken: " + formatTL(h.price));
+
+    me.cash -= h.price;
+    me.homes.push(homeId);
+    me.passive += h.rent;
+    me.rep += h.rep;
+    saveWorld(w);
+    renderAll();
+    toast(`🏠 ${h.region} — ${h.name} tapusu alındı! (+${formatTL(h.rent)}/sn kira)`);
+  }
+
+  function renderHomes(me) {
+    const ownedList = me.homes || [];
+    document.getElementById("ownedHomesCount").innerText = `Sahip Olunan Mülk: ${ownedList.length} / ${HOMES.length}`;
+    const filtered = HOMES.filter(h => filterHomeRegion === "TÜMÜ" || h.region.startsWith(filterHomeRegion));
+
+    document.getElementById("homesGrid").innerHTML = filtered.map(h => {
+      const isOwned = ownedList.includes(h.id);
+      return `
+        <div class="item-card ${isOwned ? 'owned' : ''}">
+          <div>
+            <span class="region-tag">📍 ${h.region}</span>
+            <h4 style="font-size:15px; color:var(--text); margin:3px 0;">${h.name}</h4>
+            <p style="font-size:12px; color:var(--muted); line-height:1.4;">${h.desc}</p>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:8px; padding-top:8px; border-top:1px solid var(--border);">
+              <span>Kira: <b style="color:var(--gold)">+${formatTL(h.rent)}/sn</b></span>
+              <span>İtibar: <b style="color:var(--cyan)">+${h.rep} ⭐</b></span>
+            </div>
+            ${isOwned
+              ? `<button class="btn btn-green" style="width:100%;" disabled>✅ TAPU SENDE (AKTİF KİRA)</button>`
+              : `<button class="btn btn-gold" style="width:100%;" onclick="buyHome('${h.id}')">🏠 Satın Al (${formatTL(h.price)})</button>`
             }
-        }
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
 
-        function setTool(tool) {
-            currentTool = currentTool === tool ? null : tool;
-            document.getElementById('penBtn').classList.remove('active');
-            document.getElementById('eraserBtn').classList.remove('active');
-            
-            if(currentTool) {
-                document.getElementById(tool + 'Btn').classList.add('active');
-                canvas.classList.add('active');
-            } else {
-                canvas.classList.remove('active');
+  // =========================================================================
+  // 3. LÜKS ARAÇ GALERİSİ & GARAJ
+  // =========================================================================
+  function buyCar(carId) {
+    const w = loadWorld();
+    const me = w.users[currentUser];
+    const c = CARS.find(x => x.id === carId);
+    if (!c) return;
+    me.cars = me.cars || [];
+    if (me.cars.includes(carId)) return toast("🚘 Bu araç zaten garajında!");
+    if (me.cash < c.price) return toast("❌ Yetersiz bakiye! Gereken: " + formatTL(c.price));
+
+    me.cash -= c.price;
+    me.cars.push(carId);
+    me.rep += c.rep;
+    saveWorld(w);
+    renderAll();
+    toast(`🚘 ${c.name} garajına eklendi! (+%${c.bonus} Proje Gelir Bonusu)`);
+  }
+
+  function renderCars(me) {
+    const ownedCars = me.cars || [];
+    document.getElementById("ownedCarsCount").innerText = `Garajdaki Araç: ${ownedCars.length} / ${CARS.length}`;
+    const filtered = CARS.filter(c => filterCarCat === "TÜMÜ" || c.cat === filterCarCat);
+
+    document.getElementById("carsGrid").innerHTML = filtered.map(c => {
+      const isOwned = ownedCars.includes(c.id);
+      return `
+        <div class="item-card ${isOwned ? 'owned' : ''}">
+          <div>
+            <span class="region-tag" style="background:rgba(139,92,246,0.18); color:#c4b5fd;">🚘 ${c.cat}</span>
+            <h4 style="font-size:15px; color:${c.color}; margin:3px 0;">${c.name}</h4>
+            <div style="font-size:12px; color:var(--muted);">Maks. Hız: <b>${c.speed}</b> • Prestij Bonusu: <b style="color:var(--green)">+%${c.bonus} Gelir</b></div>
+          </div>
+          <div>
+            <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:8px; padding-top:8px; border-top:1px solid var(--border);">
+              <span>Fiyat: <b style="color:var(--text)">${formatTL(c.price)}</b></span>
+              <span>İtibar: <b style="color:var(--cyan)">+${c.rep} ⭐</b></span>
+            </div>
+            ${isOwned
+              ? `<button class="btn btn-green" style="width:100%;" disabled>✅ GARAJINDA PARK HALİNDE</button>`
+              : `<button class="btn btn-blue" style="width:100%;" onclick="buyCar('${c.id}')">🔑 Satın Al (${formatTL(c.price)})</button>`
             }
-        }
+          </div>
+        </div>
+      `;
+    }).join("");
+  }
 
-        function setColor(color) {
-            ctx.strokeStyle = color;
-        }
+  // =========================================================================
+  // 4. CANLI BORSA & KRİPTO
+  // =========================================================================
+  function tradeStock(sym, qty) {
+    const w = loadWorld();
+    const me = w.users[currentUser];
+    const st = w.stocks[sym];
+    if (!st) return;
 
-        function clearCanvas() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
-        }
+    const owned = me.portfolio[sym] || 0;
+    if (qty > 0) {
+      const totalCost = st.price * qty;
+      if (me.cash < totalCost) return toast("❌ Yetersiz bakiye!");
+      me.cash -= totalCost;
+      me.portfolio[sym] = owned + qty;
+      toast(`📈 ${qty} adet ${sym} alındı!`);
+    } else {
+      const sellQty = Math.min(owned, Math.abs(qty));
+      if (sellQty <= 0) return toast("⚠️ Elinde satılacak " + sym + " yok!");
+      me.cash += st.price * sellQty;
+      me.portfolio[sym] = owned - sellQty;
+      toast(`💵 ${sellQty} adet ${sym} satıldı!`);
+    }
+    selectedStock = sym;
+    saveWorld(w);
+    renderAll();
+  }
 
-        canvas.addEventListener('mousedown', (e) => {
-            if (!currentTool) return;
-            isDrawing = true;
-            ctx.beginPath();
-            ctx.moveTo(e.clientX, e.clientY);
-        });
+  function renderStocks(w, me) {
+    document.getElementById("stockBoard").innerHTML = Object.entries(w.stocks).map(([sym, st]) => {
+      const prev = st.history[st.history.length - 2] || st.price;
+      const diffPct = (((st.price - prev) / prev) * 100).toFixed(2);
+      const isUp = st.price >= prev;
+      const owned = me.portfolio[sym] || 0;
 
-        canvas.addEventListener('mousemove', (e) => {
-            if (!isDrawing || !currentTool) return;
-            ctx.lineWidth = currentTool === 'eraser' ? 30 : 4;
-            ctx.lineCap = 'round';
-            if (currentTool === 'eraser') {
-                ctx.globalCompositeOperation = 'destination-out';
-            } else {
-                ctx.globalCompositeOperation = 'source-over';
-                ctx.strokeStyle = document.getElementById('colorPicker').value;
-            }
-            ctx.lineTo(e.clientX, e.clientY);
-            ctx.stroke();
-        });
+      return `
+        <div class="stock-row" onclick="selectedStock='${sym}'; renderStockChart(loadWorld());" style="cursor:pointer;">
+          <div><b>${sym}</b><div style="font-size:11px; color:var(--muted)">${st.name}</div></div>
+          <div><b>${formatTL(st.price)}</b><div class="${isUp ? 'up' : 'down'}" style="font-size:11px;">${isUp ? '▲' : '▼'} %${Math.abs(diffPct)}</div></div>
+          <div>Lot: <b>${owned}</b><div style="font-size:11px; color:var(--muted)">${formatTL(owned * st.price)}</div></div>
+          <div style="display:flex; gap:4px; justify-content:flex-end;" onclick="event.stopPropagation()">
+            <button class="btn btn-green" style="padding:6px 8px; font-size:11px;" onclick="tradeStock('${sym}', 1)">+1</button>
+            <button class="btn btn-blue" style="padding:6px 8px; font-size:11px;" onclick="tradeStock('${sym}', 10)">+10</button>
+            <button class="btn btn-red" style="padding:6px 8px; font-size:11px;" onclick="tradeStock('${sym}', -999999)">Sat</button>
+          </div>
+        </div>
+      `;
+    }).join("");
+    renderStockChart(w);
+  }
 
-        canvas.addEventListener('mouseup', () => { isDrawing = false; });
-        canvas.addEventListener('mouseleave', () => { isDrawing = false; });
-    </script>
+  function renderStockChart(w) {
+    const st = w.stocks[selectedStock] || w.stocks.TSFGY;
+    document.getElementById("chartAssetTitle").innerText = `Canlı Grafik: ${st.name} (${selectedStock})`;
+    document.getElementById("chartAssetPrice").innerText = formatTL(st.price);
+
+    const canvas = document.getElementById("stockChart");
+    const ctx = canvas.getContext("2d");
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+    const hist = st.history.slice(-28);
+    const minP = Math.min(...hist) * 0.985;
+    const maxP = Math.max(...hist) * 1.015;
+    const range = Math.max(1, maxP - minP);
+
+    ctx.strokeStyle = "#1e293b";
+    ctx.lineWidth = 1;
+    for (let i = 1; i < 5; i++) {
+      const y = (canvas.height / 5) * i;
+      ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(canvas.width, y); ctx.stroke();
+    }
+
+    ctx.strokeStyle = "#10b981";
+    ctx.lineWidth = 3;
+    ctx.beginPath();
+    hist.forEach((val, idx) => {
+      const x = (idx / Math.max(1, hist.length - 1)) * (canvas.width - 30) + 15;
+      const y = canvas.height - 20 - ((val - minP) / range) * (canvas.height - 40);
+      if (idx === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    });
+    ctx.stroke();
+  }
+
+  // =========================================================================
+  // 5. HOLDİNG, ORTAKLIK & CANLI SOHBET
+  // =========================================================================
+  function createHolding() {
+    const name = document.getElementById("newHoldingName").value.trim();
+    if (name.length < 3) return toast("⚠️ Holding adı en az 3 karakter olmalı!");
+    const w = loadWorld();
+    const me = w.users[currentUser];
+    if (me.cash < 50000) return toast("❌ Holding kurmak için 50.000 ₺ gerekli!");
+    if (w.holdings[name]) return toast("⚠️ Bu isimde bir holding zaten var!");
+
+    me.cash -= 50000;
+    me.holding = name;
+    w.holdings[name] = { owner: currentUser, vault: 50000, members: [currentUser] };
+    w.chat.push({ sender: "HABER", text: `🏢 ${currentUser}, "${name}" holdingini kurdu!` });
+    saveWorld(w);
+    renderAll();
+  }
+
+  function joinHolding(name) {
+    const w = loadWorld();
+    const me = w.users[currentUser];
+    const h = w.holdings[name];
+    if (!h) return;
+    me.holding = name;
+    if (!h.members.includes(currentUser)) h.members.push(currentUser);
+    w.chat.push({ sender: "HOLDİNG", text: `🤝 ${currentUser}, ${name} ortaklığına katıldı!` });
+    saveWorld(w);
+    renderAll();
+  }
+
+  function depositHolding() {
+    const amt = Math.floor(Number(document.getElementById("vaultDepositInput").value) || 0);
+    if (amt <= 0) return;
+    const w = loadWorld();
+    const me = w.users[currentUser];
+    if (!me.holding || me.cash < amt) return toast("❌ Yetersiz bakiye!");
+    me.cash -= amt;
+    w.holdings[me.holding].vault += amt;
+    w.chat.push({ sender: me.holding, text: `💰 ${currentUser} ortak kasaya ${formatTL(amt)} aktardı.` });
+    saveWorld(w);
+    renderAll();
+  }
+
+  function leaveHolding() {
+    const w = loadWorld();
+    const me = w.users[currentUser];
+    if (!me.holding) return;
+    const h = w.holdings[me.holding];
+    if (h) h.members = h.members.filter(m => m !== currentUser);
+    me.holding = null;
+    saveWorld(w);
+    renderAll();
+  }
+
+  function sendChat() {
+    const inp = document.getElementById("chatInput");
+    const txt = inp.value.trim();
+    if (!txt) return;
+    const w = loadWorld();
+    const isFounder = (localStorage.getItem(FOUNDER_LOCK_KEY) === currentUser);
+    w.chat.push({
+      sender: (isFounder ? "👑 [KURUCU] " : "") + currentUser,
+      text: txt
+    });
+    if (w.chat.length > 60) w.chat.shift();
+    inp.value = "";
+    saveWorld(w);
+    renderChat(w);
+  }
+
+  function renderHoldings(w, me) {
+    if (!me.holding) {
+      document.getElementById("noHoldingView").style.display = "block";
+      document.getElementById("activeHoldingView").style.display = "none";
+      document.getElementById("holdingList").innerHTML = Object.entries(w.holdings).map(([hName, h]) => `
+        <div class="player-item">
+          <div>
+            <b>🏢 ${hName}</b>
+            <div style="font-size:12px; color:var(--muted)">Kurucu: ${h.owner} • Ortak: ${h.members.length} • Kasa: ${formatTL(h.vault)}</div>
+          </div>
+          <button class="btn btn-blue" onclick="joinHolding('${hName}')">Katıl</button>
+        </div>
+      `).join("");
+    } else {
+      document.getElementById("noHoldingView").style.display = "none";
+      document.getElementById("activeHoldingView").style.display = "block";
+      const h = w.holdings[me.holding];
+      document.getElementById("myHoldingTitle").innerText = "🏢 " + me.holding + " (+%25 İnşaat Primi)";
+      document.getElementById("myHoldingVault").innerText = "Ortak Kasa: " + formatTL(h ? h.vault : 0);
+      document.getElementById("holdingMembers").innerHTML = (h ? h.members : [currentUser]).map(m => `
+        <div class="player-item"><span>👤 <b>${m}</b></span><span style="color:var(--green); font-size:12px;">● Aktif Ortak</span></div>
+      `).join("");
+    }
+    renderChat(w);
+  }
+
+  function renderChat(w) {
+    const box = document.getElementById("chatBox");
+    box.innerHTML = w.chat.map(c => `<div class="chat-msg"><b>${c.sender}:</b> ${c.text}</div>`).join("");
+    box.scrollTop = box.scrollHeight;
+  }
+
+  // =========================================================================
+  // 6. ZİNGİNLER LİGİ & 7. TEK KURUCU ADMIN
+  // =========================================================================
+  function calcNetWorth(u) {
+    const homeVal = (u.homes || []).reduce((s, id) => {
+      const h = HOMES.find(x => x.id === id);
+      return s + (h ? h.price : 0);
+    }, 0);
+    const carVal = (u.cars || []).reduce((s, id) => {
+      const c = CARS.find(x => x.id === id);
+      return s + (c ? c.price : 0);
+    }, 0);
+    return u.cash + homeVal + carVal;
+  }
+
+  function renderLeaderboard(w) {
+    const sorted = Object.entries(w.users)
+      .filter(([_, u]) => !u.banned)
+      .map(([name, u]) => ({ name, u, net: calcNetWorth(u) }))
+      .sort((a, b) => b.net - a.net);
+
+    document.getElementById("leaderboardList").innerHTML = sorted.map((item, i) => `
+      <div class="player-item">
+        <div>
+          <b style="color:${i===0?'var(--gold)':'var(--text)'}">#${i+1} ${item.name}</b>
+          <span style="font-size:12px; color:var(--muted);"> (${item.u.company})</span>
+          <div style="font-size:11.5px; color:#60a5fa;">
+            Mülk: ${(item.u.homes||[]).length} • Araç: ${(item.u.cars||[]).length} • Kira: +${formatTL(item.u.passive)}/sn
+          </div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-weight:800; color:var(--green); font-size:14.5px;">Servet: ${formatTL(item.net)}</div>
+          <div style="font-size:11px; color:var(--muted);">Nakit: ${formatTL(item.u.cash)}</div>
+        </div>
+      </div>
+    `).join("");
+  }
+
+  function verifyFounder() {
+    return currentUser && localStorage.getItem(FOUNDER_LOCK_KEY) === currentUser;
+  }
+
+  function populateAdminSelect() {
+    const sel = document.getElementById("admStockSelect");
+    sel.innerHTML = Object.keys(DEFAULT_STOCKS).map(s => `<option value="${s}">${s} - ${DEFAULT_STOCKS[s].name}</option>`).join("");
+  }
+
+  function adminGiveCash(mult) {
+    if (!verifyFounder()) return toast("⛔ Yetkisiz erişim! Sadece Tek Kurucu kullanabilir.");
+    const target = document.getElementById("admTargetUser").value.trim();
+    const amt = Math.abs(Number(document.getElementById("admCashAmount").value) || 0) * mult;
+    const w = loadWorld();
+    if (!w.users[target]) return toast("❌ Kullanıcı bulunamadı!");
+    w.users[target].cash = Math.max(0, w.users[target].cash + amt);
+    saveWorld(w);
+    renderAll();
+    toast(`👑 ${target} hesabına ${formatTL(amt)} uygulandı.`);
+  }
+
+  function adminManipulateStock(factor) {
+    if (!verifyFounder()) return toast("⛔ Yetkisiz erişim!");
+    const sym = document.getElementById("admStockSelect").value;
+    const w = loadWorld();
+    const st = w.stocks[sym];
+    if (!st) return;
+    st.price = Math.max(5, Math.round(st.price * factor * 100) / 100);
+    st.history.push(st.price);
+    w.chat.push({ sender: "👑 MERKEZ BANKASI", text: `${sym} varlığında olağanüstü hareket! Yeni fiyat: ${formatTL(st.price)}` });
+    saveWorld(w);
+    renderAll();
+  }
+
+  function adminAnnounce() {
+    if (!verifyFounder()) return toast("⛔ Yetkisiz erişim!");
+    const txt = document.getElementById("admAnnounceText").value.trim();
+    if (!txt) return;
+    const w = loadWorld();
+    w.chat.push({ sender: "👑 [KURUCU DUYURU]", text: txt });
+    document.getElementById("admAnnounceText").value = "";
+    saveWorld(w);
+    renderAll();
+    toast("📢 Küresel duyuru yayınlandı!");
+  }
+
+  function adminBanUser() {
+    if (!verifyFounder()) return toast("⛔ Yetkisiz erişim!");
+    const target = document.getElementById("admTargetUser").value.trim();
+    if (target === currentUser) return toast("⚠️ Kurucu kendi hesabını banlayamaz!");
+    const w = loadWorld();
+    if (!w.users[target]) return toast("❌ Kullanıcı bulunamadı!");
+    w.users[target].banned = true;
+    w.chat.push({ sender: "👑 SİSTEM", text: `🔨 ${target} Kurucu tarafından sunucudan yasaklandı.` });
+    saveWorld(w);
+    renderAll();
+  }
+
+  function renderAdminUsers(w) {
+    if (!verifyFounder()) return;
+    document.getElementById("adminUserTable").innerHTML = Object.entries(w.users).map(([uName, u]) => `
+      <div class="player-item">
+        <div>
+          <b>${uName}</b> (${u.company}) ${u.banned ? '<span style="color:var(--red)">[BANLI]</span>' : ''}
+          <div style="font-size:12px; color:var(--muted)">Nakit: ${formatTL(u.cash)} | Mülk: ${(u.homes||[]).length} | Araç: ${(u.cars||[]).length}</div>
+        </div>
+        <button class="btn btn-dark" onclick="document.getElementById('admTargetUser').value='${uName}'">Seç</button>
+      </div>
+    `).join("");
+  }
+
+  // =========================================================================
+  // ANA RENDER & CANLI OYUN DÖNGÜSÜ
+  // =========================================================================
+  function renderAll() {
+    if (!currentUser) return;
+    const w = loadWorld();
+    const me = w.users[currentUser];
+    if (!me) return;
+
+    document.getElementById("uiPlayer").innerText = `${currentUser} (${me.company})`;
+    document.getElementById("uiCash").innerText = formatTL(me.cash);
+    document.getElementById("uiPassive").innerText = `+${formatTL(me.passive)}/sn`;
+    document.getElementById("uiRep").innerText = `${me.rep || 0} ⭐`;
+    document.getElementById("uiHolding").innerText = me.holding || "Bağımsız";
+
+    renderConstruction(me);
+    renderHomes(me);
+    renderCars(me);
+    renderStocks(w, me);
+    renderHoldings(w, me);
+    renderLeaderboard(w);
+    renderAdminUsers(w);
+  }
+
+  // Sayfa açıldığında aktif oturum varsa otomatik giriş yap
+  window.addEventListener("DOMContentLoaded", () => {
+    const savedSession = localStorage.getItem(SESSION_KEY);
+    if (savedSession) {
+      const w = loadWorld();
+      if (w.users[savedSession] && !w.users[savedSession].banned) {
+        loginSuccess(savedSession);
+      }
+    }
+  });
+
+  setInterval(() => {
+    if (!currentUser) return;
+    const w = loadWorld();
+    const me = w.users[currentUser];
+    if (!me || me.banned) return;
+
+    if (me.passive > 0) {
+      me.cash += me.passive;
+    }
+
+    if (me.activeProject && me.activeProject.progress < 100) {
+      me.activeProject.progress = Math.min(100, me.activeProject.progress + 2.5);
+    }
+
+    Object.values(w.stocks).forEach(st => {
+      const changePct = (Math.random() - 0.49) * 0.05;
+      st.price = Math.max(5, Math.round(st.price * (1 + changePct) * 100) / 100);
+      st.history.push(st.price);
+      if (st.history.length > 35) st.history.shift();
+    });
+
+    Object.values(w.users).forEach(u => {
+      if (u.isBot) u.cash += u.passive;
+    });
+
+    saveWorld(w);
+    renderAll();
+  }, 1000);
+</script>
 </body>
 </html>
