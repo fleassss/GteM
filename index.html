@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MÜTEAHHİT ONLINE — Gerçek Çok Oyunculu Emlak, Galeri & Canlı Borsa</title>
+  <title>MÜTEAHHİT ONLINE — Gerçek Çok Oyunculu Sunucu</title>
   <style>
     :root {
       --bg: #070b12;
@@ -199,7 +199,7 @@
     <div class="auth-msg" id="authMsg"></div>
 
     <div class="info-box">
-      🌐 <b>Gerçek Online Sunucu & Bulut Kayıt:</b> Kayıt olan tüm oyuncular ortak bulut veritabanına kaydedilir. Farklı telefon veya bilgisayarlardan giren herkes birbirini <b>Zenginler Ligi</b>nde, <b>Holding</b>lerde ve <b>Canlı Sohbet</b>te anında görür!
+      🌐 <b>Gerçek Firebase Bulut Sunucusu:</b> Tüm hesaplar doğrudan bulut veritabanına kaydedilir. Başka telefon veya bilgisayardan giren herkes anında <b>Zenginler Ligi</b>nde, <b>Holding</b>lerde ve <b>Canlı Sohbet</b>te görünür!
     </div>
   </div>
 </div>
@@ -208,8 +208,8 @@
 <header>
   <div class="brand">
     <h2>🏗️ MÜTEAHHİT ONLINE</h2>
-    <span class="badge-live" id="netStatusBadge">● ONLINE SUNUCU</span>
-    <span class="badge-save" id="saveIndicator">☁️ Bulut Kayıtlı</span>
+    <span class="badge-live" id="netStatusBadge">● ONLINE BAĞLANIYOR...</span>
+    <span class="badge-save" id="saveIndicator">☁️ Bulut Senkronize</span>
   </div>
   <div class="stats-bar">
     <div class="stat-pill"><span>MÜTEAHHİT / ŞİRKET</span><div id="uiPlayer">-</div></div>
@@ -366,12 +366,11 @@
 
 <script>
   // =========================================================================
-  // GERÇEK BULUT + YEREL HİBRİT ONLINE VERİTABANI (GITHUB PAGES UYUMLU)
-  // Tüm cihazlardan kayıt olan gerçek oyuncular ortak sunucu havuzunda birleşir!
+  // GERÇEK FIREBASE REST API ONLINE VERİTABANI (CORS ENGELSİZ & ANLIK)
   // =========================================================================
-  const CLOUD_URL = "https://kvdb.io/A2v9kLmP8xQrT4wN7zBc1D/muteahhit_online_global_v3";
-  const LOCAL_CACHE_KEY = "MUTEAHHIT_ONLINE_V3_CACHE";
-  const SESSION_KEY = "MUTEAHHIT_V3_SESSION";
+  const DB_BASE = "https://muteahhit-online-tr-default-rtdb.firebaseio.com/server_v1";
+  const LOCAL_CACHE_KEY = "MUTEAHHIT_ONLINE_V4_CACHE";
+  const SESSION_KEY = "MUTEAHHIT_V4_SESSION";
 
   const DEFAULT_STOCKS = {
     TSFGY: { name: "TSF Gayrimenkul", price: 120, history: [110, 114, 112, 118, 120] },
@@ -436,7 +435,11 @@
   let filterProjectRegion = "TÜMÜ";
   let filterHomeRegion = "TÜMÜ";
   let filterCarCat = "TÜMÜ";
-  let isSyncing = false;
+
+  // Firebase anahtarlarında geçersiz karakterleri temizle
+  function safeKey(str) {
+    return str.replace(/[.#$\[\]\/]/g, "_");
+  }
 
   function getDefaultWorld() {
     return {
@@ -444,7 +447,7 @@
       holdings: {},
       stocks: JSON.parse(JSON.stringify(DEFAULT_STOCKS)),
       chat: [
-        { sender: "SİSTEM", text: "Müteahhit Online sunucusuna hoş geldiniz! Kayıt olan tüm oyuncular Zenginler Ligi'nde canlı sıralanır." }
+        { sender: "SİSTEM", text: "Müteahhit Online sunucusuna hoş geldiniz! Tüm oyuncular Zenginler Ligi'nde canlı sıralanır." }
       ]
     };
   }
@@ -463,90 +466,71 @@
     } catch (e) {}
   }
 
-  // Buluttan en güncel veriyi çek ve yerel önbellekle birleştir
+  // Tüm sunucu verisini Firebase'den çek (Her oyuncu kendi düğümüne yazdığı için veri ezilmez!)
   async function fetchCloudWorld() {
     try {
-      const res = await fetch(CLOUD_URL, { method: "GET", cache: "no-store" });
+      const res = await fetch(`${DB_BASE}.json?t=${Date.now()}`);
       if (res.ok) {
-        const text = await res.text();
-        if (text && text.trim().startsWith("{")) {
-          const cloudData = JSON.parse(text);
-          const localData = getLocalWorld();
-          // Tüm kayıtlı kullanıcıları kaybetmemek için birleştir
-          const mergedUsers = { ...(localData.users || {}), ...(cloudData.users || {}) };
-          if (currentUser && localData.users && localData.users[currentUser]) {
-            mergedUsers[currentUser] = localData.users[currentUser];
-          }
-          const merged = {
-            users: mergedUsers,
-            holdings: { ...(localData.holdings || {}), ...(cloudData.holdings || {}) },
-            stocks: cloudData.stocks || localData.stocks || JSON.parse(JSON.stringify(DEFAULT_STOCKS)),
-            chat: (cloudData.chat && cloudData.chat.length) ? cloudData.chat : localData.chat
-          };
-          worldState = merged;
-          setLocalWorld(merged);
-          document.getElementById("netStatusBadge").innerText = "● ONLINE SUNUCU BAĞLI";
-          return merged;
+        const data = await res.json();
+        const local = getLocalWorld();
+        const cloudUsers = (data && data.users) ? data.users : {};
+        const mergedUsers = { ...(local.users || {}), ...cloudUsers };
+        if (currentUser && local.users && local.users[currentUser]) {
+          mergedUsers[currentUser] = local.users[currentUser];
         }
+
+        let chatArr = [];
+        if (data && data.chat) {
+          chatArr = Array.isArray(data.chat) ? data.chat.filter(Boolean) : Object.values(data.chat);
+        } else {
+          chatArr = local.chat || [];
+        }
+
+        worldState = {
+          users: mergedUsers,
+          holdings: (data && data.holdings) ? data.holdings : (local.holdings || {}),
+          stocks: (data && data.stocks) ? data.stocks : (local.stocks || JSON.parse(JSON.stringify(DEFAULT_STOCKS))),
+          chat: chatArr.slice(-50)
+        };
+        setLocalWorld(worldState);
+        document.getElementById("netStatusBadge").innerText = "● CANLI ONLINE SUNUCU";
+        document.getElementById("netStatusBadge").style.color = "#10b981";
+        return worldState;
       }
     } catch (err) {
-      document.getElementById("netStatusBadge").innerText = "● YEREL / YEDEK MOD";
+      document.getElementById("netStatusBadge").innerText = "● BAĞLANTI YENİLENİYOR";
     }
     worldState = getLocalWorld();
     return worldState;
   }
 
-  // Değişiklikleri hem yerel önbelleğe hem bulut sunucusuna yaz
-  async function pushCloudWorld(w, showNotify = false) {
-    worldState = w;
-    setLocalWorld(w);
-    const ind = document.getElementById("saveIndicator");
-    if (ind) ind.innerText = "☁️ Kaydedildi (" + new Date().toLocaleTimeString("tr-TR") + ")";
+  // Sadece aktif kullanıcının verisini PATCH ile buluta yazar -> Başka oyuncunun verisini ASLA silmez!
+  async function saveMyUserToCloud(showToast = false) {
+    if (!currentUser || !worldState || !worldState.users[currentUser]) return;
+    const me = worldState.users[currentUser];
+    me.lastSeen = Date.now();
+    setLocalWorld(worldState);
 
-    if (isSyncing) return;
-    isSyncing = true;
     try {
-      // Önce buluttaki diğer oyuncuların son durumunu çekip üzerine yazmadan birleştir
-      const res = await fetch(CLOUD_URL, { method: "GET", cache: "no-store" });
-      let latestCloud = null;
-      if (res.ok) {
-        const txt = await res.text();
-        if (txt && txt.trim().startsWith("{")) latestCloud = JSON.parse(txt);
-      }
-
-      const finalUsers = { ...(latestCloud?.users || {}), ...(w.users || {}) };
-      if (currentUser && w.users[currentUser]) {
-        w.users[currentUser].lastSeen = Date.now();
-        finalUsers[currentUser] = w.users[currentUser];
-      }
-
-      const payload = {
-        users: finalUsers,
-        holdings: { ...(latestCloud?.holdings || {}), ...(w.holdings || {}) },
-        stocks: w.stocks,
-        chat: (w.chat || []).slice(-60)
-      };
-
-      await fetch(CLOUD_URL, {
-        method: "POST",
+      const key = safeKey(currentUser);
+      await fetch(`${DB_BASE}/users/${key}.json`, {
+        method: "PUT",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(payload)
+        body: JSON.stringify(me)
       });
-
-      worldState = payload;
-      setLocalWorld(payload);
-      if (showNotify) toast("☁️ Tüm verilerin ve sıralaman online sunucuya kaydedildi!");
+      const ind = document.getElementById("saveIndicator");
+      if (ind) ind.innerText = "☁️ Kaydedildi (" + new Date().toLocaleTimeString("tr-TR") + ")";
+      if (showToast) toast("☁️ Hesabın ve sıralaman online sunucuya kaydedildi!");
     } catch (e) {
-      if (showNotify) toast("💾 Veriler cihazına kaydedildi!");
-    } finally {
-      isSyncing = false;
+      if (showToast) toast("💾 Yerel önbelleğe kaydedildi.");
     }
   }
 
   async function syncNow(notify) {
-    if (!worldState) worldState = getLocalWorld();
-    await pushCloudWorld(worldState, notify);
+    await saveMyUserToCloud(false);
+    await fetchCloudWorld();
     renderAll();
+    if (notify) toast("🌐 Sunucu yenilendi! Tüm online oyuncular güncellendi.");
   }
 
   function toast(msg) {
@@ -562,7 +546,7 @@
   }
 
   // =========================================================================
-  // LOGIN & HESAP AÇMA (BULUT SENKRONİZASYONLU)
+  // LOGIN & HESAP AÇMA
   // =========================================================================
   function switchAuth(mode) {
     authMode = mode;
@@ -591,16 +575,18 @@
     msg.innerText = "Online sunucuya bağlanılıyor...";
 
     const w = await fetchCloudWorld();
+    const key = safeKey(u);
 
     if (authMode === "register") {
-      if (w.users[u]) {
+      if (w.users[key] || w.users[u]) {
         btn.disabled = false;
         msg.style.color = "#ef4444";
-        msg.innerText = "Bu kullanıcı adı zaten alınmış! Giriş Yap sekmesini kullanın.";
+        msg.innerText = "Bu kullanıcı adı zaten kayıtlı! Giriş Yap sekmesini kullanın.";
         return;
       }
 
-      w.users[u] = {
+      const newUserObj = {
+        username: u,
         pass: p,
         company: c,
         cash: 75000,
@@ -613,57 +599,70 @@
         activeProject: null,
         lastSeen: Date.now()
       };
-      w.chat.push({ sender: "SİSTEM", text: `🏗️ ${c} (${u}) online sunucuya katıldı!` });
-      currentUser = u;
-      await pushCloudWorld(w, false);
+
+      w.users[key] = newUserObj;
+      currentUser = key;
+      worldState = w;
+      await saveMyUserToCloud(false);
+
+      // Sohbete katılım mesajı at
+      await fetch(`${DB_BASE}/chat.json`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ sender: "SİSTEM", text: `🏗️ ${c} (${u}) online sunucuya katıldı!` })
+      });
+
       btn.disabled = false;
-      loginSuccess(u);
+      loginSuccess(key);
     } else {
-      const userObj = w.users[u];
+      const userObj = w.users[key] || w.users[u];
+      const foundKey = w.users[key] ? key : u;
       if (!userObj || userObj.pass !== p) {
         btn.disabled = false;
         msg.style.color = "#ef4444";
         msg.innerText = "Kullanıcı adı veya şifre hatalı!";
         return;
       }
+      userObj.username = userObj.username || u;
       userObj.homes = userObj.homes || [];
       userObj.cars = userObj.cars || [];
       userObj.portfolio = userObj.portfolio || {};
       userObj.rep = userObj.rep || 0;
       userObj.lastSeen = Date.now();
-      currentUser = u;
-      await pushCloudWorld(w, false);
+      currentUser = foundKey;
+      worldState = w;
+      await saveMyUserToCloud(false);
       btn.disabled = false;
-      loginSuccess(u);
+      loginSuccess(foundKey);
     }
   }
 
-  function loginSuccess(username) {
-    currentUser = username;
-    localStorage.setItem(SESSION_KEY, username);
+  function loginSuccess(userKey) {
+    currentUser = userKey;
+    localStorage.setItem(SESSION_KEY, userKey);
     document.getElementById("authScreen").style.display = "none";
-    toast("🌐 Online sunucuya bağlandın! Hoş geldin, " + username);
+    const displayName = worldState.users[userKey]?.username || userKey;
+    toast("🌐 Online sunucuya bağlandın! Hoş geldin, " + displayName);
     initFilters();
     renderAll();
   }
 
   async function logout() {
-    await syncNow(false);
+    await saveMyUserToCloud(false);
     currentUser = null;
     localStorage.removeItem(SESSION_KEY);
     document.getElementById("authScreen").style.display = "flex";
   }
 
-  function openTab(tabName, btn) {
+  async function openTab(tabName, btn) {
     document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
     document.getElementById("tab-" + tabName).classList.add("active");
     btn.classList.add("active");
     if (tabName === "siralama" || tabName === "ortaklik") {
-      fetchCloudWorld().then(() => renderAll());
-    } else {
-      renderAll();
+      await fetchCloudWorld();
     }
+    renderAll();
   }
 
   // =========================================================================
@@ -699,7 +698,7 @@
 
     me.cash -= proj.cost;
     me.activeProject = { ...proj, progress: 0 };
-    pushCloudWorld(w);
+    saveMyUserToCloud();
     renderAll();
     toast(`🏗️ ${proj.region} — ${proj.name} şantiyesi kuruldu!`);
   }
@@ -738,7 +737,7 @@
       toast(`🏢 Kiraya verildi! Yeni kira geliri: +${formatTL(rentAdd)}/sn`);
     }
     me.activeProject = null;
-    pushCloudWorld(w);
+    saveMyUserToCloud();
     renderAll();
   }
 
@@ -843,7 +842,7 @@
     me.homes.push(homeId);
     me.passive += h.rent;
     me.rep += h.rep;
-    pushCloudWorld(w);
+    saveMyUserToCloud();
     renderAll();
     toast(`🏠 ${h.region} — ${h.name} tapusu alındı! (+${formatTL(h.rent)}/sn kira)`);
   }
@@ -892,7 +891,7 @@
     me.cash -= c.price;
     me.cars.push(carId);
     me.rep += c.rep;
-    pushCloudWorld(w);
+    saveMyUserToCloud();
     renderAll();
     toast(`🚘 ${c.name} garajına eklendi! (+%${c.bonus} Proje Gelir Bonusu)`);
   }
@@ -935,6 +934,7 @@
     const st = w.stocks[sym];
     if (!st) return;
 
+    me.portfolio = me.portfolio || {};
     const owned = me.portfolio[sym] || 0;
     if (qty > 0) {
       const totalCost = st.price * qty;
@@ -950,7 +950,7 @@
       toast(`💵 ${sellQty} adet ${sym} satıldı!`);
     }
     selectedStock = sym;
-    pushCloudWorld(w);
+    saveMyUserToCloud();
     renderAll();
   }
 
@@ -959,7 +959,7 @@
       const prev = st.history[st.history.length - 2] || st.price;
       const diffPct = (((st.price - prev) / prev) * 100).toFixed(2);
       const isUp = st.price >= prev;
-      const owned = me.portfolio[sym] || 0;
+      const owned = (me.portfolio && me.portfolio[sym]) || 0;
 
       return `
         <div class="stock-row" onclick="selectedStock='${sym}'; renderStockChart(worldState);" style="cursor:pointer;">
@@ -1017,26 +1017,52 @@
     if (name.length < 3) return toast("⚠️ Holding adı en az 3 karakter olmalı!");
     const w = await fetchCloudWorld();
     const me = w.users[currentUser];
+    const displayName = me.username || currentUser;
     if (me.cash < 50000) return toast("❌ Holding kurmak için 50.000 ₺ gerekli!");
-    if (w.holdings[name]) return toast("⚠️ Bu isimde bir holding zaten var!");
+    if (w.holdings[safeKey(name)]) return toast("⚠️ Bu isimde bir holding zaten var!");
 
     me.cash -= 50000;
     me.holding = name;
-    w.holdings[name] = { owner: currentUser, vault: 50000, members: [currentUser] };
-    w.chat.push({ sender: "HABER", text: `🏢 ${currentUser}, "${name}" holdingini kurdu!` });
-    await pushCloudWorld(w);
+    const hObj = { name: name, owner: displayName, vault: 50000, members: [displayName] };
+    w.holdings[safeKey(name)] = hObj;
+
+    await saveMyUserToCloud(false);
+    await fetch(`${DB_BASE}/holdings/${safeKey(name)}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(hObj)
+    });
+    await fetch(`${DB_BASE}/chat.json`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sender: "HABER", text: `🏢 ${displayName}, "${name}" holdingini kurdu!` })
+    });
+    await fetchCloudWorld();
     renderAll();
   }
 
-  async function joinHolding(name) {
+  async function joinHolding(hKey) {
     const w = await fetchCloudWorld();
     const me = w.users[currentUser];
-    const h = w.holdings[name];
+    const displayName = me.username || currentUser;
+    const h = w.holdings[hKey];
     if (!h) return;
-    me.holding = name;
-    if (!h.members.includes(currentUser)) h.members.push(currentUser);
-    w.chat.push({ sender: "HOLDİNG", text: `🤝 ${currentUser}, ${name} ortaklığına katıldı!` });
-    await pushCloudWorld(w);
+    me.holding = h.name || hKey;
+    h.members = h.members || [];
+    if (!h.members.includes(displayName)) h.members.push(displayName);
+
+    await saveMyUserToCloud(false);
+    await fetch(`${DB_BASE}/holdings/${hKey}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(h)
+    });
+    await fetch(`${DB_BASE}/chat.json`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sender: "HOLDİNG", text: `🤝 ${displayName}, ${me.holding} ortaklığına katıldı!` })
+    });
+    await fetchCloudWorld();
     renderAll();
   }
 
@@ -1045,22 +1071,48 @@
     if (amt <= 0) return;
     const w = await fetchCloudWorld();
     const me = w.users[currentUser];
+    const displayName = me.username || currentUser;
     if (!me.holding || me.cash < amt) return toast("❌ Yetersiz bakiye!");
+    const hKey = safeKey(me.holding);
+    const h = w.holdings[hKey];
+    if (!h) return;
+
     me.cash -= amt;
-    w.holdings[me.holding].vault += amt;
-    w.chat.push({ sender: me.holding, text: `💰 ${currentUser} ortak kasaya ${formatTL(amt)} aktardı.` });
-    await pushCloudWorld(w);
+    h.vault = (h.vault || 0) + amt;
+    await saveMyUserToCloud(false);
+    await fetch(`${DB_BASE}/holdings/${hKey}.json`, {
+      method: "PUT",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(h)
+    });
+    await fetch(`${DB_BASE}/chat.json`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sender: me.holding, text: `💰 ${displayName} ortak kasaya ${formatTL(amt)} aktardı.` })
+    });
+    document.getElementById("vaultDepositInput").value = "";
+    await fetchCloudWorld();
     renderAll();
   }
 
   async function leaveHolding() {
     const w = await fetchCloudWorld();
     const me = w.users[currentUser];
+    const displayName = me.username || currentUser;
     if (!me.holding) return;
-    const h = w.holdings[me.holding];
-    if (h) h.members = h.members.filter(m => m !== currentUser);
+    const hKey = safeKey(me.holding);
+    const h = w.holdings[hKey];
+    if (h && h.members) {
+      h.members = h.members.filter(m => m !== displayName);
+      await fetch(`${DB_BASE}/holdings/${hKey}.json`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(h)
+      });
+    }
     me.holding = null;
-    await pushCloudWorld(w);
+    await saveMyUserToCloud(false);
+    await fetchCloudWorld();
     renderAll();
   }
 
@@ -1068,12 +1120,17 @@
     const inp = document.getElementById("chatInput");
     const txt = inp.value.trim();
     if (!txt) return;
-    const w = await fetchCloudWorld();
-    w.chat.push({ sender: currentUser, text: txt });
-    if (w.chat.length > 60) w.chat.shift();
+    const w = worldState || getLocalWorld();
+    const displayName = w.users[currentUser]?.username || currentUser;
     inp.value = "";
-    await pushCloudWorld(w);
-    renderChat(w);
+
+    await fetch(`${DB_BASE}/chat.json`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ sender: displayName, text: txt })
+    });
+    await fetchCloudWorld();
+    renderChat(worldState);
   }
 
   function renderHoldings(w, me) {
@@ -1083,22 +1140,22 @@
       document.getElementById("activeHoldingView").style.display = "none";
       document.getElementById("holdingList").innerHTML = holdingsList.length === 0
         ? `<p style="font-size:12.5px; color:var(--muted);">Henüz kurulu bir holding yok. İlk holdingi sen kurabilirsin!</p>`
-        : holdingsList.map(([hName, h]) => `
+        : holdingsList.map(([hKey, h]) => `
           <div class="player-item">
             <div>
-              <b>🏢 ${hName}</b>
-              <div style="font-size:12px; color:var(--muted)">Kurucu: ${h.owner} • Ortak: ${(h.members||[]).length} • Kasa: ${formatTL(h.vault)}</div>
+              <b>🏢 ${h.name || hKey}</b>
+              <div style="font-size:12px; color:var(--muted)">Kurucu: ${h.owner} • Ortak: ${(h.members||[]).length} • Kasa: ${formatTL(h.vault || 0)}</div>
             </div>
-            <button class="btn btn-blue" onclick="joinHolding('${hName}')">Katıl</button>
+            <button class="btn btn-blue" onclick="joinHolding('${hKey}')">Katıl</button>
           </div>
         `).join("");
     } else {
       document.getElementById("noHoldingView").style.display = "none";
       document.getElementById("activeHoldingView").style.display = "block";
-      const h = w.holdings[me.holding];
+      const h = w.holdings[safeKey(me.holding)];
       document.getElementById("myHoldingTitle").innerText = "🏢 " + me.holding + " (+%25 İnşaat Primi)";
       document.getElementById("myHoldingVault").innerText = "Ortak Kasa: " + formatTL(h ? h.vault : 0);
-      document.getElementById("holdingMembers").innerHTML = (h ? h.members : [currentUser]).map(m => `
+      document.getElementById("holdingMembers").innerHTML = (h && h.members ? h.members : [me.username || currentUser]).map(m => `
         <div class="player-item"><span>👤 <b>${m}</b></span><span style="color:var(--green); font-size:12px;">● Ortak</span></div>
       `).join("");
     }
@@ -1132,7 +1189,7 @@
 
   function renderLeaderboard(w) {
     const allUsers = Object.entries(w.users || {});
-    document.getElementById("totalPlayersBadge").innerText = `Kayıtlı Oyuncu: ${allUsers.length}`;
+    document.getElementById("totalPlayersBadge").innerText = `Kayıtlı Online Oyuncu: ${allUsers.length}`;
 
     if (allUsers.length === 0) {
       document.getElementById("leaderboardList").innerHTML = `<p style="color:var(--muted);">Henüz kayıtlı oyuncu bulunmuyor.</p>`;
@@ -1140,15 +1197,15 @@
     }
 
     const sorted = allUsers
-      .map(([name, u]) => ({ name, u, net: calcNetWorth(u, w.stocks) }))
+      .map(([key, u]) => ({ key, name: u.username || key, u, net: calcNetWorth(u, w.stocks) }))
       .sort((a, b) => b.net - a.net);
 
     const now = Date.now();
     document.getElementById("leaderboardList").innerHTML = sorted.map((item, i) => {
-      const isOnline = item.u.lastSeen && (now - item.u.lastSeen < 25000);
-      const isMe = item.name === currentUser;
+      const isOnline = item.u.lastSeen && (now - item.u.lastSeen < 30000);
+      const isMe = item.key === currentUser;
       return `
-        <div class="player-item" style="${isMe ? 'border-color: var(--gold); background: rgba(245,185,66,0.06);' : ''}">
+        <div class="player-item" style="${isMe ? 'border-color: var(--gold); background: rgba(245,185,66,0.07);' : ''}">
           <div>
             <span class="${isOnline ? 'online-dot' : 'offline-dot'}"></span>
             <b style="color:${i===0?'var(--gold)':'var(--text)'}">#${i+1} ${item.name} ${isMe ? '(SEN)' : ''}</b>
@@ -1167,7 +1224,7 @@
   }
 
   // =========================================================================
-  // ANA RENDER & PERİYODİK BULUT SENKRONİZASYONU
+  // ANA RENDER & PERİYODİK CANLI SUNUCU SENKRONİZASYONU
   // =========================================================================
   function renderAll() {
     if (!currentUser) return;
@@ -1175,7 +1232,8 @@
     const me = w.users[currentUser];
     if (!me) return;
 
-    document.getElementById("uiPlayer").innerText = `${currentUser} (${me.company})`;
+    const displayName = me.username || currentUser;
+    document.getElementById("uiPlayer").innerText = `${displayName} (${me.company})`;
     document.getElementById("uiCash").innerText = formatTL(me.cash);
     document.getElementById("uiPassive").innerText = `+${formatTL(me.passive)}/sn`;
     document.getElementById("uiRep").innerText = `${me.rep || 0} ⭐`;
@@ -1223,11 +1281,13 @@
     setLocalWorld(w);
     renderAll();
 
-    // Her 5 saniyede bir tüm kayıtlı oyuncuları ve servetleri bulut sunucusuyla senkronize et
+    // Her 4 saniyede bir kendi hesabını buluta kaydet ve diğer tüm online oyuncuları çek
     tickCounter++;
-    if (tickCounter % 5 === 0) {
-      await pushCloudWorld(w, false);
+    if (tickCounter % 4 === 0) {
+      await saveMyUserToCloud(false);
+      await fetchCloudWorld();
       renderLeaderboard(worldState);
+      renderHoldings(worldState, worldState.users[currentUser]);
     }
   }, 1000);
 </script>
