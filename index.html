@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MÜTEAHHİT ONLINE 2.0 — 12 Bölge Emlak, Lüks Galeri, Canlı Borsa & Holding</title>
+  <title>MÜTEAHHİT ONLINE — Gerçek Çok Oyunculu Emlak, Galeri & Canlı Borsa</title>
   <style>
     :root {
       --bg: #070b12;
@@ -28,7 +28,7 @@
       display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 16px;
     }
     .auth-card {
-      width: 100%; max-width: 450px; background: var(--panel); border: 1px solid var(--border);
+      width: 100%; max-width: 440px; background: var(--panel); border: 1px solid var(--border);
       border-radius: 18px; padding: 28px; box-shadow: 0 25px 60px rgba(0,0,0,0.8);
     }
     .auth-logo { text-align: center; margin-bottom: 18px; }
@@ -57,12 +57,11 @@
     .btn-green { background: var(--green); color: #fff; }
     .btn-red { background: var(--red); color: #fff; }
     .btn-blue { background: var(--blue); color: #fff; }
-    .btn-purple { background: var(--purple); color: #fff; }
     .btn-dark { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
     .auth-msg { margin-top: 12px; font-size: 13px; text-align: center; min-height: 18px; }
-    .founder-hint {
-      margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: rgba(245, 185, 66, 0.08);
-      border: 1px dashed rgba(245, 185, 66, 0.4); font-size: 11.5px; color: #fcd34d; line-height: 1.45;
+    .info-box {
+      margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: rgba(16, 185, 129, 0.08);
+      border: 1px solid rgba(16, 185, 129, 0.35); font-size: 11.5px; color: #a7f3d0; line-height: 1.45;
     }
 
     /* HEADER */
@@ -81,10 +80,6 @@
       background: rgba(59, 130, 246, 0.16); color: #60a5fa; border: 1px solid rgba(59, 130, 246, 0.4);
       padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 700;
     }
-    .badge-founder {
-      background: linear-gradient(90deg, #f59e0b, #ef4444); color: #fff;
-      padding: 3px 10px; border-radius: 99px; font-size: 11px; font-weight: 800;
-    }
     .stats-bar { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
     .stat-pill {
       background: var(--bg); border: 1px solid var(--border); padding: 6px 11px; border-radius: 9px;
@@ -102,8 +97,6 @@
       background: var(--panel); color: var(--muted); font-weight: 700; cursor: pointer; font-size: 12.5px;
     }
     .nav-btn.active { background: var(--gold); color: #0a0e17; border-color: var(--gold); }
-    .nav-btn.admin-tab { border-color: #ef4444; color: #fca5a5; display: none; }
-    .nav-btn.admin-tab.active { background: #ef4444; color: #fff; }
 
     /* MAIN LAYOUT */
     main { max-width: 1400px; margin: 0 auto; padding: 18px; }
@@ -119,7 +112,6 @@
     }
     .card h3 { font-size: 15.5px; color: var(--gold); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 
-    /* FILTER CHIPS */
     .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
     .chip {
       padding: 6px 11px; border-radius: 99px; background: var(--bg); border: 1px solid var(--border);
@@ -127,7 +119,6 @@
     }
     .chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 
-    /* CONSTRUCTION CANVAS */
     #siteCanvas {
       width: 100%; height: 240px; background: linear-gradient(180deg, #0d1930 0%, #1a2d4d 72%, #292524 72%, #1c1917 100%);
       border-radius: 12px; border: 1px solid var(--border); cursor: pointer; display: block;
@@ -135,7 +126,6 @@
     .progress-wrap { background: var(--bg); height: 13px; border-radius: 99px; overflow: hidden; margin: 10px 0; border: 1px solid var(--border); }
     .progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--green)); width: 0%; transition: width 0.25s; }
 
-    /* PROPERTY & CAR CARDS */
     .item-card {
       background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 13px;
       display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
@@ -146,7 +136,6 @@
       background: rgba(59, 130, 246, 0.16); color: #60a5fa; margin-bottom: 4px;
     }
 
-    /* STOCKS */
     #stockChart { width: 100%; height: 215px; background: #060a10; border-radius: 10px; border: 1px solid var(--border); display: block; }
     .stock-row {
       display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.65fr; align-items: center; gap: 6px;
@@ -156,7 +145,6 @@
     .up { color: var(--green); font-weight: 700; }
     .down { color: var(--red); font-weight: 700; }
 
-    /* CHAT & PLAYERS */
     .chat-box {
       height: 230px; overflow-y: auto; background: var(--bg); border: 1px solid var(--border);
       border-radius: 10px; padding: 10px; margin-bottom: 10px; font-size: 13px;
@@ -164,11 +152,16 @@
     .chat-msg { margin-bottom: 7px; line-height: 1.4; }
     .chat-msg b { color: var(--gold); }
     .player-item {
-      display: flex; align-items: center; justify-content: space-between; padding: 10px;
+      display: flex; align-items: center; justify-content: space-between; padding: 11px;
       background: var(--bg); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px;
     }
+    .online-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--green); margin-right: 5px;
+    }
+    .offline-dot {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: #64748b; margin-right: 5px;
+    }
 
-    .admin-danger { border: 1px solid rgba(239, 68, 68, 0.55); background: rgba(239, 68, 68, 0.05); }
     .toast {
       position: fixed; bottom: 18px; right: 18px; background: var(--panel-2); border-left: 4px solid var(--gold);
       padding: 12px 16px; border-radius: 10px; box-shadow: 0 12px 30px rgba(0,0,0,0.65); z-index: 9999;
@@ -183,8 +176,8 @@
 <div id="authScreen">
   <div class="auth-card">
     <div class="auth-logo">
-      <h1>🏗️ MÜTEAHHİT ONLINE 2.0</h1>
-      <p>12 Bölge Emlak • Lüks Galeri • Canlı Borsa • Çok Oyunculu Holding</p>
+      <h1>🏗️ MÜTEAHHİT ONLINE</h1>
+      <p>Gerçek Çok Oyunculu Sunucu • 12 Bölge Emlak • Galeri • Canlı Borsa</p>
     </div>
     <div class="auth-tabs">
       <button class="auth-tab active" id="tabLogin" onclick="switchAuth('login')">GİRİŞ YAP</button>
@@ -205,9 +198,8 @@
     <button class="btn btn-gold" id="authSubmitBtn" onclick="handleAuth()">HESABA GİRİŞ YAP</button>
     <div class="auth-msg" id="authMsg"></div>
 
-    <div class="founder-hint">
-      💾 <b>Otomatik Hesap Kayıt Sistemi:</b> Tüm mülkleriniz, araçlarınız, borsa portföyünüz ve nakit paranız hesabınıza otomatik kaydedilir.<br/>
-      👑 <b>Tek Kurucu Kilidi:</b> İlk kayıt olan hesap sistemin <b>Tek Sahibi (Admin)</b> olarak kilitlenir; başka hiçbir hesap admin paneline erişemez.
+    <div class="info-box">
+      🌐 <b>Gerçek Online Sunucu & Bulut Kayıt:</b> Kayıt olan tüm oyuncular ortak bulut veritabanına kaydedilir. Farklı telefon veya bilgisayarlardan giren herkes birbirini <b>Zenginler Ligi</b>nde, <b>Holding</b>lerde ve <b>Canlı Sohbet</b>te anında görür!
     </div>
   </div>
 </div>
@@ -216,17 +208,16 @@
 <header>
   <div class="brand">
     <h2>🏗️ MÜTEAHHİT ONLINE</h2>
-    <span class="badge-live">● CANLI PİYASA</span>
-    <span class="badge-save" id="saveIndicator">💾 Kayıtlı</span>
-    <span class="badge-founder" id="founderBadge" style="display:none;">👑 TEK KURUCU</span>
+    <span class="badge-live" id="netStatusBadge">● ONLINE SUNUCU</span>
+    <span class="badge-save" id="saveIndicator">☁️ Bulut Kayıtlı</span>
   </div>
   <div class="stats-bar">
     <div class="stat-pill"><span>MÜTEAHHİT / ŞİRKET</span><div id="uiPlayer">-</div></div>
     <div class="stat-pill"><span>NAKİT BAKİYE</span><div id="uiCash" style="color:var(--green)">0 ₺</div></div>
     <div class="stat-pill"><span>KİRA GELİRİ</span><div id="uiPassive" style="color:var(--gold)">+0 ₺/sn</div></div>
-    <div class="stat-pill"><span>İTİBAR PUANI</span><div id="uiRep" style="color:var(--cyan)">0 ⭐</div></div>
+    <div class="stat-pill"><span>İTİBAR</span><div id="uiRep" style="color:var(--cyan)">0 ⭐</div></div>
     <div class="stat-pill"><span>HOLDİNG</span><div id="uiHolding" style="color:#60a5fa">Bağımsız</div></div>
-    <button class="btn btn-green" onclick="manualSave()" title="Hesabı Şimdi Kaydet">💾 Kaydet</button>
+    <button class="btn btn-green" onclick="syncNow(true)">☁️ Kaydet & Yenile</button>
     <button class="btn btn-dark" onclick="logout()">Çıkış</button>
   </div>
 </header>
@@ -238,8 +229,7 @@
   <button class="nav-btn" onclick="openTab('galeri', this)">🚘 Lüks Araç Galerisi & Garaj</button>
   <button class="nav-btn" onclick="openTab('borsa', this)">📈 Canlı Borsa & Kripto</button>
   <button class="nav-btn" onclick="openTab('ortaklik', this)">🤝 Online Holding & Sohbet</button>
-  <button class="nav-btn" onclick="openTab('siralama', this)">🏆 Zenginler Ligi</button>
-  <button class="nav-btn admin-tab" id="adminNavBtn" onclick="openTab('admin', this)">👑 KURUCU ADMIN PANELİ</button>
+  <button class="nav-btn" onclick="openTab('siralama', this)">🏆 Zenginler Ligi (Online Oyuncular)</button>
 </nav>
 
 <main>
@@ -275,7 +265,7 @@
   <section id="tab-emlak" class="section">
     <div class="card">
       <h3>
-        <span>🏘️ Türkiye Geneli Hazır Konut, Villa & Yalı Portföyü (Anında Kira Geliri)</span>
+        <span>🏘️ Türkiye Geneli Hazır Konut, Villa & Yalı Portföyü</span>
         <span id="ownedHomesCount" style="font-size:13px; color:var(--green);">Sahip Olunan Mülk: 0</span>
       </h3>
       <div class="filter-bar" id="homeRegionFilter"></div>
@@ -287,7 +277,7 @@
   <section id="tab-galeri" class="section">
     <div class="card">
       <h3>
-        <span>🚘 Lüks Otomobil Galerisi & Kişisel Garaj (İtibar & Holding Bonusu)</span>
+        <span>🚘 Lüks Otomobil Galerisi & Kişisel Garaj</span>
         <span id="ownedCarsCount" style="font-size:13px; color:var(--cyan);">Garajdaki Araç: 0 / 14</span>
       </h3>
       <div class="filter-bar" id="carCategoryFilter"></div>
@@ -305,7 +295,7 @@
         </h3>
         <canvas id="stockChart" width="720" height="215"></canvas>
         <p style="font-size:12px; color:var(--muted); margin-top:8px;">
-          * Tüm hisseler ve kripto paralar anlık dalgalanır ve hesabınıza kaydedilir.
+          * Tüm hisseler ve kripto paralar anlık dalgalanır ve bulut hesabınıza kaydedilir.
         </p>
       </div>
 
@@ -323,7 +313,7 @@
         <h3>🤝 Çok Oyunculu Holding / Ortaklık</h3>
         <div id="noHoldingView">
           <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
-            Holding kuran veya bir holdinge katılan müteahhitler tüm inşaat satış ve kira gelirlerinden <b>+%25 ortaklık primi</b> kazanır!
+            Diğer oyuncularla ortak holding kur veya mevcut bir holdinge katıl! Ortaklar tüm inşaat gelirlerinden <b>+%25 ortaklık primi</b> alır.
           </p>
           <div class="form-group">
             <label>Yeni Holding Adı</label>
@@ -331,7 +321,7 @@
           </div>
           <button class="btn btn-gold" onclick="createHolding()">🏢 Yeni Holding Kur (50.000 ₺)</button>
           <hr style="border-color:var(--border); margin:16px 0;" />
-          <h4 style="font-size:14px; margin-bottom:10px;">Aktif Holdinglere Katıl</h4>
+          <h4 style="font-size:14px; margin-bottom:10px;">Sunucudaki Aktif Holdingler</h4>
           <div id="holdingList"></div>
         </div>
 
@@ -352,88 +342,36 @@
       </div>
 
       <div class="card">
-        <h3>💬 Canlı Müteahhit Sohbet Ağı</h3>
+        <h3>💬 Canlı Online Müteahhit Sohbeti</h3>
         <div class="chat-box" id="chatBox"></div>
         <div style="display:flex; gap:8px;">
-          <input type="text" id="chatInput" placeholder="Piyasaya veya ortaklara mesaj yaz..." style="flex:1; padding:10px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:#fff;" onkeydown="if(event.key==='Enter') sendChat()" />
+          <input type="text" id="chatInput" placeholder="Online oyunculara mesaj yaz..." style="flex:1; padding:10px; border-radius:8px; border:1px solid var(--border); background:var(--bg); color:#fff;" onkeydown="if(event.key==='Enter') sendChat()" />
           <button class="btn btn-blue" onclick="sendChat()">Gönder</button>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 6. ZİNGİNLER LİGİ -->
+  <!-- 6. ZİNGİNLER LİGİ (TÜM KAYITLI GERÇEK OYUNCULAR) -->
   <section id="tab-siralama" class="section">
     <div class="card">
-      <h3>🏆 Müteahhitler Zenginler Ligi (Nakit + Mülk + Araç Serveti)</h3>
+      <h3>
+        <span>🏆 Zenginler Ligi (Kayıtlı Tüm Online Oyuncular)</span>
+        <span id="totalPlayersBadge" style="font-size:13px; color:var(--green);">Toplam Oyuncu: 0</span>
+      </h3>
       <div id="leaderboardList"></div>
-    </div>
-  </section>
-
-  <!-- 7. TEK KURUCU ADMIN PANELİ -->
-  <section id="tab-admin" class="section">
-    <div class="card admin-danger">
-      <h3>👑 TEK KURUCU / SAHİP YÖNETİM PANELİ (SADECE SANA ÖZEL)</h3>
-      <p style="font-size:13px; color:#fca5a5; margin-bottom:14px;">
-        Bu yönetim merkezi yalnızca <b>Tek Kurucu</b> hesabına açıktır. Oyunculara para basabilir, borsa fiyatlarını değiştirebilir, küresel duyuru geçebilir veya hesapları yönetebilirsin.
-      </p>
-
-      <div class="grid-3">
-        <div style="background:var(--bg); padding:14px; border-radius:10px; border:1px solid var(--border);">
-          <h4 style="color:var(--gold); margin-bottom:10px;">💰 Oyuncuya Para Ekle / Sil</h4>
-          <div class="form-group">
-            <label>Hedef Kullanıcı Adı</label>
-            <input type="text" id="admTargetUser" placeholder="Kullanıcı adı..." />
-          </div>
-          <div class="form-group">
-            <label>Miktar (₺)</label>
-            <input type="number" id="admCashAmount" value="2500000" />
-          </div>
-          <div style="display:flex; gap:8px;">
-            <button class="btn btn-green" style="flex:1" onclick="adminGiveCash(1)">+ Para Bas</button>
-            <button class="btn btn-red" style="flex:1" onclick="adminGiveCash(-1)">- Para Sil</button>
-          </div>
-        </div>
-
-        <div style="background:var(--bg); padding:14px; border-radius:10px; border:1px solid var(--border);">
-          <h4 style="color:var(--gold); margin-bottom:10px;">📈 Borsa Pump / Dump</h4>
-          <div class="form-group">
-            <label>Varlık Seç</label>
-            <select id="admStockSelect"></select>
-          </div>
-          <div style="display:flex; gap:8px; margin-top:26px;">
-            <button class="btn btn-green" style="flex:1" onclick="adminManipulateStock(1.35)">🚀 %35 Uçur</button>
-            <button class="btn btn-red" style="flex:1" onclick="adminManipulateStock(0.65)">📉 %35 Çökert</button>
-          </div>
-        </div>
-
-        <div style="background:var(--bg); padding:14px; border-radius:10px; border:1px solid var(--border);">
-          <h4 style="color:var(--gold); margin-bottom:10px;">📢 Duyuru & Ban Sistemi</h4>
-          <div class="form-group">
-            <label>Küresel Duyuru</label>
-            <input type="text" id="admAnnounceText" placeholder="Duyuru metni..." />
-          </div>
-          <button class="btn btn-gold" style="margin-bottom:8px;" onclick="adminAnnounce()">📢 Duyuru Geç</button>
-          <button class="btn btn-red" style="width:100%;" onclick="adminBanUser()">🔨 Hedef Hesabı Banla</button>
-        </div>
-      </div>
-
-      <div style="margin-top:16px;">
-        <h4 style="margin-bottom:8px;">Kayıtlı Tüm Hesaplar</h4>
-        <div id="adminUserTable"></div>
-      </div>
     </div>
   </section>
 </main>
 
 <script>
   // =========================================================================
-  // VERİTABANI & ÇOK SEKMELİ CANLI SENKRONİZASYON (GITHUB PAGES UYUMLU)
+  // GERÇEK BULUT + YEREL HİBRİT ONLINE VERİTABANI (GITHUB PAGES UYUMLU)
+  // Tüm cihazlardan kayıt olan gerçek oyuncular ortak sunucu havuzunda birleşir!
   // =========================================================================
-  const WORLD_KEY = "MUTEAHHIT_ONLINE_V2_DB";
-  const SESSION_KEY = "MUTEAHHIT_ACTIVE_SESSION";
-  const FOUNDER_LOCK_KEY = "MUTEAHHIT_SINGLE_FOUNDER_V2";
-  const channel = new BroadcastChannel("muteahhit_v2_sync");
+  const CLOUD_URL = "https://kvdb.io/A2v9kLmP8xQrT4wN7zBc1D/muteahhit_online_global_v3";
+  const LOCAL_CACHE_KEY = "MUTEAHHIT_ONLINE_V3_CACHE";
+  const SESSION_KEY = "MUTEAHHIT_V3_SESSION";
 
   const DEFAULT_STOCKS = {
     TSFGY: { name: "TSF Gayrimenkul", price: 120, history: [110, 114, 112, 118, 120] },
@@ -444,7 +382,6 @@
     BTC:   { name: "Bitcoin (₺)", price: 3480000, history: [3400000, 3430000, 3420000, 3460000, 3480000] }
   };
 
-  // 12 FARKLI BÖLGEDEN İNŞAAT PROJELERİ
   const PROJECTS = [
     { id: "p1", region: "İzmir / Kemalpaşa", name: "Kemalpaşa Kiraz Bahçesi Villaları", cost: 25000, sell: 44000, rent: 380, floors: 3, color: "#38bdf8" },
     { id: "p2", region: "İzmir / Bornova", name: "Bornova Üniversite Öğrenci Rezidansı", cost: 85000, sell: 148000, rent: 1250, floors: 7, color: "#10b981" },
@@ -460,7 +397,6 @@
     { id: "p12", region: "Trabzon / Uzungöl", name: "Karadeniz Yayla Eko-Turizm Kompleksi", cost: 950000, sell: 1720000, rent: 14800, floors: 5, color: "#22c55e" }
   ];
 
-  // 12 FARKLI BÖLGEDEN HAZIR SATIN ALINABİLİR EV & VİLLALAR
   const HOMES = [
     { id: "h1", region: "İzmir / Kemalpaşa", name: "Kemalpaşa Müstakil Bahçeli Ev", price: 45000, rent: 420, rep: 15, desc: "Doğa içinde geniş bahçeli 3+1 müstakil ev." },
     { id: "h2", region: "İzmir / Karşıyaka", name: "Bostanlı Sahil 4+1 Daire", price: 135000, rent: 1300, rep: 35, desc: "Vapur iskelesine yürüme mesafesinde modern daire." },
@@ -476,7 +412,6 @@
     { id: "h12", region: "Sapanca / Sakarya", name: "Sapanca Göl Kenarı Bungalov Köyü", price: 680000, rent: 7100, rep: 160, desc: "10 adet lüks bungalovdan oluşan turizm tesisi." }
   ];
 
-  // 14 FARKLI ARAÇTAN OLUŞAN LÜKS GALERİ
   const CARS = [
     { id: "c1", cat: "Şehir & Giriş", name: "Fiat Egea Cross 1.6", price: 35000, rep: 10, bonus: 1, speed: "190 km/s", color: "#94a3b8" },
     { id: "c2", cat: "Yerli & SUV", name: "TOGG T10X V2 Uzun Menzil", price: 95000, rep: 35, bonus: 2, speed: "185 km/s", color: "#06b6d4" },
@@ -496,52 +431,123 @@
 
   let authMode = "login";
   let currentUser = null;
+  let worldState = null;
   let selectedStock = "TSFGY";
   let filterProjectRegion = "TÜMÜ";
   let filterHomeRegion = "TÜMÜ";
   let filterCarCat = "TÜMÜ";
+  let isSyncing = false;
 
-  function loadWorld() {
-    let w = JSON.parse(localStorage.getItem(WORLD_KEY) || "null");
-    if (!w) {
-      w = {
-        users: {
-          "SankoYapi_Bot": { pass: "bot", company: "Sanko İnşaat A.Ş.", cash: 650000, passive: 3200, rep: 420, holding: "Ege Yapı Birliği", portfolio: {}, homes: ["h1", "h2"], cars: ["c2", "c4"], banned: false, isBot: true },
-          "BogazHolding_Bot": { pass: "bot", company: "Boğaz Yatırım", cash: 2450000, passive: 14500, rep: 1450, holding: "Marmara Konsorsiyumu", portfolio: {}, homes: ["h5", "h7"], cars: ["c7", "c9"], banned: false, isBot: true }
-        },
-        holdings: {
-          "Ege Yapı Birliği": { owner: "SankoYapi_Bot", vault: 350000, members: ["SankoYapi_Bot"] },
-          "Marmara Konsorsiyumu": { owner: "BogazHolding_Bot", vault: 1250000, members: ["BogazHolding_Bot"] }
-        },
-        stocks: JSON.parse(JSON.stringify(DEFAULT_STOCKS)),
-        chat: [
-          { sender: "SİSTEM", text: "Müteahhit Online 2.0 sunucusu aktif! 12 bölgeden emlak ve 14 lüks araç galeriye eklendi." }
-        ]
-      };
-      saveWorld(w);
-    }
-    return w;
+  function getDefaultWorld() {
+    return {
+      users: {},
+      holdings: {},
+      stocks: JSON.parse(JSON.stringify(DEFAULT_STOCKS)),
+      chat: [
+        { sender: "SİSTEM", text: "Müteahhit Online sunucusuna hoş geldiniz! Kayıt olan tüm oyuncular Zenginler Ligi'nde canlı sıralanır." }
+      ]
+    };
   }
 
-  function saveWorld(w) {
-    localStorage.setItem(WORLD_KEY, JSON.stringify(w));
+  function getLocalWorld() {
+    try {
+      const raw = localStorage.getItem(LOCAL_CACHE_KEY);
+      if (raw) return JSON.parse(raw);
+    } catch (e) {}
+    return getDefaultWorld();
+  }
+
+  function setLocalWorld(w) {
+    try {
+      localStorage.setItem(LOCAL_CACHE_KEY, JSON.stringify(w));
+    } catch (e) {}
+  }
+
+  // Buluttan en güncel veriyi çek ve yerel önbellekle birleştir
+  async function fetchCloudWorld() {
+    try {
+      const res = await fetch(CLOUD_URL, { method: "GET", cache: "no-store" });
+      if (res.ok) {
+        const text = await res.text();
+        if (text && text.trim().startsWith("{")) {
+          const cloudData = JSON.parse(text);
+          const localData = getLocalWorld();
+          // Tüm kayıtlı kullanıcıları kaybetmemek için birleştir
+          const mergedUsers = { ...(localData.users || {}), ...(cloudData.users || {}) };
+          if (currentUser && localData.users && localData.users[currentUser]) {
+            mergedUsers[currentUser] = localData.users[currentUser];
+          }
+          const merged = {
+            users: mergedUsers,
+            holdings: { ...(localData.holdings || {}), ...(cloudData.holdings || {}) },
+            stocks: cloudData.stocks || localData.stocks || JSON.parse(JSON.stringify(DEFAULT_STOCKS)),
+            chat: (cloudData.chat && cloudData.chat.length) ? cloudData.chat : localData.chat
+          };
+          worldState = merged;
+          setLocalWorld(merged);
+          document.getElementById("netStatusBadge").innerText = "● ONLINE SUNUCU BAĞLI";
+          return merged;
+        }
+      }
+    } catch (err) {
+      document.getElementById("netStatusBadge").innerText = "● YEREL / YEDEK MOD";
+    }
+    worldState = getLocalWorld();
+    return worldState;
+  }
+
+  // Değişiklikleri hem yerel önbelleğe hem bulut sunucusuna yaz
+  async function pushCloudWorld(w, showNotify = false) {
+    worldState = w;
+    setLocalWorld(w);
     const ind = document.getElementById("saveIndicator");
-    if (ind) {
-      ind.innerText = "💾 Kaydedildi (" + new Date().toLocaleTimeString("tr-TR") + ")";
+    if (ind) ind.innerText = "☁️ Kaydedildi (" + new Date().toLocaleTimeString("tr-TR") + ")";
+
+    if (isSyncing) return;
+    isSyncing = true;
+    try {
+      // Önce buluttaki diğer oyuncuların son durumunu çekip üzerine yazmadan birleştir
+      const res = await fetch(CLOUD_URL, { method: "GET", cache: "no-store" });
+      let latestCloud = null;
+      if (res.ok) {
+        const txt = await res.text();
+        if (txt && txt.trim().startsWith("{")) latestCloud = JSON.parse(txt);
+      }
+
+      const finalUsers = { ...(latestCloud?.users || {}), ...(w.users || {}) };
+      if (currentUser && w.users[currentUser]) {
+        w.users[currentUser].lastSeen = Date.now();
+        finalUsers[currentUser] = w.users[currentUser];
+      }
+
+      const payload = {
+        users: finalUsers,
+        holdings: { ...(latestCloud?.holdings || {}), ...(w.holdings || {}) },
+        stocks: w.stocks,
+        chat: (w.chat || []).slice(-60)
+      };
+
+      await fetch(CLOUD_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload)
+      });
+
+      worldState = payload;
+      setLocalWorld(payload);
+      if (showNotify) toast("☁️ Tüm verilerin ve sıralaman online sunucuya kaydedildi!");
+    } catch (e) {
+      if (showNotify) toast("💾 Veriler cihazına kaydedildi!");
+    } finally {
+      isSyncing = false;
     }
-    channel.postMessage({ type: "SYNC" });
   }
 
-  function manualSave() {
-    if (!currentUser) return;
-    const w = loadWorld();
-    saveWorld(w);
-    toast("💾 Hesabınız, mülkleriniz, araçlarınız ve bakiye durumunuz başarıyla kaydedildi!");
+  async function syncNow(notify) {
+    if (!worldState) worldState = getLocalWorld();
+    await pushCloudWorld(worldState, notify);
+    renderAll();
   }
-
-  channel.onmessage = () => {
-    if (currentUser) renderAll();
-  };
 
   function toast(msg) {
     const el = document.createElement("div");
@@ -556,22 +562,23 @@
   }
 
   // =========================================================================
-  // LOGIN / REGISTER & AUTO SESSION RESTORE
+  // LOGIN & HESAP AÇMA (BULUT SENKRONİZASYONLU)
   // =========================================================================
   function switchAuth(mode) {
     authMode = mode;
     document.getElementById("tabLogin").classList.toggle("active", mode === "login");
     document.getElementById("tabReg").classList.toggle("active", mode === "register");
     document.getElementById("companyGroup").style.display = mode === "register" ? "block" : "none";
-    document.getElementById("authSubmitBtn").innerText = mode === "login" ? "HESABA GİRİŞ YAP" : "HESAP AÇ VE KAYDET";
+    document.getElementById("authSubmitBtn").innerText = mode === "login" ? "HESABA GİRİŞ YAP" : "HESAP AÇ VE ONLINE BAŞLA";
     document.getElementById("authMsg").innerText = "";
   }
 
-  function handleAuth() {
+  async function handleAuth() {
     const u = document.getElementById("authUser").value.trim();
     const p = document.getElementById("authPass").value.trim();
     const c = document.getElementById("authCompany").value.trim() || (u + " İnşaat A.Ş.");
     const msg = document.getElementById("authMsg");
+    const btn = document.getElementById("authSubmitBtn");
 
     if (u.length < 3 || p.length < 3) {
       msg.style.color = "#ef4444";
@@ -579,20 +586,18 @@
       return;
     }
 
-    const w = loadWorld();
-    let singleFounder = localStorage.getItem(FOUNDER_LOCK_KEY);
+    btn.disabled = true;
+    msg.style.color = "#f5b942";
+    msg.innerText = "Online sunucuya bağlanılıyor...";
+
+    const w = await fetchCloudWorld();
 
     if (authMode === "register") {
       if (w.users[u]) {
+        btn.disabled = false;
         msg.style.color = "#ef4444";
-        msg.innerText = "Bu kullanıcı adı zaten kayıtlı! Giriş Yap sekmesini kullanın.";
+        msg.innerText = "Bu kullanıcı adı zaten alınmış! Giriş Yap sekmesini kullanın.";
         return;
-      }
-      let isFounder = false;
-      if (!singleFounder) {
-        localStorage.setItem(FOUNDER_LOCK_KEY, u);
-        singleFounder = u;
-        isFounder = true;
       }
 
       w.users[u] = {
@@ -606,30 +611,29 @@
         homes: [],
         cars: [],
         activeProject: null,
-        banned: false,
-        isFounder: isFounder
+        lastSeen: Date.now()
       };
-      w.chat.push({ sender: "SİSTEM", text: `🏗️ ${c} (${u}) piyasaya katıldı!` });
-      saveWorld(w);
+      w.chat.push({ sender: "SİSTEM", text: `🏗️ ${c} (${u}) online sunucuya katıldı!` });
+      currentUser = u;
+      await pushCloudWorld(w, false);
+      btn.disabled = false;
       loginSuccess(u);
     } else {
       const userObj = w.users[u];
       if (!userObj || userObj.pass !== p) {
+        btn.disabled = false;
         msg.style.color = "#ef4444";
         msg.innerText = "Kullanıcı adı veya şifre hatalı!";
         return;
       }
-      if (userObj.banned) {
-        msg.style.color = "#ef4444";
-        msg.innerText = "⛔ Bu hesap Kurucu Admin tarafından yasaklanmıştır!";
-        return;
-      }
-      // Eski kayıtlı hesaplarda eksik dizi varsa tamamla
       userObj.homes = userObj.homes || [];
       userObj.cars = userObj.cars || [];
       userObj.portfolio = userObj.portfolio || {};
       userObj.rep = userObj.rep || 0;
-      saveWorld(w);
+      userObj.lastSeen = Date.now();
+      currentUser = u;
+      await pushCloudWorld(w, false);
+      btn.disabled = false;
       loginSuccess(u);
     }
   }
@@ -638,25 +642,13 @@
     currentUser = username;
     localStorage.setItem(SESSION_KEY, username);
     document.getElementById("authScreen").style.display = "none";
-
-    const isSingleFounder = (localStorage.getItem(FOUNDER_LOCK_KEY) === username);
-    if (isSingleFounder) {
-      document.getElementById("founderBadge").style.display = "inline-block";
-      document.getElementById("adminNavBtn").style.display = "inline-block";
-      toast("👑 Hoş geldin Tek Kurucu! Hesap verilerin yüklendi.");
-    } else {
-      document.getElementById("founderBadge").style.display = "none";
-      document.getElementById("adminNavBtn").style.display = "none";
-      toast("✅ Giriş başarılı! Kayıtlı verilerin yüklendi, " + username);
-    }
-
+    toast("🌐 Online sunucuya bağlandın! Hoş geldin, " + username);
     initFilters();
-    populateAdminSelect();
     renderAll();
   }
 
-  function logout() {
-    manualSave();
+  async function logout() {
+    await syncNow(false);
     currentUser = null;
     localStorage.removeItem(SESSION_KEY);
     document.getElementById("authScreen").style.display = "flex";
@@ -667,7 +659,11 @@
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
     document.getElementById("tab-" + tabName).classList.add("active");
     btn.classList.add("active");
-    renderAll();
+    if (tabName === "siralama" || tabName === "ortaklik") {
+      fetchCloudWorld().then(() => renderAll());
+    } else {
+      renderAll();
+    }
   }
 
   // =========================================================================
@@ -694,7 +690,7 @@
   // 1. ŞANTİYE & İNŞAAT İHALELERİ
   // =========================================================================
   function startProject(projId) {
-    const w = loadWorld();
+    const w = worldState || getLocalWorld();
     const me = w.users[currentUser];
     const proj = PROJECTS.find(x => x.id === projId);
     if (!proj) return;
@@ -703,22 +699,22 @@
 
     me.cash -= proj.cost;
     me.activeProject = { ...proj, progress: 0 };
-    saveWorld(w);
+    pushCloudWorld(w);
     renderAll();
     toast(`🏗️ ${proj.region} — ${proj.name} şantiyesi kuruldu!`);
   }
 
   function manualWork() {
-    const w = loadWorld();
+    const w = worldState || getLocalWorld();
     const me = w.users[currentUser];
     if (!me.activeProject || me.activeProject.progress >= 100) return;
     me.activeProject.progress = Math.min(100, me.activeProject.progress + 4);
-    saveWorld(w);
+    setLocalWorld(w);
     renderConstruction(me);
   }
 
   function finishProject(mode) {
-    const w = loadWorld();
+    const w = worldState || getLocalWorld();
     const me = w.users[currentUser];
     const ap = me.activeProject;
     if (!ap || ap.progress < 100) return;
@@ -734,7 +730,7 @@
       const earned = Math.floor(ap.sell * totalMult);
       me.cash += earned;
       me.rep += ap.floors * 5;
-      toast(`💰 Proje satıldı! Kazanılan: ${formatTL(earned)} (Bonus Dahil)`);
+      toast(`💰 Proje satıldı! Kazanılan: ${formatTL(earned)}`);
     } else {
       const rentAdd = Math.floor(ap.rent * totalMult);
       me.passive += rentAdd;
@@ -742,7 +738,7 @@
       toast(`🏢 Kiraya verildi! Yeni kira geliri: +${formatTL(rentAdd)}/sn`);
     }
     me.activeProject = null;
-    saveWorld(w);
+    pushCloudWorld(w);
     renderAll();
   }
 
@@ -835,7 +831,7 @@
   // 2. HAZIR EV, VİLLA & YALI SATIN ALMA
   // =========================================================================
   function buyHome(homeId) {
-    const w = loadWorld();
+    const w = worldState || getLocalWorld();
     const me = w.users[currentUser];
     const h = HOMES.find(x => x.id === homeId);
     if (!h) return;
@@ -847,7 +843,7 @@
     me.homes.push(homeId);
     me.passive += h.rent;
     me.rep += h.rep;
-    saveWorld(w);
+    pushCloudWorld(w);
     renderAll();
     toast(`🏠 ${h.region} — ${h.name} tapusu alındı! (+${formatTL(h.rent)}/sn kira)`);
   }
@@ -885,7 +881,7 @@
   // 3. LÜKS ARAÇ GALERİSİ & GARAJ
   // =========================================================================
   function buyCar(carId) {
-    const w = loadWorld();
+    const w = worldState || getLocalWorld();
     const me = w.users[currentUser];
     const c = CARS.find(x => x.id === carId);
     if (!c) return;
@@ -896,7 +892,7 @@
     me.cash -= c.price;
     me.cars.push(carId);
     me.rep += c.rep;
-    saveWorld(w);
+    pushCloudWorld(w);
     renderAll();
     toast(`🚘 ${c.name} garajına eklendi! (+%${c.bonus} Proje Gelir Bonusu)`);
   }
@@ -934,7 +930,7 @@
   // 4. CANLI BORSA & KRİPTO
   // =========================================================================
   function tradeStock(sym, qty) {
-    const w = loadWorld();
+    const w = worldState || getLocalWorld();
     const me = w.users[currentUser];
     const st = w.stocks[sym];
     if (!st) return;
@@ -954,7 +950,7 @@
       toast(`💵 ${sellQty} adet ${sym} satıldı!`);
     }
     selectedStock = sym;
-    saveWorld(w);
+    pushCloudWorld(w);
     renderAll();
   }
 
@@ -966,7 +962,7 @@
       const owned = me.portfolio[sym] || 0;
 
       return `
-        <div class="stock-row" onclick="selectedStock='${sym}'; renderStockChart(loadWorld());" style="cursor:pointer;">
+        <div class="stock-row" onclick="selectedStock='${sym}'; renderStockChart(worldState);" style="cursor:pointer;">
           <div><b>${sym}</b><div style="font-size:11px; color:var(--muted)">${st.name}</div></div>
           <div><b>${formatTL(st.price)}</b><div class="${isUp ? 'up' : 'down'}" style="font-size:11px;">${isUp ? '▲' : '▼'} %${Math.abs(diffPct)}</div></div>
           <div>Lot: <b>${owned}</b><div style="font-size:11px; color:var(--muted)">${formatTL(owned * st.price)}</div></div>
@@ -1016,10 +1012,10 @@
   // =========================================================================
   // 5. HOLDİNG, ORTAKLIK & CANLI SOHBET
   // =========================================================================
-  function createHolding() {
+  async function createHolding() {
     const name = document.getElementById("newHoldingName").value.trim();
     if (name.length < 3) return toast("⚠️ Holding adı en az 3 karakter olmalı!");
-    const w = loadWorld();
+    const w = await fetchCloudWorld();
     const me = w.users[currentUser];
     if (me.cash < 50000) return toast("❌ Holding kurmak için 50.000 ₺ gerekli!");
     if (w.holdings[name]) return toast("⚠️ Bu isimde bir holding zaten var!");
@@ -1028,75 +1024,74 @@
     me.holding = name;
     w.holdings[name] = { owner: currentUser, vault: 50000, members: [currentUser] };
     w.chat.push({ sender: "HABER", text: `🏢 ${currentUser}, "${name}" holdingini kurdu!` });
-    saveWorld(w);
+    await pushCloudWorld(w);
     renderAll();
   }
 
-  function joinHolding(name) {
-    const w = loadWorld();
+  async function joinHolding(name) {
+    const w = await fetchCloudWorld();
     const me = w.users[currentUser];
     const h = w.holdings[name];
     if (!h) return;
     me.holding = name;
     if (!h.members.includes(currentUser)) h.members.push(currentUser);
     w.chat.push({ sender: "HOLDİNG", text: `🤝 ${currentUser}, ${name} ortaklığına katıldı!` });
-    saveWorld(w);
+    await pushCloudWorld(w);
     renderAll();
   }
 
-  function depositHolding() {
+  async function depositHolding() {
     const amt = Math.floor(Number(document.getElementById("vaultDepositInput").value) || 0);
     if (amt <= 0) return;
-    const w = loadWorld();
+    const w = await fetchCloudWorld();
     const me = w.users[currentUser];
     if (!me.holding || me.cash < amt) return toast("❌ Yetersiz bakiye!");
     me.cash -= amt;
     w.holdings[me.holding].vault += amt;
     w.chat.push({ sender: me.holding, text: `💰 ${currentUser} ortak kasaya ${formatTL(amt)} aktardı.` });
-    saveWorld(w);
+    await pushCloudWorld(w);
     renderAll();
   }
 
-  function leaveHolding() {
-    const w = loadWorld();
+  async function leaveHolding() {
+    const w = await fetchCloudWorld();
     const me = w.users[currentUser];
     if (!me.holding) return;
     const h = w.holdings[me.holding];
     if (h) h.members = h.members.filter(m => m !== currentUser);
     me.holding = null;
-    saveWorld(w);
+    await pushCloudWorld(w);
     renderAll();
   }
 
-  function sendChat() {
+  async function sendChat() {
     const inp = document.getElementById("chatInput");
     const txt = inp.value.trim();
     if (!txt) return;
-    const w = loadWorld();
-    const isFounder = (localStorage.getItem(FOUNDER_LOCK_KEY) === currentUser);
-    w.chat.push({
-      sender: (isFounder ? "👑 [KURUCU] " : "") + currentUser,
-      text: txt
-    });
+    const w = await fetchCloudWorld();
+    w.chat.push({ sender: currentUser, text: txt });
     if (w.chat.length > 60) w.chat.shift();
     inp.value = "";
-    saveWorld(w);
+    await pushCloudWorld(w);
     renderChat(w);
   }
 
   function renderHoldings(w, me) {
+    const holdingsList = Object.entries(w.holdings || {});
     if (!me.holding) {
       document.getElementById("noHoldingView").style.display = "block";
       document.getElementById("activeHoldingView").style.display = "none";
-      document.getElementById("holdingList").innerHTML = Object.entries(w.holdings).map(([hName, h]) => `
-        <div class="player-item">
-          <div>
-            <b>🏢 ${hName}</b>
-            <div style="font-size:12px; color:var(--muted)">Kurucu: ${h.owner} • Ortak: ${h.members.length} • Kasa: ${formatTL(h.vault)}</div>
+      document.getElementById("holdingList").innerHTML = holdingsList.length === 0
+        ? `<p style="font-size:12.5px; color:var(--muted);">Henüz kurulu bir holding yok. İlk holdingi sen kurabilirsin!</p>`
+        : holdingsList.map(([hName, h]) => `
+          <div class="player-item">
+            <div>
+              <b>🏢 ${hName}</b>
+              <div style="font-size:12px; color:var(--muted)">Kurucu: ${h.owner} • Ortak: ${(h.members||[]).length} • Kasa: ${formatTL(h.vault)}</div>
+            </div>
+            <button class="btn btn-blue" onclick="joinHolding('${hName}')">Katıl</button>
           </div>
-          <button class="btn btn-blue" onclick="joinHolding('${hName}')">Katıl</button>
-        </div>
-      `).join("");
+        `).join("");
     } else {
       document.getElementById("noHoldingView").style.display = "none";
       document.getElementById("activeHoldingView").style.display = "block";
@@ -1104,7 +1099,7 @@
       document.getElementById("myHoldingTitle").innerText = "🏢 " + me.holding + " (+%25 İnşaat Primi)";
       document.getElementById("myHoldingVault").innerText = "Ortak Kasa: " + formatTL(h ? h.vault : 0);
       document.getElementById("holdingMembers").innerHTML = (h ? h.members : [currentUser]).map(m => `
-        <div class="player-item"><span>👤 <b>${m}</b></span><span style="color:var(--green); font-size:12px;">● Aktif Ortak</span></div>
+        <div class="player-item"><span>👤 <b>${m}</b></span><span style="color:var(--green); font-size:12px;">● Ortak</span></div>
       `).join("");
     }
     renderChat(w);
@@ -1112,14 +1107,14 @@
 
   function renderChat(w) {
     const box = document.getElementById("chatBox");
-    box.innerHTML = w.chat.map(c => `<div class="chat-msg"><b>${c.sender}:</b> ${c.text}</div>`).join("");
+    box.innerHTML = (w.chat || []).map(c => `<div class="chat-msg"><b>${c.sender}:</b> ${c.text}</div>`).join("");
     box.scrollTop = box.scrollHeight;
   }
 
   // =========================================================================
-  // 6. ZİNGİNLER LİGİ & 7. TEK KURUCU ADMIN
+  // 6. ZİNGİNLER LİGİ (KAYIT OLAN TÜM GERÇEK OYUNCULAR)
   // =========================================================================
-  function calcNetWorth(u) {
+  function calcNetWorth(u, stocks) {
     const homeVal = (u.homes || []).reduce((s, id) => {
       const h = HOMES.find(x => x.id === id);
       return s + (h ? h.price : 0);
@@ -1128,109 +1123,55 @@
       const c = CARS.find(x => x.id === id);
       return s + (c ? c.price : 0);
     }, 0);
-    return u.cash + homeVal + carVal;
+    const stockVal = Object.entries(u.portfolio || {}).reduce((s, [sym, qty]) => {
+      const st = stocks && stocks[sym];
+      return s + (st ? st.price * qty : 0);
+    }, 0);
+    return (u.cash || 0) + homeVal + carVal + stockVal;
   }
 
   function renderLeaderboard(w) {
-    const sorted = Object.entries(w.users)
-      .filter(([_, u]) => !u.banned)
-      .map(([name, u]) => ({ name, u, net: calcNetWorth(u) }))
+    const allUsers = Object.entries(w.users || {});
+    document.getElementById("totalPlayersBadge").innerText = `Kayıtlı Oyuncu: ${allUsers.length}`;
+
+    if (allUsers.length === 0) {
+      document.getElementById("leaderboardList").innerHTML = `<p style="color:var(--muted);">Henüz kayıtlı oyuncu bulunmuyor.</p>`;
+      return;
+    }
+
+    const sorted = allUsers
+      .map(([name, u]) => ({ name, u, net: calcNetWorth(u, w.stocks) }))
       .sort((a, b) => b.net - a.net);
 
-    document.getElementById("leaderboardList").innerHTML = sorted.map((item, i) => `
-      <div class="player-item">
-        <div>
-          <b style="color:${i===0?'var(--gold)':'var(--text)'}">#${i+1} ${item.name}</b>
-          <span style="font-size:12px; color:var(--muted);"> (${item.u.company})</span>
-          <div style="font-size:11.5px; color:#60a5fa;">
-            Mülk: ${(item.u.homes||[]).length} • Araç: ${(item.u.cars||[]).length} • Kira: +${formatTL(item.u.passive)}/sn
+    const now = Date.now();
+    document.getElementById("leaderboardList").innerHTML = sorted.map((item, i) => {
+      const isOnline = item.u.lastSeen && (now - item.u.lastSeen < 25000);
+      const isMe = item.name === currentUser;
+      return `
+        <div class="player-item" style="${isMe ? 'border-color: var(--gold); background: rgba(245,185,66,0.06);' : ''}">
+          <div>
+            <span class="${isOnline ? 'online-dot' : 'offline-dot'}"></span>
+            <b style="color:${i===0?'var(--gold)':'var(--text)'}">#${i+1} ${item.name} ${isMe ? '(SEN)' : ''}</b>
+            <span style="font-size:12px; color:var(--muted);"> (${item.u.company || 'Şirket'})</span>
+            <div style="font-size:11.5px; color:#60a5fa; margin-top:3px;">
+              ${isOnline ? 'Çevrimiçi' : 'Çevrimdışı'} • Holding: ${item.u.holding || 'Yok'} • Mülk: ${(item.u.homes||[]).length} • Araç: ${(item.u.cars||[]).length} • Kira: +${formatTL(item.u.passive || 0)}/sn
+            </div>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-weight:800; color:var(--green); font-size:14.5px;">Servet: ${formatTL(item.net)}</div>
+            <div style="font-size:11px; color:var(--muted);">Nakit: ${formatTL(item.u.cash || 0)}</div>
           </div>
         </div>
-        <div style="text-align:right;">
-          <div style="font-weight:800; color:var(--green); font-size:14.5px;">Servet: ${formatTL(item.net)}</div>
-          <div style="font-size:11px; color:var(--muted);">Nakit: ${formatTL(item.u.cash)}</div>
-        </div>
-      </div>
-    `).join("");
-  }
-
-  function verifyFounder() {
-    return currentUser && localStorage.getItem(FOUNDER_LOCK_KEY) === currentUser;
-  }
-
-  function populateAdminSelect() {
-    const sel = document.getElementById("admStockSelect");
-    sel.innerHTML = Object.keys(DEFAULT_STOCKS).map(s => `<option value="${s}">${s} - ${DEFAULT_STOCKS[s].name}</option>`).join("");
-  }
-
-  function adminGiveCash(mult) {
-    if (!verifyFounder()) return toast("⛔ Yetkisiz erişim! Sadece Tek Kurucu kullanabilir.");
-    const target = document.getElementById("admTargetUser").value.trim();
-    const amt = Math.abs(Number(document.getElementById("admCashAmount").value) || 0) * mult;
-    const w = loadWorld();
-    if (!w.users[target]) return toast("❌ Kullanıcı bulunamadı!");
-    w.users[target].cash = Math.max(0, w.users[target].cash + amt);
-    saveWorld(w);
-    renderAll();
-    toast(`👑 ${target} hesabına ${formatTL(amt)} uygulandı.`);
-  }
-
-  function adminManipulateStock(factor) {
-    if (!verifyFounder()) return toast("⛔ Yetkisiz erişim!");
-    const sym = document.getElementById("admStockSelect").value;
-    const w = loadWorld();
-    const st = w.stocks[sym];
-    if (!st) return;
-    st.price = Math.max(5, Math.round(st.price * factor * 100) / 100);
-    st.history.push(st.price);
-    w.chat.push({ sender: "👑 MERKEZ BANKASI", text: `${sym} varlığında olağanüstü hareket! Yeni fiyat: ${formatTL(st.price)}` });
-    saveWorld(w);
-    renderAll();
-  }
-
-  function adminAnnounce() {
-    if (!verifyFounder()) return toast("⛔ Yetkisiz erişim!");
-    const txt = document.getElementById("admAnnounceText").value.trim();
-    if (!txt) return;
-    const w = loadWorld();
-    w.chat.push({ sender: "👑 [KURUCU DUYURU]", text: txt });
-    document.getElementById("admAnnounceText").value = "";
-    saveWorld(w);
-    renderAll();
-    toast("📢 Küresel duyuru yayınlandı!");
-  }
-
-  function adminBanUser() {
-    if (!verifyFounder()) return toast("⛔ Yetkisiz erişim!");
-    const target = document.getElementById("admTargetUser").value.trim();
-    if (target === currentUser) return toast("⚠️ Kurucu kendi hesabını banlayamaz!");
-    const w = loadWorld();
-    if (!w.users[target]) return toast("❌ Kullanıcı bulunamadı!");
-    w.users[target].banned = true;
-    w.chat.push({ sender: "👑 SİSTEM", text: `🔨 ${target} Kurucu tarafından sunucudan yasaklandı.` });
-    saveWorld(w);
-    renderAll();
-  }
-
-  function renderAdminUsers(w) {
-    if (!verifyFounder()) return;
-    document.getElementById("adminUserTable").innerHTML = Object.entries(w.users).map(([uName, u]) => `
-      <div class="player-item">
-        <div>
-          <b>${uName}</b> (${u.company}) ${u.banned ? '<span style="color:var(--red)">[BANLI]</span>' : ''}
-          <div style="font-size:12px; color:var(--muted)">Nakit: ${formatTL(u.cash)} | Mülk: ${(u.homes||[]).length} | Araç: ${(u.cars||[]).length}</div>
-        </div>
-        <button class="btn btn-dark" onclick="document.getElementById('admTargetUser').value='${uName}'">Seç</button>
-      </div>
-    `).join("");
+      `;
+    }).join("");
   }
 
   // =========================================================================
-  // ANA RENDER & CANLI OYUN DÖNGÜSÜ
+  // ANA RENDER & PERİYODİK BULUT SENKRONİZASYONU
   // =========================================================================
   function renderAll() {
     if (!currentUser) return;
-    const w = loadWorld();
+    const w = worldState || getLocalWorld();
     const me = w.users[currentUser];
     if (!me) return;
 
@@ -1246,25 +1187,23 @@
     renderStocks(w, me);
     renderHoldings(w, me);
     renderLeaderboard(w);
-    renderAdminUsers(w);
   }
 
-  // Sayfa açıldığında aktif oturum varsa otomatik giriş yap
-  window.addEventListener("DOMContentLoaded", () => {
+  window.addEventListener("DOMContentLoaded", async () => {
+    await fetchCloudWorld();
     const savedSession = localStorage.getItem(SESSION_KEY);
-    if (savedSession) {
-      const w = loadWorld();
-      if (w.users[savedSession] && !w.users[savedSession].banned) {
-        loginSuccess(savedSession);
-      }
+    if (savedSession && worldState.users[savedSession]) {
+      loginSuccess(savedSession);
     }
   });
 
-  setInterval(() => {
+  // Her 1 saniyede yerel gelir & borsa güncellemesi
+  let tickCounter = 0;
+  setInterval(async () => {
     if (!currentUser) return;
-    const w = loadWorld();
+    const w = worldState || getLocalWorld();
     const me = w.users[currentUser];
-    if (!me || me.banned) return;
+    if (!me) return;
 
     if (me.passive > 0) {
       me.cash += me.passive;
@@ -1281,12 +1220,15 @@
       if (st.history.length > 35) st.history.shift();
     });
 
-    Object.values(w.users).forEach(u => {
-      if (u.isBot) u.cash += u.passive;
-    });
-
-    saveWorld(w);
+    setLocalWorld(w);
     renderAll();
+
+    // Her 5 saniyede bir tüm kayıtlı oyuncuları ve servetleri bulut sunucusuyla senkronize et
+    tickCounter++;
+    if (tickCounter % 5 === 0) {
+      await pushCloudWorld(w, false);
+      renderLeaderboard(worldState);
+    }
   }, 1000);
 </script>
 </body>
