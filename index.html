@@ -213,7 +213,7 @@
     </div>
     <div class="form-group" id="companyGroup" style="display:none;">
       <label>Holding / İnşaat Şirketi Adı</label>
-      <input type="text" id="authCompany" placeholder="Örn: Aştoprak Holding Limited A.Ş." />
+      <input type="text" id="authCompany" placeholder="Örn: Demir Holding Limited A.Ş." />
     </div>
     <button class="btn btn-gold" id="authSubmitBtn" onclick="handleAuth()">HESABA GİRİŞ YAP</button>
     <div class="auth-msg" id="authMsg"></div>
@@ -342,7 +342,7 @@
     </div>
   </section>
 
-  <!-- 3. 1.000 ADET HAZIR EV, VİLLA, YALI & REZİDANS PAZARI -->
+  <!-- 3. 1.000 ADET HAZIR EV, VİLLA & YALI PAZARI -->
   <section id="tab-emlak" class="section">
     <div class="card">
       <h3>
@@ -453,7 +453,7 @@
           </p>
           <div class="form-group">
             <label>Yeni Holding Adı (Gereken: 150.000 ₺ & 100 ⭐ İtibar)</label>
-            <input type="text" id="newHoldingName" placeholder="Örn: Aştoprak & Ortakları Holding" />
+            <input type="text" id="newHoldingName" placeholder="Örn: Demir Holding" />
           </div>
           <button class="btn btn-gold" onclick="createHolding()">🏢 Yeni Holding Kur (150.000 ₺)</button>
           <hr style="border-color:var(--border); margin:16px 0;" />
@@ -1034,7 +1034,7 @@
   function handleAuth() {
     const u = document.getElementById("authUser").value.trim();
     const p = document.getElementById("authPass").value.trim();
-    const c = document.getElementById("authCompany").value.trim() || (u + " İnşaat A.Ş.");
+    const c = document.getElementById("authCompany").value.trim() || "Demir Holding";
     const msg = document.getElementById("authMsg");
 
     if (u.length < 2 || p.length < 3) {
@@ -1168,7 +1168,6 @@
     if (idx === -1) return;
     const loan = me.loans[idx];
 
-    // Erken kapamada %8 faiz indirimi
     const payoffAmt = Math.floor(loan.remaining * 0.92);
     if (me.cash < payoffAmt) return toast(`❌ Erken kapama için ${formatTL(payoffAmt)} gerekli!`);
 
@@ -2024,7 +2023,6 @@
             toast(`🎉 ${loan.bankName} kredi borcun tamamen bitti!`);
           }
         } else {
-          // Gecikme cezası ve kredi notu düşüşü
           loan.remaining = Math.round(loan.remaining * 1.04);
           me.creditScore = Math.max(300, (me.creditScore || 1100) - 45);
           toast(`⚠️ ${loan.bankName} taksiti ödenemedi! Gecikme faizi işledi & Kredi Notun -45 düştü!`);
