@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MÜTEAHHİT ONLINE MEGA — 12 Banka • Kredi • 1.000 Ev • 150 Araç</title>
+  <title>MÜTEAHHİT ONLINE ULTRA HARDCORE — Pazarlık Masası • 12 Banka • 1.000 Ev</title>
   <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
   <style>
     :root {
-      --bg: #070b12;
-      --panel: #0f1726;
-      --panel-2: #162238;
-      --border: #233352;
+      --bg: #060910;
+      --panel: #0d1422;
+      --panel-2: #141f34;
+      --border: #21304d;
       --gold: #f5b942;
       --green: #10b981;
       --red: #ef4444;
@@ -25,7 +25,7 @@
 
     /* AUTH SCREEN */
     #authScreen {
-      position: fixed; inset: 0; background: radial-gradient(circle at top, #1b1528 0%, #05080f 85%);
+      position: fixed; inset: 0; background: radial-gradient(circle at top, #1f1118 0%, #05080f 85%);
       display: flex; align-items: center; justify-content: center; z-index: 9999; padding: 16px;
     }
     .auth-card {
@@ -33,7 +33,7 @@
       border-radius: 18px; padding: 28px; box-shadow: 0 25px 60px rgba(0,0,0,0.85);
     }
     .auth-logo { text-align: center; margin-bottom: 18px; }
-    .auth-logo h1 { font-size: 22px; color: var(--gold); letter-spacing: 0.5px; }
+    .auth-logo h1 { font-size: 21px; color: var(--gold); letter-spacing: 0.5px; }
     .auth-logo p { font-size: 12px; color: var(--muted); margin-top: 4px; }
     .auth-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 16px; background: var(--bg); padding: 5px; border-radius: 10px; }
     .auth-tab {
@@ -49,8 +49,8 @@
     }
     .form-group input:focus, .form-group select:focus { border-color: var(--gold); }
     .btn {
-      padding: 10px 15px; border: none; border-radius: 9px; font-weight: 700; cursor: pointer;
-      font-size: 13px; transition: 0.16s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px 14px; border: none; border-radius: 9px; font-weight: 700; cursor: pointer;
+      font-size: 12.5px; transition: 0.16s; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
     }
     .btn:hover { filter: brightness(1.12); transform: translateY(-1px); }
     .btn:disabled { opacity: 0.42; cursor: not-allowed; transform: none; }
@@ -62,8 +62,8 @@
     .btn-dark { background: var(--panel-2); color: var(--text); border: 1px solid var(--border); }
     .auth-msg { margin-top: 12px; font-size: 13px; text-align: center; min-height: 18px; }
     .info-box {
-      margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: rgba(59, 130, 246, 0.1);
-      border: 1px solid rgba(59, 130, 246, 0.35); font-size: 11.5px; color: #bfdbfe; line-height: 1.45;
+      margin-top: 14px; padding: 10px 12px; border-radius: 10px; background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.38); font-size: 11.5px; color: #fecaca; line-height: 1.45;
     }
 
     /* HEADER */
@@ -79,8 +79,8 @@
       padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 800;
     }
     .badge-hard {
-      background: rgba(239, 68, 68, 0.18); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.45);
-      padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 800;
+      background: rgba(239, 68, 68, 0.22); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.55);
+      padding: 3px 9px; border-radius: 99px; font-size: 11px; font-weight: 800;
     }
     .stats-bar { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; }
     .stat-pill {
@@ -116,7 +116,7 @@
 
     .toolbar-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
     .search-input {
-      flex: 1; min-width: 200px; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border);
+      flex: 1; min-width: 190px; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border);
       background: var(--bg); color: var(--text); font-size: 13px; outline: none;
     }
     .search-input:focus { border-color: var(--gold); }
@@ -172,7 +172,7 @@
     .chat-msg b { color: var(--gold); }
     .player-item {
       display: flex; align-items: center; justify-content: space-between; padding: 11px;
-      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 8px; gap: 10px;
     }
     .online-dot {
       display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--green); margin-right: 6px;
@@ -181,6 +181,15 @@
     .offline-dot {
       display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #64748b; margin-right: 6px;
     }
+
+    .neg-box {
+      background: linear-gradient(180deg, #10192b 0%, #090e19 100%);
+      border: 1px solid var(--gold);
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .patience-bar { height: 10px; background: #1e293b; border-radius: 99px; overflow: hidden; margin: 8px 0; }
+    .patience-fill { height: 100%; background: var(--green); transition: width 0.25s; }
 
     .toast {
       position: fixed; bottom: 18px; right: 18px; background: var(--panel-2); border-left: 4px solid var(--gold);
@@ -196,8 +205,8 @@
 <div id="authScreen">
   <div class="auth-card">
     <div class="auth-logo">
-      <h1>🏗️ MÜTEAHHİT BANKA & İMPARATORLUK</h1>
-      <p>12 Banka • Kredi & Vadeli • 1.000 Ev • 150 Araç • 120 Şantiye</p>
+      <h1>🏗️ MÜTEAHHİT ULTRA HARDCORE</h1>
+      <p>Alıcı Görüşmesi & Pazarlık • 12 Banka • 1.000 Ev • 150 Araç</p>
     </div>
     <div class="auth-tabs">
       <button class="auth-tab active" id="tabLogin" onclick="switchAuth('login')">GİRİŞ YAP</button>
@@ -213,13 +222,13 @@
     </div>
     <div class="form-group" id="companyGroup" style="display:none;">
       <label>Holding / İnşaat Şirketi Adı</label>
-      <input type="text" id="authCompany" placeholder="Örn: Demir Holding Limited A.Ş." />
+      <input type="text" id="authCompany" placeholder="Örn: Demir Holding" />
     </div>
     <button class="btn btn-gold" id="authSubmitBtn" onclick="handleAuth()">HESABA GİRİŞ YAP</button>
     <div class="auth-msg" id="authMsg"></div>
 
     <div class="info-box">
-      🏦 <b>Yeni Özellikler:</b> 12 farklı bankadan kredi çek, vadeli mevduat aç, şantiye ekibi kirala, şans sandığı aç ve arkadaşlarına EFT/Havale gönder!
+      🔥 <b>Ultra Hardcore Kurallar:</b> Piyango kaldırıldı! Bitirdiğin binaları ve evleri satmak için önce <b>Alıcı Bulup Görüşme Randevusu</b> ayarlamalı ve pazarlık masasında anlaşmalısın. Vergiler ve kredi taksitleri acımasızdır!
     </div>
   </div>
 </div>
@@ -229,14 +238,14 @@
   <div class="brand">
     <h2>🏗️ MÜTEAHHİT ONLINE</h2>
     <span class="badge-live" id="netStatusBadge">● BAĞLANIYOR...</span>
-    <span class="badge-hard">🔥 HARDCORE</span>
+    <span class="badge-hard">💀 ULTRA HARDCORE</span>
   </div>
   <div class="stats-bar">
     <div class="stat-pill"><span>MÜTEAHHİT</span><div id="uiPlayer">-</div></div>
     <div class="stat-pill"><span>NAKİT BAKİYE</span><div id="uiCash" style="color:var(--green)">0 ₺</div></div>
-    <div class="stat-pill"><span>NET KİRA + FAİZ</span><div id="uiPassive" style="color:var(--gold)">+0 ₺/sn</div></div>
+    <div class="stat-pill"><span>KİRA + FAİZ</span><div id="uiPassive" style="color:var(--gold)">+0 ₺/sn</div></div>
     <div class="stat-pill"><span>KREDİ BORCU</span><div id="uiDebt" style="color:var(--red)">0 ₺</div></div>
-    <div class="stat-pill"><span>İTİBAR / KREDİ NOTU</span><div id="uiRep" style="color:var(--cyan)">0 ⭐ • 1100</div></div>
+    <div class="stat-pill"><span>İTİBAR / KREDİ NOTU</span><div id="uiRep" style="color:var(--cyan)">0 ⭐ • 1050</div></div>
     <div class="stat-pill"><span>HOLDİNG</span><div id="uiHolding" style="color:#60a5fa">Bağımsız</div></div>
     <button class="btn btn-green" onclick="broadcastMyState(true)">📡 Yenile</button>
     <button class="btn btn-dark" onclick="logout()">Çıkış</button>
@@ -246,12 +255,12 @@
 <!-- NAVIGATION -->
 <nav>
   <button class="nav-btn active" onclick="openTab('insaat', this)">🏗️ 120 Şantiye & Ekip</button>
+  <button class="nav-btn" onclick="openTab('gorusme', this)">🤝 Alıcı Bulma & Görüşme</button>
   <button class="nav-btn" onclick="openTab('banka', this)">🏦 12 Banka & Kredi</button>
   <button class="nav-btn" onclick="openTab('emlak', this)">🏘️ 1.000 Ev & Yalı</button>
   <button class="nav-btn" onclick="openTab('galeri', this)">🚘 150 Araç & Jet</button>
   <button class="nav-btn" onclick="openTab('borsa', this)">📈 35 Canlı Borsa</button>
-  <button class="nav-btn" onclick="openTab('sans', this)">🎰 İhale Piyangosu & Sandık</button>
-  <button class="nav-btn" onclick="openTab('ortaklik', this)">🤝 Holding & Sohbet</button>
+  <button class="nav-btn" onclick="openTab('ortaklik', this)">🏢 Holding & Sohbet</button>
   <button class="nav-btn" onclick="openTab('siralama', this)">🏆 Zenginler Ligi</button>
 </nav>
 
@@ -270,15 +279,15 @@
           <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
             <span id="buildStatusText" style="font-size:12.5px; color:var(--muted);">120 ihaleden itibarının yettiği bir projeyi seç!</span>
             <div style="display:flex; gap:8px;">
-              <button class="btn btn-blue" id="btnHammer" onclick="manualWork()" disabled>🔨 Çalış (+%1.5)</button>
-              <button class="btn btn-green" id="btnSellProject" onclick="finishProject('sell')" style="display:none;">💰 Peşin Sat</button>
-              <button class="btn btn-gold" id="btnRentProject" onclick="finishProject('rent')" style="display:none;">🏢 Kiraya Bağla</button>
+              <button class="btn btn-blue" id="btnHammer" onclick="manualWork()" disabled>🔨 Çalış (+%0.8)</button>
+              <button class="btn btn-purple" id="btnListProject" onclick="listFinishedProject()" style="display:none;">📋 Satış Portföyüne Al (Alıcı Ara)</button>
+              <button class="btn btn-gold" id="btnRentProject" onclick="rentFinishedProject()" style="display:none;">🏢 Kiraya Bağla</button>
             </div>
           </div>
         </div>
 
         <div class="card">
-          <h3>👷 Şantiye Ekibi & Makine Parkı (Otomatik İnşaat Hızı)</h3>
+          <h3>👷 Şantiye Ekibi & Makine Parkı (Zorlu İnşaat Hızlandırma)</h3>
           <div id="crewList"></div>
         </div>
       </div>
@@ -294,25 +303,46 @@
     </div>
   </section>
 
-  <!-- 2. 12 BANKA & KREDİ SİSTEMİ -->
+  <!-- 2. ALICI BULMA, RANDEVU AYARLAMA & PAZARLIK MASASI -->
+  <section id="tab-gorusme" class="section">
+    <div class="grid-2">
+      <div class="card">
+        <h3>📋 Satışa Hazır Tamamlanmış Projeler & Mülkler</h3>
+        <p style="font-size:12px; color:var(--muted); margin-bottom:12px;">
+          Tamamladığın şantiyeler ve elindeki evler otomatik satılmaz. Önce <b>İlan & Emlak Danışmanlığı</b> ücreti ödeyerek alıcı adayı bulmalı, sonra görüşme randevusu ayarlamalısın.
+        </p>
+        <div id="sellableInventoryList"></div>
+      </div>
+
+      <div class="card">
+        <h3>🤝 Alıcı Adayları & Pazarlık Görüşme Masası</h3>
+        <div id="negotiationDesk"></div>
+        <hr style="border-color:var(--border); margin:14px 0;" />
+        <h4 style="font-size:13.5px; color:var(--cyan); margin-bottom:10px;">📅 Randevu Bekleyen Alıcı Adayları</h4>
+        <div id="buyerLeadsList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. 12 BANKA & KREDİ SİSTEMİ -->
   <section id="tab-banka" class="section">
     <div class="grid-2">
       <div>
         <div class="card">
           <h3>
             <span>💳 Aktif Kredi Borçların & Taksit Takibi</span>
-            <span id="creditScoreBadge" style="font-size:13px; color:var(--cyan);">Findeks Kredi Notu: 1100 / 1900</span>
+            <span id="creditScoreBadge" style="font-size:13px; color:var(--cyan);">Findeks Kredi Notu: 1050 / 1900</span>
           </h3>
           <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-            * Taksitler her <b>10 saniyede bir</b> otomatik ödenir. Hesabında para yoksa gecikme faizi işler ve Kredi Notun düşer!
+            * Hardcore Mod: Taksitler her <b>8 saniyede bir</b> otomatik tahsil edilir. Bakiye yetmezse <b>%7 gecikme cezası</b> işler ve Kredi Notun <b>-75 puan</b> düşer!
           </p>
           <div id="activeLoansList"></div>
         </div>
 
         <div class="card">
-          <h3>💰 Vadeli Mevduat Hesabı (Pasif Faiz Geliri)</h3>
+          <h3>💰 Vadeli Mevduat Hesabı (Düşük Riskli Faiz)</h3>
           <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-            Bankaya yatırdığın vadeli mevduat sana her saniye <b>%0.35</b> risksiz faiz kazandırır. İstediğin an çekebilirsin.
+            Bankaya yatırdığın vadeli mevduat sana her saniye <b>%0.20</b> faiz kazandırır.
           </p>
           <div style="background:var(--bg); padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
             <span>Vadeli Mevduat Bakiyesi:</span>
@@ -326,7 +356,7 @@
         </div>
 
         <div class="card">
-          <h3>💸 Online Havale / EFT (Arkadaşına Para Gönder)</h3>
+          <h3>💸 Online Havale / EFT (%2 Banka Komisyonu)</h3>
           <div style="display:flex; gap:8px; flex-wrap:wrap;">
             <input type="text" id="transferUserInput" class="search-input" placeholder="Alıcı kullanıcı adı..." />
             <input type="number" id="transferAmtInput" class="search-input" placeholder="Gönderilecek ₺..." />
@@ -342,7 +372,7 @@
     </div>
   </section>
 
-  <!-- 3. 1.000 ADET HAZIR EV, VİLLA & YALI PAZARI -->
+  <!-- 4. 1.000 ADET HAZIR EV, VİLLA & YALI PAZARI -->
   <section id="tab-emlak" class="section">
     <div class="card">
       <h3>
@@ -364,7 +394,7 @@
     </div>
   </section>
 
-  <!-- 4. 150 ADET LÜKS ARAÇ, YAT & JET GALERİSİ -->
+  <!-- 5. 150 ADET LÜKS ARAÇ, YAT & JET GALERİSİ -->
   <section id="tab-galeri" class="section">
     <div class="card">
       <h3>
@@ -386,7 +416,7 @@
     </div>
   </section>
 
-  <!-- 5. 35 ADET CANLI BORSA, EMTİA & KRİPTO -->
+  <!-- 6. 35 ADET CANLI BORSA, EMTİA & KRİPTO -->
   <section id="tab-borsa" class="section">
     <div class="grid-2">
       <div class="card">
@@ -396,7 +426,7 @@
         </h3>
         <canvas id="stockChart" width="720" height="225"></canvas>
         <p style="font-size:12px; color:var(--muted); margin-top:8px;">
-          * Hardcore Borsada sert piyasa dalgalanmaları yaşanır. Grafiğini görmek istediğin hisseye tıkla.
+          * Hardcore Borsada sert düşüşler ve ani krizler yaşanabilir. Her alım-satımda %1.5 aracı kurum komisyonu kesilir.
         </p>
       </div>
 
@@ -410,38 +440,6 @@
     </div>
   </section>
 
-  <!-- 6. İHALE PİYANGOSU & GİZEMLİ KASA -->
-  <section id="tab-sans" class="section">
-    <div class="grid-3">
-      <div class="item-card">
-        <div>
-          <span class="region-tag">🎲 ŞANS & YATIRIM SANDIĞI</span>
-          <h4 style="margin:6px 0;">Bronz Müteahhit Sandığı</h4>
-          <p style="font-size:12px; color:var(--muted);">İçinden 5.000 ₺ ile 75.000 ₺ arası nakit veya +35 ⭐ İtibar çıkabilir.</p>
-        </div>
-        <button class="btn btn-blue" onclick="openCrate(20000, 75000, 35)">📦 Sandığı Aç (20.000 ₺)</button>
-      </div>
-
-      <div class="item-card">
-        <div>
-          <span class="region-tag" style="background:rgba(245,185,66,0.18); color:var(--gold);">💎 ALTIN İHALE SANDIĞI</span>
-          <h4 style="margin:6px 0;">Altın Holding Kasası</h4>
-          <p style="font-size:12px; color:var(--muted);">İçinden 40.000 ₺ ile 650.000 ₺ arası dev nakit veya +180 ⭐ İtibar çıkabilir.</p>
-        </div>
-        <button class="btn btn-gold" onclick="openCrate(150000, 650000, 180)">👑 Kasayı Aç (150.000 ₺)</button>
-      </div>
-
-      <div class="item-card">
-        <div>
-          <span class="region-tag" style="background:rgba(139,92,246,0.2); color:#c4b5fd;">🚀 MEGA DEVLET TEŞVİKİ</span>
-          <h4 style="margin:6px 0;">Elmas İmar Piyangosu</h4>
-          <p style="font-size:12px; color:var(--muted);">İçinden 250.000 ₺ ile 4.500.000 ₺ arası dev devlet hibesi veya +850 ⭐ İtibar çıkabilir.</p>
-        </div>
-        <button class="btn btn-purple" onclick="openCrate(1000000, 4500000, 850)">💎 Piyangoya Katıl (1.000.000 ₺)</button>
-      </div>
-    </div>
-  </section>
-
   <!-- 7. ONLINE ORTAKLIK & HOLDİNG -->
   <section id="tab-ortaklik" class="section">
     <div class="grid-2">
@@ -449,13 +447,13 @@
         <h3>🤝 Çok Oyunculu Holding / Ortaklık</h3>
         <div id="noHoldingView">
           <p style="font-size:13px; color:var(--muted); margin-bottom:12px;">
-            Arkadaşlarınla ortak holding kur veya mevcut bir holdinge katıl! Holding ortakları inşaat gelirlerinde <b>+%20 prim</b> alır ve vergi yükünü %25 azaltır.
+            Arkadaşlarınla ortak holding kur veya mevcut bir holdinge katıl! Holding ortakları satış görüşmelerinde <b>+%15 prestij</b> ve <b>%20 vergi indirimi</b> alır.
           </p>
           <div class="form-group">
-            <label>Yeni Holding Adı (Gereken: 150.000 ₺ & 100 ⭐ İtibar)</label>
+            <label>Yeni Holding Adı (Gereken: 250.000 ₺ & 180 ⭐ İtibar)</label>
             <input type="text" id="newHoldingName" placeholder="Örn: Demir Holding" />
           </div>
-          <button class="btn btn-gold" onclick="createHolding()">🏢 Yeni Holding Kur (150.000 ₺)</button>
+          <button class="btn btn-gold" onclick="createHolding()">🏢 Yeni Holding Kur (250.000 ₺)</button>
           <hr style="border-color:var(--border); margin:16px 0;" />
           <h4 style="font-size:14px; margin-bottom:10px;">Sunucudaki Aktif Holdingler</h4>
           <div id="holdingList"></div>
@@ -502,42 +500,53 @@
 
 <script>
   // =========================================================================
-  // GERÇEK ZAMANLI WEBSOCKET (MQTT) ONLINE AĞ + BANKA & HARDCORE MOTORU
+  // GERÇEK ZAMANLI WEBSOCKET (MQTT) ONLINE AĞ + ULTRA HARDCORE MOTORU
   // =========================================================================
-  const ROOM_TOPIC = "muteahhit_online_tr/gtem_bank_hardcore_v3";
-  const LOCAL_USERS_KEY = "MUTEAHHIT_GTEM_BANK_USERS_V3";
-  const SESSION_KEY = "MUTEAHHIT_GTEM_BANK_SESSION_V3";
+  const ROOM_TOPIC = "muteahhit_online_tr/gtem_ultrahardcore_v4";
+  const LOCAL_USERS_KEY = "MUTEAHHIT_GTEM_ULTRAHARDCORE_USERS_V4";
+  const SESSION_KEY = "MUTEAHHIT_GTEM_ULTRAHARDCORE_SESSION_V4";
 
   // -------------------------------------------------------------------------
-  // 1. 12 FARKLI BANKA & KREDİ PAKETLERİ
+  // 1. 12 FARKLI BANKA & AĞIRLAŞTIRILMIŞ KREDİ PAKETLERİ
   // -------------------------------------------------------------------------
   const BANKS = [
-    { id: "b1",  name: "Ziraat Konut & Esnaf Bankası",   tag: "Kamu Bankası",      maxLoan: 120000,    rate: 0.14, installments: 10, reqRep: 0,    reqScore: 800,  color: "#ef4444" },
-    { id: "b2",  name: "Halkbank Müteahhit Destek",       tag: "Kamu Bankası",      maxLoan: 250000,    rate: 0.16, installments: 12, reqRep: 20,   reqScore: 900,  color: "#38bdf8" },
-    { id: "b3",  name: "VakıfBank Kentsel Dönüşüm",       tag: "Kamu Bankası",      maxLoan: 500000,    rate: 0.18, installments: 12, reqRep: 60,   reqScore: 1000, color: "#f59e0b" },
-    { id: "b4",  name: "Türkiye İş Bankası Ticari",       tag: "Özel Banka",        maxLoan: 1000000,   rate: 0.20, installments: 14, reqRep: 150,  reqScore: 1100, color: "#3b82f6" },
-    { id: "b5",  name: "Garanti BBVA Proje Finansmanı",   tag: "Özel Banka",        maxLoan: 2000000,   rate: 0.22, installments: 15, reqRep: 300,  reqScore: 1150, color: "#10b981" },
-    { id: "b6",  name: "Akbank Kurumsal Yatırım",         tag: "Özel Banka",        maxLoan: 3500000,   rate: 0.23, installments: 16, reqRep: 550,  reqScore: 1200, color: "#dc2626" },
-    { id: "b7",  name: "Yapı Kredi İnşaat & Filo",        tag: "Özel Banka",        maxLoan: 6000000,   rate: 0.25, installments: 18, reqRep: 900,  reqScore: 1250, color: "#6366f1" },
-    { id: "b8",  name: "QNB Finansbank VIP Holding",      tag: "Yabancı Sermaye",   maxLoan: 10000000,  rate: 0.26, installments: 18, reqRep: 1400, reqScore: 1320, color: "#a855f7" },
-    { id: "b9",  name: "DenizBank Turizm & Marina",       tag: "Yabancı Sermaye",   maxLoan: 18000000,  rate: 0.28, installments: 20, reqRep: 2200, reqScore: 1400, color: "#06b6d4" },
-    { id: "b10", name: "TEB BNP Paribas Özel Bankacılık", tag: "Avrupa Konsorsiyumu",maxLoan: 30000000, rate: 0.29, installments: 20, reqRep: 3400, reqScore: 1480, color: "#14b8a6" },
-    { id: "b11", name: "Kuveyt Türk Katılım & Sukuk",     tag: "Katılım Finans",    maxLoan: 55000000,  rate: 0.27, installments: 22, reqRep: 5200, reqScore: 1550, color: "#22c55e" },
-    { id: "b12", name: "Swiss Global Investment Bank",    tag: "İsviçre Yatırım Fonu",maxLoan: 120000000,rate: 0.32, installments: 25, reqRep: 8500, reqScore: 1650, color: "#eab308" }
+    { id: "b1",  name: "Ziraat Konut & Esnaf Bankası",    tag: "Kamu Bankası",       maxLoan: 90000,     rate: 0.22, installments: 10, reqRep: 0,    reqScore: 950,  color: "#ef4444" },
+    { id: "b2",  name: "Halkbank Müteahhit Destek",        tag: "Kamu Bankası",       maxLoan: 200000,    rate: 0.25, installments: 12, reqRep: 40,   reqScore: 1020, color: "#38bdf8" },
+    { id: "b3",  name: "VakıfBank Kentsel Dönüşüm",        tag: "Kamu Bankası",       maxLoan: 420000,    rate: 0.28, installments: 12, reqRep: 100,  reqScore: 1100, color: "#f59e0b" },
+    { id: "b4",  name: "Türkiye İş Bankası Ticari",        tag: "Özel Banka",         maxLoan: 850000,    rate: 0.30, installments: 14, reqRep: 220,  reqScore: 1180, color: "#3b82f6" },
+    { id: "b5",  name: "Garanti BBVA Proje Finansmanı",    tag: "Özel Banka",         maxLoan: 1700000,   rate: 0.33, installments: 15, reqRep: 420,  reqScore: 1250, color: "#10b981" },
+    { id: "b6",  name: "Akbank Kurumsal Yatırım",          tag: "Özel Banka",         maxLoan: 3000000,   rate: 0.35, installments: 16, reqRep: 750,  reqScore: 1320, color: "#dc2626" },
+    { id: "b7",  name: "Yapı Kredi İnşaat & Filo",         tag: "Özel Banka",         maxLoan: 5200000,   rate: 0.38, installments: 18, reqRep: 1200, reqScore: 1390, color: "#6366f1" },
+    { id: "b8",  name: "QNB Finansbank VIP Holding",       tag: "Yabancı Sermaye",    maxLoan: 9000000,   rate: 0.40, installments: 18, reqRep: 1900, reqScore: 1460, color: "#a855f7" },
+    { id: "b9",  name: "DenizBank Turizm & Marina",        tag: "Yabancı Sermaye",    maxLoan: 16000000,  rate: 0.42, installments: 20, reqRep: 2900, reqScore: 1530, color: "#06b6d4" },
+    { id: "b10", name: "TEB BNP Paribas Özel Bankacılık",  tag: "Avrupa Konsorsiyumu",maxLoan: 28000000,  rate: 0.44, installments: 20, reqRep: 4400, reqScore: 1600, color: "#14b8a6" },
+    { id: "b11", name: "Kuveyt Türk Katılım & Sukuk",      tag: "Katılım Finans",     maxLoan: 50000000,  rate: 0.41, installments: 22, reqRep: 6800, reqScore: 1680, color: "#22c55e" },
+    { id: "b12", name: "Swiss Global Investment Bank",     tag: "İsviçre Yatırım Fonu",maxLoan: 110000000,rate: 0.48, installments: 25, reqRep: 10500,reqScore: 1760, color: "#eab308" }
   ];
 
   // -------------------------------------------------------------------------
-  // 2. ŞANTİYE EKİBİ & MAKİNE KİRALAMA
+  // 2. ŞANTİYE EKİBİ & MAKİNE KİRALAMA (DAHA PAHALI VE ZORLU)
   // -------------------------------------------------------------------------
   const CREW_ITEMS = [
-    { id: "w1", name: "Usta Başı & Kalıpçı Ekibi", cost: 45000, speedAdd: 0.6, desc: "Şantiye ilerleme hızını kalıcı olarak +0.6%/sn artırır." },
-    { id: "w2", name: "Kule Vinç & Beton Pompası", cost: 220000, speedAdd: 1.2, desc: "Şantiye ilerleme hızını kalıcı olarak +1.2%/sn artırır." },
-    { id: "w3", name: "Baş Mimar & Proje Yönetim Ofisi", cost: 950000, speedAdd: 2.0, desc: "Şantiye ilerleme hızını kalıcı olarak +2.0%/sn artırır." },
-    { id: "w4", name: "Yapay Zeka & Robotik İnşaat Filosu", cost: 4500000, speedAdd: 3.5, desc: "Dev gökdelenleri bile ışık hızında diker (+3.5%/sn)." }
+    { id: "w1", name: "Usta Başı & Kalıpçı Ekibi", cost: 75000, speedAdd: 0.35, desc: "Şantiye ilerleme hızını kalıcı olarak +0.35%/sn artırır." },
+    { id: "w2", name: "Kule Vinç & Beton Pompası", cost: 360000, speedAdd: 0.75, desc: "Şantiye ilerleme hızını kalıcı olarak +0.75%/sn artırır." },
+    { id: "w3", name: "Baş Mimar & Proje Yönetim Ofisi", cost: 1450000, speedAdd: 1.35, desc: "Şantiye ilerleme hızını kalıcı olarak +1.35%/sn artırır." },
+    { id: "w4", name: "Yapay Zeka & Robotik İnşaat Filosu", cost: 6800000, speedAdd: 2.4, desc: "Dev gökdelenlerin inşaatını hızlandırır (+2.4%/sn)." }
   ];
 
   // -------------------------------------------------------------------------
-  // 3. 35 ADET CANLI BORSA HİSSESİ, EMTİA, DÖVİZ & KRİPTO PARA
+  // 3. ALICI PROFİLLERİ (GÖRÜŞME & PAZARLIK MASASI İÇİN)
+  // -------------------------------------------------------------------------
+  const BUYER_PERSONAS = [
+    { name: "Selim Kaya (Pazarlıkçı Yatırımcı)", multMin: 0.86, multMax: 1.04, patience: 65, tag: "Sert Pazarlıkçı" },
+    { name: "Zeynep Arslan (Kurumsal Fon Müdürü)", multMin: 0.94, multMax: 1.12, patience: 85, tag: "Kurumsal Alıcı" },
+    { name: "Hakan Öztürk (Nakit Koleksiyoner)", multMin: 0.90, multMax: 1.15, patience: 75, tag: "Nakit Teklif" },
+    { name: "Elif Yıldız (Yabancı Gayrimenkul Fonu)", multMin: 0.96, multMax: 1.18, patience: 90, tag: "VIP Yatırımcı" },
+    { name: "Murat Şahin (Fırsatçı Emlak Tüccarı)", multMin: 0.82, multMax: 0.98, patience: 55, tag: "Düşük Teklifçi" }
+  ];
+
+  // -------------------------------------------------------------------------
+  // 4. 35 ADET CANLI BORSA HİSSESİ, EMTİA, DÖVİZ & KRİPTO PARA
   // -------------------------------------------------------------------------
   const STOCK_DEFS = [
     ["TSFGY", "TSF Gayrimenkul Y.O.", 120],
@@ -593,43 +602,43 @@
   });
 
   // -------------------------------------------------------------------------
-  // 4. 120 ADET ZORLU İNŞAAT İHALESİ (TÜRKİYE GENELİ - 30 BÖLGE x 4 ETAP)
+  // 5. 120 ADET ZORLU İNŞAAT İHALESİ (TÜRKİYE GENELİ - 30 BÖLGE x 4 ETAP)
   // -------------------------------------------------------------------------
   const PROJECT_TEMPLATES = [
-    ["İzmir / Kemalpaşa", "Kiraz Bahçesi Müstakil Evleri", 28000, 42000, 210, 3, "#38bdf8", 0],
-    ["İzmir / Kemalpaşa", "Organize Sanayi Lojistik Üssü", 85000, 130000, 620, 4, "#0ea5e9", 25],
-    ["İzmir / Bornova", "Üniversite Öğrenci Rezidansı", 140000, 215000, 1020, 8, "#10b981", 50],
-    ["İzmir / Karşıyaka", "Mavişehir Sahil Konutları", 280000, 435000, 2050, 12, "#22c55e", 110],
-    ["İzmir / Çeşme", "Alaçatı Taş Konak & Butik Otel", 450000, 710000, 3300, 4, "#06b6d4", 180],
-    ["İzmir / Alsancak", "Kordon Deniz Manzaralı Kule", 820000, 1300000, 6100, 18, "#f59e0b", 320],
-    ["İzmir / Bayraklı", "Yeni Kent Merkezi Finans Kulesi", 1650000, 2650000, 12200, 28, "#f97316", 600],
-    ["Ankara / Çankaya", "Diplomatik İş & Elçilik Merkezi", 1150000, 1850000, 8500, 22, "#6366f1", 440],
-    ["Ankara / İncek", "Göl Manzaralı Akıllı Villa Sitesi", 1900000, 3050000, 14000, 5, "#8b5cf6", 720],
-    ["Ankara / Söğütözü", "Başkent Kongre & Gökdelen Kulesi", 3400000, 5500000, 25000, 32, "#a855f7", 1200],
-    ["Antalya / Konyaaltı", "Akdeniz Ultra Her Şey Dahil Resort", 2200000, 3550000, 16200, 14, "#ec4899", 820],
-    ["Antalya / Belek", "Golf Sahalı 7 Yıldızlı Tatil Köyü", 4600000, 7500000, 34000, 10, "#f43f5e", 1650],
-    ["Antalya / Alanya", "Kleopatra Sahil Panorama Rezidans", 1300000, 2080000, 9600, 16, "#14b8a6", 480],
-    ["Muğla / Bodrum", "Yalıkavak Marina Süper Lüks Villalar", 3900000, 6350000, 29000, 3, "#0d9488", 1400],
-    ["Muğla / Göcek", "Özel İskeleli Yat Kulübü & Otel", 5500000, 9000000, 41000, 4, "#0284c7", 1950],
-    ["Muğla / Marmaris", "Çam Ormanı Eko-Resort Kompleksi", 2450000, 3950000, 18000, 6, "#16a34a", 900],
-    ["Bursa / Uludağ", "Kış & Kayak Dağ Oteli", 4400000, 7200000, 32500, 9, "#8b5cf6", 1550],
-    ["Bursa / Nilüfer", "Modern Yaşam & AVM Kompleksi", 2050000, 3300000, 15000, 15, "#3b82f6", 760],
-    ["Trabzon / Uzungöl", "Karadeniz Yayla Turizm Köyü", 1450000, 2320000, 10600, 5, "#22c55e", 530],
-    ["Nevşehir / Kapadokya", "Kaya Oyma Lüks Balon Oteli", 2800000, 4550000, 20500, 4, "#eab308", 1020],
-    ["Sapanca / Sakarya", "Göl Kenarı VIP Bungalov Tesisi", 1050000, 1680000, 7800, 3, "#10b981", 390],
-    ["İstanbul / Kadıköy", "Bağdat Caddesi Prestij Konutları", 6800000, 11200000, 50000, 20, "#f97316", 2400],
-    ["İstanbul / Ataşehir", "İstanbul Finans Merkezi Kulesi", 9800000, 16200000, 72000, 34, "#6366f1", 3400],
-    ["İstanbul / Maslak", "Maslak 1453 Mega Gökdelen", 13500000, 22500000, 98000, 42, "#a855f7", 4600],
-    ["İstanbul / Levent", "Safir Zirve Ofis & Helikopter Pisti", 18500000, 31000000, 135000, 48, "#ec4899", 6200],
-    ["İstanbul / Bebek", "Boğaz Hattı Tarihi Yalı Restorasyonu", 24000000, 40500000, 175000, 4, "#eab308", 8000],
-    ["İstanbul / Sarıyer", "Zekeriyaköy Ultra Orman Malikaneleri", 14500000, 24000000, 105000, 4, "#14b8a6", 4900],
-    ["İstanbul / Beşiktaş", "Dolmabahçe Manzaralı Süper Rezidans", 32000000, 54000000, 235000, 26, "#f59e0b", 10500],
-    ["İstanbul / Başakşehir", "Uluslararası Stadyum & Spor Kompleksi", 52000000, 89000000, 380000, 12, "#ef4444", 16000],
-    ["İstanbul / Boğaziçi", "Dev Mega Marina & Kruvaziyer Limanı", 85000000, 148000000, 620000, 8, "#06b6d4", 25000]
+    ["İzmir / Kemalpaşa", "Kiraz Bahçesi Müstakil Evleri", 32000, 46000, 170, 3, "#38bdf8", 0],
+    ["İzmir / Kemalpaşa", "Organize Sanayi Lojistik Üssü", 95000, 140000, 500, 4, "#0ea5e9", 35],
+    ["İzmir / Bornova", "Üniversite Öğrenci Rezidansı", 160000, 235000, 840, 8, "#10b981", 75],
+    ["İzmir / Karşıyaka", "Mavişehir Sahil Konutları", 320000, 470000, 1650, 12, "#22c55e", 150],
+    ["İzmir / Çeşme", "Alaçatı Taş Konak & Butik Otel", 520000, 770000, 2700, 4, "#06b6d4", 240],
+    ["İzmir / Alsancak", "Kordon Deniz Manzaralı Kule", 940000, 1400000, 4900, 18, "#f59e0b", 420],
+    ["İzmir / Bayraklı", "Yeni Kent Merkezi Finans Kulesi", 1900000, 2850000, 9800, 28, "#f97316", 780],
+    ["Ankara / Çankaya", "Diplomatik İş & Elçilik Merkezi", 1350000, 2000000, 6900, 22, "#6366f1", 560],
+    ["Ankara / İncek", "Göl Manzaralı Akıllı Villa Sitesi", 2200000, 3300000, 11200, 5, "#8b5cf6", 920],
+    ["Ankara / Söğütözü", "Başkent Kongre & Gökdelen Kulesi", 3900000, 5900000, 20000, 32, "#a855f7", 1550],
+    ["Antalya / Konyaaltı", "Akdeniz Ultra Her Şey Dahil Resort", 2550000, 3850000, 13000, 14, "#ec4899", 1050],
+    ["Antalya / Belek", "Golf Sahalı 7 Yıldızlı Tatil Köyü", 5300000, 8100000, 27500, 10, "#f43f5e", 2100],
+    ["Antalya / Alanya", "Kleopatra Sahil Panorama Rezidans", 1500000, 2250000, 7800, 16, "#14b8a6", 620],
+    ["Muğla / Bodrum", "Yalıkavak Marina Süper Lüks Villalar", 4500000, 6900000, 23500, 3, "#0d9488", 1800],
+    ["Muğla / Göcek", "Özel İskeleli Yat Kulübü & Otel", 6400000, 9800000, 33000, 4, "#0284c7", 2500],
+    ["Muğla / Marmaris", "Çam Ormanı Eko-Resort Kompleksi", 2850000, 4300000, 14500, 6, "#16a34a", 1150],
+    ["Bursa / Uludağ", "Kış & Kayak Dağ Oteli", 5100000, 7800000, 26000, 9, "#8b5cf6", 2000],
+    ["Bursa / Nilüfer", "Modern Yaşam & AVM Kompleksi", 2350000, 3550000, 12000, 15, "#3b82f6", 960],
+    ["Trabzon / Uzungöl", "Karadeniz Yayla Turizm Köyü", 1680000, 2520000, 8600, 5, "#22c55e", 680],
+    ["Nevşehir / Kapadokya", "Kaya Oyma Lüks Balon Oteli", 3250000, 4950000, 16500, 4, "#eab308", 1320],
+    ["Sapanca / Sakarya", "Göl Kenarı VIP Bungalov Tesisi", 1220000, 1830000, 6300, 3, "#10b981", 510],
+    ["İstanbul / Kadıköy", "Bağdat Caddesi Prestij Konutları", 7900000, 12100000, 40500, 20, "#f97316", 3100],
+    ["İstanbul / Ataşehir", "İstanbul Finans Merkezi Kulesi", 11400000, 17500000, 58500, 34, "#6366f1", 4400],
+    ["İstanbul / Maslak", "Maslak 1453 Mega Gökdelen", 15800000, 24500000, 80000, 42, "#a855f7", 5900],
+    ["İstanbul / Levent", "Safir Zirve Ofis & Helikopter Pisti", 21500000, 33500000, 110000, 48, "#ec4899", 8000],
+    ["İstanbul / Bebek", "Boğaz Hattı Tarihi Yalı Restorasyonu", 28000000, 44000000, 142000, 4, "#eab308", 10400],
+    ["İstanbul / Sarıyer", "Zekeriyaköy Ultra Orman Malikaneleri", 16800000, 26000000, 85000, 4, "#14b8a6", 6300],
+    ["İstanbul / Beşiktaş", "Dolmabahçe Manzaralı Süper Rezidans", 37500000, 59000000, 190000, 26, "#f59e0b", 13500],
+    ["İstanbul / Başakşehir", "Uluslararası Stadyum & Spor Kompleksi", 61000000, 96000000, 310000, 12, "#ef4444", 21000],
+    ["İstanbul / Boğaziçi", "Dev Mega Marina & Kruvaziyer Limanı", 98000000, 158000000, 500000, 8, "#06b6d4", 32000]
   ];
 
   const ETAP_NAMES = ["Etap I (Standart)", "Etap II (Genişletilmiş)", "Etap III (Prestij)", "Etap IV (Mega Masterplan)"];
-  const ETAP_MULTS = [1.0, 1.45, 2.1, 3.0];
+  const ETAP_MULTS = [1.0, 1.48, 2.15, 3.1];
 
   const PROJECTS = [];
   let projIdCounter = 1;
@@ -651,7 +660,7 @@
   });
 
   // -------------------------------------------------------------------------
-  // 5. TAM 1.000 ADET HAZIR EV, DAİRE, VİLLA, REZİDANS & YALI (50 BÖLGE x 20 TİP)
+  // 6. TAM 1.000 ADET HAZIR EV, DAİRE, VİLLA, REZİDANS & YALI (50 BÖLGE x 20 TİP)
   // -------------------------------------------------------------------------
   const FIFTY_DISTRICTS = [
     ["İzmir / Kemalpaşa", "Kirazlıbahçe", 1.0],
@@ -707,26 +716,26 @@
   ];
 
   const TWENTY_HOME_TYPES = [
-    { suffix: "1+0 Stüdyo Daire", p: 28000, r: 190, rep: 8, reqRep: 0 },
-    { suffix: "1+1 Yatırımlık Daire", p: 42000, r: 290, rep: 12, reqRep: 0 },
-    { suffix: "2+1 Ara Kat Daire", p: 65000, r: 460, rep: 18, reqRep: 10 },
-    { suffix: "2+1 Site İçi Havuzlu Daire", p: 88000, r: 630, rep: 25, reqRep: 20 },
-    { suffix: "3+1 Bahçe Katı Daire", p: 118000, r: 850, rep: 34, reqRep: 35 },
-    { suffix: "3+1 Geniş Aile Dairesi", p: 150000, r: 1100, rep: 42, reqRep: 50 },
-    { suffix: "3+1 Deniz/Doğa Manzaralı Rezidans", p: 205000, r: 1520, rep: 58, reqRep: 80 },
-    { suffix: "4+1 Köşe Prestij Dairesi", p: 275000, r: 2050, rep: 76, reqRep: 120 },
-    { suffix: "4+1 Teraslı Çatı Dubleksi", p: 360000, r: 2720, rep: 100, reqRep: 170 },
-    { suffix: "5+1 Akıllı Rezidans Katı", p: 480000, r: 3650, rep: 132, reqRep: 240 },
-    { suffix: "İkiz Bahçeli Müstakil Ev", p: 620000, r: 4750, rep: 170, reqRep: 320 },
-    { suffix: "Taş Mimari Özel Konak", p: 810000, r: 6250, rep: 220, reqRep: 430 },
-    { suffix: "Özel Havuzlu Müstakil Villa", p: 1080000, r: 8400, rep: 290, reqRep: 580 },
-    { suffix: "6+2 Panoramik Lüks Villa", p: 1450000, r: 11400, rep: 385, reqRep: 780 },
-    { suffix: "2 Dönüm Arazi İçinde Çiftlik Evi", p: 1950000, r: 15500, rep: 510, reqRep: 1050 },
-    { suffix: "Özel Güvenlikli Süper Malikane", p: 2700000, r: 21800, rep: 700, reqRep: 1450 },
-    { suffix: "Helikopter Pistli Penthouse", p: 3800000, r: 31000, rep: 980, reqRep: 2000 },
-    { suffix: "Özel İskeleli Sahil Köşkü", p: 5400000, r: 44500, rep: 1380, reqRep: 2800 },
-    { suffix: "Tarihi Restorasyonlu Prestij Yalı", p: 7900000, r: 66000, rep: 2000, reqRep: 4000 },
-    { suffix: "İmparatorluk Sınıfı Ultra Yalı & Saray", p: 12000000, r: 102000, rep: 3100, reqRep: 6000 }
+    { suffix: "1+0 Stüdyo Daire", p: 32000, r: 150, rep: 7, reqRep: 0 },
+    { suffix: "1+1 Yatırımlık Daire", p: 48000, r: 230, rep: 10, reqRep: 0 },
+    { suffix: "2+1 Ara Kat Daire", p: 74000, r: 360, rep: 15, reqRep: 15 },
+    { suffix: "2+1 Site İçi Havuzlu Daire", p: 98000, r: 490, rep: 21, reqRep: 30 },
+    { suffix: "3+1 Bahçe Katı Daire", p: 132000, r: 670, rep: 28, reqRep: 50 },
+    { suffix: "3+1 Geniş Aile Dairesi", p: 168000, r: 860, rep: 36, reqRep: 75 },
+    { suffix: "3+1 Deniz/Doğa Manzaralı Rezidans", p: 230000, r: 1180, rep: 48, reqRep: 115 },
+    { suffix: "4+1 Köşe Prestij Dairesi", p: 310000, r: 1600, rep: 64, reqRep: 165 },
+    { suffix: "4+1 Teraslı Çatı Dubleksi", p: 405000, r: 2120, rep: 84, reqRep: 230 },
+    { suffix: "5+1 Akıllı Rezidans Katı", p: 540000, r: 2850, rep: 110, reqRep: 320 },
+    { suffix: "İkiz Bahçeli Müstakil Ev", p: 695000, r: 3700, rep: 142, reqRep: 430 },
+    { suffix: "Taş Mimari Özel Konak", p: 910000, r: 4900, rep: 185, reqRep: 580 },
+    { suffix: "Özel Havuzlu Müstakil Villa", p: 1210000, r: 6550, rep: 245, reqRep: 780 },
+    { suffix: "6+2 Panoramik Lüks Villa", p: 1620000, r: 8900, rep: 325, reqRep: 1050 },
+    { suffix: "2 Dönüm Arazi İçinde Çiftlik Evi", p: 2180000, r: 12100, rep: 430, reqRep: 1400 },
+    { suffix: "Özel Güvenlikli Süper Malikane", p: 3020000, r: 17000, rep: 590, reqRep: 1950 },
+    { suffix: "Helikopter Pistli Penthouse", p: 4250000, r: 24200, rep: 820, reqRep: 2700 },
+    { suffix: "Özel İskeleli Sahil Köşkü", p: 6050000, r: 34800, rep: 1150, reqRep: 3800 },
+    { suffix: "Tarihi Restorasyonlu Prestij Yalı", p: 8850000, r: 51500, rep: 1680, reqRep: 5400 },
+    { suffix: "İmparatorluk Sınıfı Ultra Yalı & Saray", p: 13500000, r: 79500, rep: 2600, reqRep: 8000 }
   ];
 
   const HOMES = [];
@@ -735,7 +744,7 @@
     TWENTY_HOME_TYPES.forEach((ht) => {
       const price = Math.round((ht.p * mult) / 1000) * 1000;
       const rent = Math.round(ht.r * mult);
-      const rep = Math.max(8, Math.round(ht.rep * mult));
+      const rep = Math.max(6, Math.round(ht.rep * mult));
       const reqRep = Math.round(ht.reqRep * Math.sqrt(mult));
       HOMES.push({
         id: "h" + homeCounter++,
@@ -751,84 +760,84 @@
   });
 
   // -------------------------------------------------------------------------
-  // 6. TAM 150 ADET LÜKS ARAÇ, SÜPER SPOR, HİPER OTOMOBİL, YAT & JET
+  // 7. TAM 150 ADET LÜKS ARAÇ, SÜPER SPOR, HİPER OTOMOBİL, YAT & JET
   // -------------------------------------------------------------------------
   const CAR_BASE_75 = [
-    ["Şehir & Giriş", "Fiat Egea Sedan 1.4 Fire", 30000, 10, 1, "185 km/s", "#94a3b8", 0],
-    ["Şehir & Giriş", "Renault Clio 1.0 TCe Touch", 36000, 12, 1, "190 km/s", "#cbd5e1", 0],
-    ["Şehir & Giriş", "Hyundai i20 Elite", 42000, 14, 1, "192 km/s", "#60a5fa", 5],
-    ["Şehir & Giriş", "Toyota Corolla 1.5 Vision", 54000, 18, 2, "195 km/s", "#e2e8f0", 10],
-    ["Şehir & Giriş", "Honda Civic Sedan Executive+", 68000, 22, 2, "205 km/s", "#38bdf8", 15],
-    ["Şehir & Giriş", "Skoda Octavia RS", 84000, 28, 2, "235 km/s", "#22c55e", 25],
-    ["Yerli & SUV", "TOGG T10X V1 Standart Menzil", 92000, 34, 3, "185 km/s", "#06b6d4", 30],
-    ["Yerli & SUV", "TOGG T10X V2 Uzun Menzil (Anadolu)", 110000, 42, 3, "185 km/s", "#ef4444", 40],
-    ["Yerli & SUV", "TOGG T10F Fastback Özel Seri", 132000, 50, 4, "200 km/s", "#0ea5e9", 55],
-    ["Sedan & Makam", "Volkswagen Passat Elegance", 145000, 48, 4, "220 km/s", "#3b82f6", 60],
-    ["Sedan & Makam", "Volkswagen Arteon R-Line", 172000, 58, 4, "235 km/s", "#eab308", 75],
-    ["Yerli & SUV", "Peugeot 3008 GT", 155000, 52, 4, "210 km/s", "#14b8a6", 65],
-    ["Yerli & SUV", "Cupra Formentor VZ", 195000, 65, 5, "250 km/s", "#f97316", 90],
-    ["Sedan & Makam", "Audi A4 45 TFSI Quattro", 220000, 74, 5, "245 km/s", "#cbd5e1", 110],
-    ["Sedan & Makam", "BMW 320i M Sport", 238000, 80, 5, "240 km/s", "#2563eb", 125],
-    ["Sedan & Makam", "Mercedes-Benz C 200 AMG", 255000, 85, 6, "242 km/s", "#f8fafc", 140],
-    ["Yerli & SUV", "Volvo XC60 B5 AWD", 290000, 95, 6, "210 km/s", "#94a3b8", 160],
-    ["Sedan & Makam", "BMW 520i M Sport", 330000, 108, 7, "245 km/s", "#1d4ed8", 190],
-    ["Sedan & Makam", "Audi A6 50 TDI Quattro", 365000, 118, 7, "250 km/s", "#64748b", 215],
-    ["Sedan & Makam", "Mercedes-Benz E 300 AMG", 400000, 130, 8, "250 km/s", "#e2e8f0", 240],
-    ["Yerli & SUV", "Volvo XC90 Recharge T8", 470000, 150, 8, "215 km/s", "#cbd5e1", 280],
-    ["Yerli & SUV", "BMW X5 xDrive40i M Sport", 550000, 175, 9, "248 km/s", "#3b82f6", 330],
-    ["Yerli & SUV", "Mercedes-Benz GLE 450 AMG", 600000, 190, 10, "250 km/s", "#f1f5f9", 360],
-    ["Yerli & SUV", "Porsche Macan GTS", 670000, 210, 11, "272 km/s", "#ef4444", 410],
-    ["Yerli & SUV", "Range Rover Velar Autobiography", 730000, 230, 11, "240 km/s", "#10b981", 450],
-    ["Sedan & Makam", "BMW 740d xDrive M Sport", 850000, 265, 12, "250 km/s", "#1e40af", 520],
-    ["Sedan & Makam", "Audi A8 L 60 TFSI", 910000, 285, 13, "250 km/s", "#94a3b8", 560],
-    ["Sedan & Makam", "Mercedes-Benz S 500 4MATIC", 1050000, 325, 14, "250 km/s", "#f8fafc", 650],
-    ["Yerli & SUV", "Porsche Cayenne Turbo GT", 1220000, 375, 15, "300 km/s", "#f97316", 750],
-    ["Yerli & SUV", "Range Rover SV Autobiography", 1380000, 420, 16, "250 km/s", "#059669", 840],
-    ["Yerli & SUV", "Cadillac Escalade V-Series", 1520000, 465, 17, "240 km/s", "#475569", 920],
-    ["Sedan & Makam", "Mercedes-Maybach S 680 V12", 1750000, 530, 18, "250 km/s", "#f59e0b", 1050],
-    ["Süper Spor", "BMW M4 Competition xDrive", 1580000, 480, 17, "290 km/s", "#22c55e", 960],
-    ["Süper Spor", "Mercedes-AMG GT 63 S 4-Door", 1850000, 560, 19, "315 km/s", "#eab308", 1120],
-    ["Süper Spor", "Audi RS6 Avant Performance", 1950000, 590, 20, "305 km/s", "#ef4444", 1180],
-    ["Yerli & SUV", "Mercedes-AMG G 63 Brabus 800", 2350000, 710, 22, "240 km/s", "#334155", 1400],
-    ["Süper Spor", "Nissan GT-R Nismo", 2200000, 665, 21, "315 km/s", "#f8fafc", 1320],
-    ["Süper Spor", "Porsche 911 GT3 RS", 2750000, 830, 24, "296 km/s", "#10b981", 1650],
-    ["Süper Spor", "Porsche 911 Turbo S", 3100000, 930, 25, "330 km/s", "#ef4444", 1850],
-    ["Süper Spor", "Aston Martin Vantage F1 Edition", 3300000, 990, 26, "314 km/s", "#14b8a6", 1980],
-    ["Süper Spor", "Maserati MC20 Cielo", 3600000, 1080, 27, "325 km/s", "#38bdf8", 2150],
-    ["Yerli & SUV", "Lamborghini Urus Performante", 3950000, 1180, 29, "306 km/s", "#eab308", 2350],
-    ["Süper Spor", "Audi R8 V10 GT RWD", 3750000, 1120, 28, "320 km/s", "#f97316", 2250],
-    ["Süper Spor", "McLaren 750S Spider", 4450000, 1330, 31, "332 km/s", "#fb923c", 2650],
-    ["Süper Spor", "Lamborghini Huracán Tecnica", 4750000, 1420, 32, "325 km/s", "#84cc16", 2850],
-    ["Süper Spor", "Ferrari 296 GTB Assetto Fiorano", 5100000, 1520, 34, "330 km/s", "#dc2626", 3050],
-    ["Yerli & SUV", "Ferrari Purosangue V12", 5650000, 1690, 36, "310 km/s", "#ef4444", 3400],
-    ["Süper Spor", "Ferrari F8 Tributo", 5450000, 1630, 35, "340 km/s", "#b91c1c", 3250],
-    ["Yerli & SUV", "Rolls-Royce Cullinan Black Badge", 6400000, 1920, 38, "250 km/s", "#a855f7", 3800],
-    ["Hiper Otomobil", "Bentley Continental GT Speed", 4900000, 1460, 33, "335 km/s", "#10b981", 2950],
-    ["Hiper Otomobil", "Bentley Flying Spur Mulliner", 5250000, 1570, 34, "333 km/s", "#6366f1", 3150],
-    ["Süper Spor", "Lamborghini Aventador SVJ", 6800000, 2040, 40, "350 km/s", "#eab308", 4050],
-    ["Süper Spor", "Lamborghini Revuelto V12 Hybrid", 7500000, 2250, 43, "350 km/s", "#f97316", 4500],
-    ["Süper Spor", "Ferrari SF90 XX Stradale", 8000000, 2400, 45, "340 km/s", "#dc2626", 4800],
-    ["Hiper Otomobil", "Rolls-Royce Ghost Extended", 7100000, 2130, 41, "250 km/s", "#cbd5e1", 4250],
-    ["Hiper Otomobil", "Rolls-Royce Phantom VIII", 8800000, 2650, 48, "250 km/s", "#a855f7", 5250],
-    ["Hiper Otomobil", "Rolls-Royce Spectre Elektrikli", 8200000, 2460, 46, "250 km/s", "#38bdf8", 4900],
-    ["Hiper Otomobil", "Aston Martin Valkyrie", 11000000, 3300, 52, "355 km/s", "#14b8a6", 6500],
-    ["Hiper Otomobil", "Mercedes-AMG ONE F1", 12500000, 3750, 55, "352 km/s", "#10b981", 7400],
-    ["Hiper Otomobil", "McLaren P1 GTR", 13500000, 4050, 57, "350 km/s", "#f97316", 8000],
-    ["Hiper Otomobil", "Ferrari LaFerrari Aperta", 15500000, 4650, 60, "352 km/s", "#ef4444", 9200],
-    ["Hiper Otomobil", "Pagani Huayra Roadster BC", 17000000, 5100, 63, "380 km/s", "#06b6d4", 10000],
-    ["Hiper Otomobil", "Pagani Utopia", 19000000, 5700, 66, "370 km/s", "#eab308", 11200],
-    ["Hiper Otomobil", "Koenigsegg Jesko Absolut", 21500000, 6450, 70, "531 km/s", "#f8fafc", 12600],
-    ["Hiper Otomobil", "Koenigsegg Gemera 4 Kişilik", 18000000, 5400, 64, "400 km/s", "#94a3b8", 10600],
-    ["Hiper Otomobil", "Bugatti Chiron Super Sport 300+", 24000000, 7200, 75, "490 km/s", "#0ea5e9", 14000],
-    ["Hiper Otomobil", "Bugatti Mistral Roadster", 27500000, 8250, 80, "420 km/s", "#f59e0b", 16000],
-    ["Hiper Otomobil", "Bugatti Tourbillon V16", 32000000, 9600, 85, "445 km/s", "#3b82f6", 18500],
-    ["Deniz & Hava Filosu", "Riva Aquarama Özel Ahşap Tekne", 9500000, 2850, 50, "85 km/s", "#d97706", 5600],
-    ["Deniz & Hava Filosu", "Sunseeker 76 Lüks Motor Yat", 21000000, 6300, 72, "60 km/s", "#0284c7", 12400],
-    ["Deniz & Hava Filosu", "Azimut Grande 32M Süper Yat", 40000000, 12000, 95, "50 km/s", "#06b6d4", 23000],
-    ["Deniz & Hava Filosu", "VIP Kurumsal Helikopter (Bell 429)", 34000000, 10200, 88, "287 km/s", "#f97316", 19500],
-    ["Deniz & Hava Filosu", "Airbus ACH160 VIP Helikopter", 52000000, 15600, 105, "305 km/s", "#8b5cf6", 30000],
-    ["Deniz & Hava Filosu", "Cessna Citation Longitude Özel Jet", 80000000, 24000, 125, "895 km/s", "#e2e8f0", 45000],
-    ["Deniz & Hava Filosu", "Gulfstream G700 Kıtasalararası Jet", 150000000, 45000, 160, "956 km/s", "#f59e0b", 80000]
+    ["Şehir & Giriş", "Fiat Egea Sedan 1.4 Fire", 34000, 8, 1, "185 km/s", "#94a3b8", 0],
+    ["Şehir & Giriş", "Renault Clio 1.0 TCe Touch", 40000, 10, 1, "190 km/s", "#cbd5e1", 0],
+    ["Şehir & Giriş", "Hyundai i20 Elite", 46000, 12, 1, "192 km/s", "#60a5fa", 10],
+    ["Şehir & Giriş", "Toyota Corolla 1.5 Vision", 60000, 15, 2, "195 km/s", "#e2e8f0", 20],
+    ["Şehir & Giriş", "Honda Civic Sedan Executive+", 75000, 19, 2, "205 km/s", "#38bdf8", 30],
+    ["Şehir & Giriş", "Skoda Octavia RS", 92000, 24, 2, "235 km/s", "#22c55e", 45],
+    ["Yerli & SUV", "TOGG T10X V1 Standart Menzil", 102000, 28, 3, "185 km/s", "#06b6d4", 55],
+    ["Yerli & SUV", "TOGG T10X V2 Uzun Menzil (Anadolu)", 122000, 35, 3, "185 km/s", "#ef4444", 75],
+    ["Yerli & SUV", "TOGG T10F Fastback Özel Seri", 145000, 42, 4, "200 km/s", "#0ea5e9", 95],
+    ["Sedan & Makam", "Volkswagen Passat Elegance", 160000, 40, 4, "220 km/s", "#3b82f6", 110],
+    ["Sedan & Makam", "Volkswagen Arteon R-Line", 190000, 48, 4, "235 km/s", "#eab308", 130],
+    ["Yerli & SUV", "Peugeot 3008 GT", 172000, 44, 4, "210 km/s", "#14b8a6", 120],
+    ["Yerli & SUV", "Cupra Formentor VZ", 215000, 54, 5, "250 km/s", "#f97316", 150],
+    ["Sedan & Makam", "Audi A4 45 TFSI Quattro", 242000, 62, 5, "245 km/s", "#cbd5e1", 180],
+    ["Sedan & Makam", "BMW 320i M Sport", 262000, 68, 5, "240 km/s", "#2563eb", 205],
+    ["Sedan & Makam", "Mercedes-Benz C 200 AMG", 280000, 72, 6, "242 km/s", "#f8fafc", 230],
+    ["Yerli & SUV", "Volvo XC60 B5 AWD", 320000, 80, 6, "210 km/s", "#94a3b8", 260],
+    ["Sedan & Makam", "BMW 520i M Sport", 365000, 92, 7, "245 km/s", "#1d4ed8", 300],
+    ["Sedan & Makam", "Audi A6 50 TDI Quattro", 400000, 100, 7, "250 km/s", "#64748b", 340],
+    ["Sedan & Makam", "Mercedes-Benz E 300 AMG", 440000, 110, 8, "250 km/s", "#e2e8f0", 380],
+    ["Yerli & SUV", "Volvo XC90 Recharge T8", 520000, 128, 8, "215 km/s", "#cbd5e1", 440],
+    ["Yerli & SUV", "BMW X5 xDrive40i M Sport", 605000, 148, 9, "248 km/s", "#3b82f6", 520],
+    ["Yerli & SUV", "Mercedes-Benz GLE 450 AMG", 660000, 162, 10, "250 km/s", "#f1f5f9", 570],
+    ["Yerli & SUV", "Porsche Macan GTS", 740000, 180, 11, "272 km/s", "#ef4444", 650],
+    ["Yerli & SUV", "Range Rover Velar Autobiography", 805000, 195, 11, "240 km/s", "#10b981", 710],
+    ["Sedan & Makam", "BMW 740d xDrive M Sport", 935000, 225, 12, "250 km/s", "#1e40af", 820],
+    ["Sedan & Makam", "Audi A8 L 60 TFSI", 1000000, 240, 13, "250 km/s", "#94a3b8", 880],
+    ["Sedan & Makam", "Mercedes-Benz S 500 4MATIC", 1155000, 275, 14, "250 km/s", "#f8fafc", 1020],
+    ["Yerli & SUV", "Porsche Cayenne Turbo GT", 1340000, 320, 15, "300 km/s", "#f97316", 1180],
+    ["Yerli & SUV", "Range Rover SV Autobiography", 1520000, 360, 16, "250 km/s", "#059669", 1320],
+    ["Yerli & SUV", "Cadillac Escalade V-Series", 1670000, 395, 17, "240 km/s", "#475569", 1450],
+    ["Sedan & Makam", "Mercedes-Maybach S 680 V12", 1925000, 450, 18, "250 km/s", "#f59e0b", 1650],
+    ["Süper Spor", "BMW M4 Competition xDrive", 1740000, 410, 17, "290 km/s", "#22c55e", 1520],
+    ["Süper Spor", "Mercedes-AMG GT 63 S 4-Door", 2035000, 475, 19, "315 km/s", "#eab308", 1780],
+    ["Süper Spor", "Audi RS6 Avant Performance", 2145000, 500, 20, "305 km/s", "#ef4444", 1880],
+    ["Yerli & SUV", "Mercedes-AMG G 63 Brabus 800", 2585000, 600, 22, "240 km/s", "#334155", 2220],
+    ["Süper Spor", "Nissan GT-R Nismo", 2420000, 565, 21, "315 km/s", "#f8fafc", 2100],
+    ["Süper Spor", "Porsche 911 GT3 RS", 3025000, 705, 24, "296 km/s", "#10b981", 2620],
+    ["Süper Spor", "Porsche 911 Turbo S", 3410000, 790, 25, "330 km/s", "#ef4444", 2940],
+    ["Süper Spor", "Aston Martin Vantage F1 Edition", 3630000, 840, 26, "314 km/s", "#14b8a6", 3150],
+    ["Süper Spor", "Maserati MC20 Cielo", 3960000, 915, 27, "325 km/s", "#38bdf8", 3420],
+    ["Yerli & SUV", "Lamborghini Urus Performante", 4345000, 1000, 29, "306 km/s", "#eab308", 3740],
+    ["Süper Spor", "Audi R8 V10 GT RWD", 4125000, 950, 28, "320 km/s", "#f97316", 3580],
+    ["Süper Spor", "McLaren 750S Spider", 4895000, 1130, 31, "332 km/s", "#fb923c", 4220],
+    ["Süper Spor", "Lamborghini Huracán Tecnica", 5225000, 1205, 32, "325 km/s", "#84cc16", 4540],
+    ["Süper Spor", "Ferrari 296 GTB Assetto Fiorano", 5610000, 1290, 34, "330 km/s", "#dc2626", 4850],
+    ["Yerli & SUV", "Ferrari Purosangue V12", 6215000, 1430, 36, "310 km/s", "#ef4444", 5400],
+    ["Süper Spor", "Ferrari F8 Tributo", 5995000, 1380, 35, "340 km/s", "#b91c1c", 5180],
+    ["Yerli & SUV", "Rolls-Royce Cullinan Black Badge", 7040000, 1620, 38, "250 km/s", "#a855f7", 6050],
+    ["Hiper Otomobil", "Bentley Continental GT Speed", 5390000, 1240, 33, "335 km/s", "#10b981", 4700],
+    ["Hiper Otomobil", "Bentley Flying Spur Mulliner", 5775000, 1330, 34, "333 km/s", "#6366f1", 5020],
+    ["Süper Spor", "Lamborghini Aventador SVJ", 7480000, 1720, 40, "350 km/s", "#eab308", 6450],
+    ["Süper Spor", "Lamborghini Revuelto V12 Hybrid", 8250000, 1900, 43, "350 km/s", "#f97316", 7150],
+    ["Süper Spor", "Ferrari SF90 XX Stradale", 8800000, 2020, 45, "340 km/s", "#dc2626", 7650],
+    ["Hiper Otomobil", "Rolls-Royce Ghost Extended", 7810000, 1800, 41, "250 km/s", "#cbd5e1", 6780],
+    ["Hiper Otomobil", "Rolls-Royce Phantom VIII", 9680000, 2240, 48, "250 km/s", "#a855f7", 8350],
+    ["Hiper Otomobil", "Rolls-Royce Spectre Elektrikli", 9020000, 2080, 46, "250 km/s", "#38bdf8", 7800],
+    ["Hiper Otomobil", "Aston Martin Valkyrie", 12100000, 2800, 52, "355 km/s", "#14b8a6", 10300],
+    ["Hiper Otomobil", "Mercedes-AMG ONE F1", 13750000, 3180, 55, "352 km/s", "#10b981", 11800],
+    ["Hiper Otomobil", "McLaren P1 GTR", 14850000, 3430, 57, "350 km/s", "#f97316", 12700],
+    ["Hiper Otomobil", "Ferrari LaFerrari Aperta", 17050000, 3940, 60, "352 km/s", "#ef4444", 14600],
+    ["Hiper Otomobil", "Pagani Huayra Roadster BC", 18700000, 4320, 63, "380 km/s", "#06b6d4", 15900],
+    ["Hiper Otomobil", "Pagani Utopia", 20900000, 4830, 66, "370 km/s", "#eab308", 17800],
+    ["Hiper Otomobil", "Koenigsegg Jesko Absolut", 23650000, 5460, 70, "531 km/s", "#f8fafc", 20000],
+    ["Hiper Otomobil", "Koenigsegg Gemera 4 Kişilik", 19800000, 4580, 64, "400 km/s", "#94a3b8", 16900],
+    ["Hiper Otomobil", "Bugatti Chiron Super Sport 300+", 26400000, 6100, 75, "490 km/s", "#0ea5e9", 22200],
+    ["Hiper Otomobil", "Bugatti Mistral Roadster", 30250000, 6980, 80, "420 km/s", "#f59e0b", 25400],
+    ["Hiper Otomobil", "Bugatti Tourbillon V16", 35200000, 8120, 85, "445 km/s", "#3b82f6", 29400],
+    ["Deniz & Hava Filosu", "Riva Aquarama Özel Ahşap Tekne", 10450000, 2410, 50, "85 km/s", "#d97706", 8900],
+    ["Deniz & Hava Filosu", "Sunseeker 76 Lüks Motor Yat", 23100000, 5330, 72, "60 km/s", "#0284c7", 19700],
+    ["Deniz & Hava Filosu", "Azimut Grande 32M Süper Yat", 44000000, 10150, 95, "50 km/s", "#06b6d4", 36500],
+    ["Deniz & Hava Filosu", "VIP Kurumsal Helikopter (Bell 429)", 37400000, 8630, 88, "287 km/s", "#f97316", 31000],
+    ["Deniz & Hava Filosu", "Airbus ACH160 VIP Helikopter", 57200000, 13200, 105, "305 km/s", "#8b5cf6", 47500],
+    ["Deniz & Hava Filosu", "Cessna Citation Longitude Özel Jet", 88000000, 20300, 125, "895 km/s", "#e2e8f0", 71000],
+    ["Deniz & Hava Filosu", "Gulfstream G700 Kıtasalararası Jet", 165000000, 38100, 160, "956 km/s", "#f59e0b", 126000]
   ];
 
   const CARS = [];
@@ -849,12 +858,12 @@
       id: "c" + carCounter++,
       cat: c[0],
       name: c[1] + " (Mansory / VIP Koleksiyon)",
-      price: Math.round(c[2] * 1.4),
+      price: Math.round(c[2] * 1.45),
       rep: Math.round(c[3] * 1.45),
       bonus: Math.round(c[4] * 1.35) + 1,
       speed: c[5],
       color: c[6],
-      reqRep: Math.round(c[7] * 1.35) + 15
+      reqRep: Math.round(c[7] * 1.38) + 20
     });
   });
 
@@ -864,7 +873,7 @@
   let onlinePlayers = {};
   let onlineHoldings = {};
   let chatMessages = [
-    { sender: "SİSTEM", text: "12 Bankalı Hardcore Sunucu aktif! Kredi çekebilir, vadeli hesap açabilir ve arkadaşlarına EFT gönderebilirsin." }
+    { sender: "SİSTEM", text: "💀 ULTRA HARDCORE Sunucu aktif! Piyango kaldırıldı — binaları satmak için alıcı bulup görüşme masasında pazarlık yapmalısın!" }
   ];
   let stocks = JSON.parse(JSON.stringify(DEFAULT_STOCKS));
 
@@ -884,7 +893,7 @@
   // =========================================================================
   function connectRealtimeNetwork() {
     if (typeof mqtt === "undefined") return;
-    const clientId = "mut_bank_" + Math.random().toString(16).substring(2, 10);
+    const clientId = "mut_uhc_" + Math.random().toString(16).substring(2, 10);
     mqttClient = mqtt.connect("wss://broker.hivemq.com:8884/mqtt", {
       clientId,
       clean: true,
@@ -972,10 +981,12 @@
   }
 
   function calcTaxPerCycle(me) {
-    const propTax = (me.passive || 0) * 0.20 * 15;
-    const carMaint = ((me.cars || []).length) * 320;
-    const discount = me.holding ? 0.75 : 1.0;
-    return Math.floor((propTax + carMaint) * discount);
+    // Hardcore Vergi: Kira gelirinin %28'i + Araç başına 550 ₺ filo vergisi + Portföy emlak vergisi
+    const propTax = (me.passive || 0) * 0.28 * 12;
+    const carMaint = ((me.cars || []).length) * 550;
+    const invTax = ((me.sellableProjects || []).length) * 1200;
+    const discount = me.holding ? 0.80 : 1.0;
+    return Math.floor((propTax + carMaint + invTax) * discount);
   }
 
   function broadcastMyState(showNotify = false) {
@@ -988,7 +999,7 @@
       cash: me.cash,
       passive: me.passive,
       rep: me.rep || 0,
-      creditScore: me.creditScore || 1100,
+      creditScore: me.creditScore || 1050,
       debt: calcTotalDebt(me),
       holding: me.holding || null,
       homesCount: (me.homes || []).length,
@@ -1012,7 +1023,7 @@
     el.className = "toast";
     el.innerText = msg;
     document.body.appendChild(el);
-    setTimeout(() => el.remove(), 3600);
+    setTimeout(() => el.remove(), 3800);
   }
 
   function formatTL(n) {
@@ -1054,10 +1065,10 @@
         username: u,
         pass: p,
         company: c,
-        cash: 35000,
+        cash: 22000,
         passive: 0,
         rep: 0,
-        creditScore: 1100,
+        creditScore: 1050,
         deposit: 0,
         loans: [],
         crew: [],
@@ -1065,7 +1076,10 @@
         portfolio: {},
         homes: [],
         cars: [],
-        activeProject: null
+        activeProject: null,
+        sellableProjects: [],
+        buyerLeads: [],
+        activeMeeting: null
       };
       saveLocal();
       loginSuccess(u, true);
@@ -1082,8 +1096,11 @@
       userObj.loans = userObj.loans || [];
       userObj.crew = userObj.crew || [];
       userObj.deposit = userObj.deposit || 0;
-      userObj.creditScore = userObj.creditScore || 1100;
+      userObj.creditScore = userObj.creditScore || 1050;
       userObj.rep = userObj.rep || 0;
+      userObj.sellableProjects = userObj.sellableProjects || [];
+      userObj.buyerLeads = userObj.buyerLeads || [];
+      userObj.activeMeeting = userObj.activeMeeting || null;
       saveLocal();
       loginSuccess(u, false);
     }
@@ -1102,12 +1119,12 @@
       if (isNew) {
         mqttClient.publish(`${ROOM_TOPIC}/chat`, JSON.stringify({
           sender: "SİSTEM",
-          text: `🏦 ${localAccounts[username].company} (${username}) sunucuya katıldı!`
+          text: `💀 ${localAccounts[username].company} (${username}) Ultra Hardcore sunucuya katıldı!`
         }));
       }
     }
 
-    toast("🏦 Hoş geldin " + username + "! 12 Banka, 1.000 Ev ve 150 Araç hazır.");
+    toast("💀 Hoş geldin " + username + "! Binaları satmak için alıcı bulup görüşme ayarlamalısın.");
     renderAll();
   }
 
@@ -1122,198 +1139,11 @@
     document.querySelectorAll(".section").forEach(s => s.classList.remove("active"));
     document.querySelectorAll(".nav-btn").forEach(b => b.classList.remove("active"));
     document.getElementById("tab-" + tabName).classList.add("active");
-    btn.classList.add("active");
+    if (btn) btn.classList.add("active");
     if (tabName === "siralama" || tabName === "ortaklik") {
       broadcastMyState(false);
     }
     renderAll();
-  }
-
-  // =========================================================================
-  // BANKA & KREDİ SİSTEMİ (12 BANKA + VADELİ + HAVALE)
-  // =========================================================================
-  function takeLoan(bankId) {
-    const me = localAccounts[currentUser];
-    const bank = BANKS.find(b => b.id === bankId);
-    if (!bank) return;
-
-    me.loans = me.loans || [];
-    if (me.loans.length >= 4) return toast("⚠️ Aynı anda en fazla 4 aktif kredin olabilir!");
-    if (me.loans.some(l => l.bankId === bankId)) return toast("⚠️ Bu bankadan zaten aktif bir kredin var!");
-    if ((me.rep || 0) < bank.reqRep) return toast(`⭐ Yetersiz itibar! Gereken: ${bank.reqRep} ⭐`);
-    if ((me.creditScore || 1100) < bank.reqScore) return toast(`📉 Findeks Kredi Notun yetersiz! Gereken: ${bank.reqScore}`);
-
-    const totalPayback = Math.round(bank.maxLoan * (1 + bank.rate));
-    const perInstallment = Math.ceil(totalPayback / bank.installments);
-
-    me.cash += bank.maxLoan;
-    me.loans.push({
-      id: "L" + Date.now(),
-      bankId: bank.id,
-      bankName: bank.name,
-      principal: bank.maxLoan,
-      remaining: totalPayback,
-      perInstallment: perInstallment,
-      installmentsLeft: bank.installments
-    });
-
-    broadcastMyState(false);
-    renderAll();
-    toast(`🏦 ${bank.name} hesabına ${formatTL(bank.maxLoan)} kredi yatırdı!`);
-  }
-
-  function payOffLoan(loanId) {
-    const me = localAccounts[currentUser];
-    const idx = (me.loans || []).findIndex(l => l.id === loanId);
-    if (idx === -1) return;
-    const loan = me.loans[idx];
-
-    const payoffAmt = Math.floor(loan.remaining * 0.92);
-    if (me.cash < payoffAmt) return toast(`❌ Erken kapama için ${formatTL(payoffAmt)} gerekli!`);
-
-    me.cash -= payoffAmt;
-    me.loans.splice(idx, 1);
-    me.creditScore = Math.min(1900, (me.creditScore || 1100) + 35);
-    broadcastMyState(false);
-    renderAll();
-    toast(`✅ ${loan.bankName} kredisi erken kapatıldı! Kredi Notun +35 arttı.`);
-  }
-
-  function depositToBank() {
-    const amt = Math.floor(Number(document.getElementById("depositAmtInput").value) || 0);
-    if (amt <= 0) return;
-    const me = localAccounts[currentUser];
-    if (me.cash < amt) return toast("❌ Yetersiz nakit bakiye!");
-    me.cash -= amt;
-    me.deposit = (me.deposit || 0) + amt;
-    document.getElementById("depositAmtInput").value = "";
-    broadcastMyState(false);
-    renderAll();
-    toast(`💰 Vadeli mevduat hesabına ${formatTL(amt)} yatırıldı!`);
-  }
-
-  function withdrawFromBank() {
-    const me = localAccounts[currentUser];
-    if (!me.deposit || me.deposit <= 0) return toast("⚠️ Vadeli hesabında bakiye yok!");
-    const amt = me.deposit;
-    me.cash += amt;
-    me.deposit = 0;
-    broadcastMyState(false);
-    renderAll();
-    toast(`💵 Vadeli hesaptaki ${formatTL(amt)} nakit bakiyene aktarıldı!`);
-  }
-
-  function sendMoneyTransfer() {
-    const target = document.getElementById("transferUserInput").value.trim();
-    const amt = Math.floor(Number(document.getElementById("transferAmtInput").value) || 0);
-    if (!target || amt <= 0) return toast("⚠️ Geçerli bir kullanıcı adı ve tutar girin!");
-    if (target === currentUser) return toast("⚠️ Kendine havale gönderemezsin!");
-    const me = localAccounts[currentUser];
-    if (me.cash < amt) return toast("❌ Yetersiz bakiye!");
-
-    me.cash -= amt;
-    if (localAccounts[target]) {
-      localAccounts[target].cash += amt;
-    }
-    if (mqttClient && isConnected) {
-      mqttClient.publish(`${ROOM_TOPIC}/transfer/${encodeURIComponent(target)}`, JSON.stringify({ from: currentUser, amount: amt }));
-      mqttClient.publish(`${ROOM_TOPIC}/chat`, JSON.stringify({ sender: "BANKA EFT", text: `💸 ${currentUser} -> ${target} hesabına ${formatTL(amt)} gönderdi.` }));
-    }
-    document.getElementById("transferUserInput").value = "";
-    document.getElementById("transferAmtInput").value = "";
-    broadcastMyState(false);
-    renderAll();
-    toast(`💸 ${target} kullanıcısına ${formatTL(amt)} gönderildi!`);
-  }
-
-  function renderBank(me) {
-    if (!me) return;
-    document.getElementById("creditScoreBadge").innerText = `Findeks Kredi Notu: ${me.creditScore || 1100} / 1900`;
-    document.getElementById("depositBalanceTxt").innerText = `${formatTL(me.deposit || 0)} (+${formatTL((me.deposit || 0) * 0.0035)}/sn)`;
-
-    const loans = me.loans || [];
-    document.getElementById("activeLoansList").innerHTML = loans.length === 0
-      ? `<p style="font-size:12.5px; color:var(--muted);">Şu an aktif kredi borcun bulunmuyor.</p>`
-      : loans.map(l => `
-        <div class="player-item" style="border-color:rgba(239,68,68,0.4);">
-          <div>
-            <b>🏦 ${l.bankName}</b>
-            <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">
-              Kalan Borç: <b style="color:var(--red)">${formatTL(l.remaining)}</b> • Taksit: <b>${formatTL(l.perInstallment)}</b> (${l.installmentsLeft} taksit kaldı)
-            </div>
-          </div>
-          <button class="btn btn-green" style="font-size:11.5px; padding:7px 11px;" onclick="payOffLoan('${l.id}')">
-            Erken Kapat (${formatTL(Math.floor(l.remaining * 0.92))})
-          </button>
-        </div>
-      `).join("");
-
-    document.getElementById("banksGrid").innerHTML = BANKS.map(b => {
-      const repOk = (me.rep || 0) >= b.reqRep;
-      const scoreOk = (me.creditScore || 1100) >= b.reqScore;
-      const already = loans.some(l => l.bankId === b.id);
-      const totalPay = Math.round(b.maxLoan * (1 + b.rate));
-      const inst = Math.ceil(totalPay / b.installments);
-
-      return `
-        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px; background:var(--bg); border:1px solid var(--border); border-radius:10px; margin-bottom:9px; gap:10px;">
-          <div>
-            <span class="region-tag" style="color:${b.color}; background:rgba(255,255,255,0.06);">${b.tag}</span>
-            <span class="req-tag">Şart: ${b.reqRep} ⭐ | ${b.reqScore} Not</span>
-            <div style="font-weight:700; font-size:14px; color:var(--text); margin:2px 0;">${b.name}</div>
-            <div style="font-size:11.5px; color:var(--muted);">
-              Kredi Limiti: <b style="color:var(--green)">${formatTL(b.maxLoan)}</b> • Faiz: <b>%${Math.round(b.rate*100)}</b> • Taksit: <b>${formatTL(inst)}</b> (${b.installments}x)
-            </div>
-          </div>
-          <button class="btn btn-gold" style="width:auto; padding:8px 13px; font-size:12px; white-space:nowrap;"
-            onclick="takeLoan('${b.id}')" ${(already || !repOk || !scoreOk) ? "disabled" : ""}>
-            ${already ? "✅ Aktif Kredi" : (!repOk || !scoreOk ? "🔒 Şart Yetersiz" : "💳 Kredi Çek")}
-          </button>
-        </div>
-      `;
-    }).join("");
-  }
-
-  // =========================================================================
-  // ŞANS SANDIKLARI & İHALE PİYANGOSU
-  // =========================================================================
-  function openCrate(cost, maxWin, maxRep) {
-    const me = localAccounts[currentUser];
-    if (me.cash < cost) return toast(`❌ Bu sandık için ${formatTL(cost)} gerekli!`);
-    me.cash -= cost;
-
-    const roll = Math.random();
-    if (roll < 0.68) {
-      const prize = Math.floor((0.25 + Math.random() * 0.95) * maxWin);
-      me.cash += prize;
-      toast(`🎉 TEBRİKLER! Sandıktan ${formatTL(prize)} nakit ödül çıktı!`);
-    } else {
-      const repGain = Math.floor((0.4 + Math.random() * 0.8) * maxRep);
-      me.rep = (me.rep || 0) + repGain;
-      toast(`⭐ HARİKA! Belediye özel takdiri ile +${repGain} ⭐ İtibar kazandın!`);
-    }
-    broadcastMyState(false);
-    renderAll();
-  }
-
-  // =========================================================================
-  // FİLTRELER
-  // =========================================================================
-  function initFilters() {
-    const pRegions = ["TÜMÜ", ...new Set(PROJECTS.map(p => p.region.split(" / ")[0]))];
-    document.getElementById("projectRegionFilter").innerHTML = pRegions.map(r =>
-      `<button class="chip ${filterProjectRegion===r?'active':''}" onclick="filterProjectRegion='${r}'; initFilters(); renderConstruction(localAccounts[currentUser]);">${r}</button>`
-    ).join("");
-
-    const hRegions = ["TÜMÜ", ...new Set(HOMES.map(h => h.region.split(" / ")[0]))];
-    document.getElementById("homeRegionFilter").innerHTML = hRegions.map(r =>
-      `<button class="chip ${filterHomeRegion===r?'active':''}" onclick="filterHomeRegion='${r}'; homePage=1; initFilters(); renderHomes(localAccounts[currentUser]);">${r}</button>`
-    ).join("");
-
-    const cCats = ["TÜMÜ", ...new Set(CARS.map(c => c.cat))];
-    document.getElementById("carCategoryFilter").innerHTML = cCats.map(c =>
-      `<button class="chip ${filterCarCat===c?'active':''}" onclick="filterCarCat='${c}'; carPage=1; initFilters(); renderCars(localAccounts[currentUser]);">${c}</button>`
-    ).join("");
   }
 
   // =========================================================================
@@ -1352,37 +1182,55 @@
   function manualWork() {
     const me = localAccounts[currentUser];
     if (!me.activeProject || me.activeProject.progress >= 100) return;
-    me.activeProject.progress = Math.min(100, me.activeProject.progress + 1.5);
+    me.activeProject.progress = Math.min(100, me.activeProject.progress + 0.8);
     saveLocal();
     renderConstruction(me);
   }
 
-  function finishProject(mode) {
+  // Bitmiş projeyi satış portföyüne al (Alıcı bulmak için)
+  function listFinishedProject() {
     const me = localAccounts[currentUser];
     const ap = me.activeProject;
     if (!ap || ap.progress < 100) return;
 
-    const holdingBonus = me.holding ? 1.20 : 1.0;
     const carBonus = 1 + ((me.cars || []).reduce((acc, id) => {
       const c = CARS.find(x => x.id === id);
       return acc + (c ? c.bonus : 0);
     }, 0) / 100);
-    const totalMult = holdingBonus * carBonus;
 
-    if (mode === "sell") {
-      const earned = Math.floor(ap.sell * totalMult);
-      me.cash += earned;
-      me.rep += ap.floors * 4;
-      toast(`💰 Proje satıldı! Kazanılan: ${formatTL(earned)}`);
-    } else {
-      const rentAdd = Math.floor(ap.rent * totalMult);
-      me.passive += rentAdd;
-      me.rep += ap.floors * 6;
-      toast(`🏢 Kiraya verildi! Yeni kira geliri: +${formatTL(rentAdd)}/sn`);
-    }
+    me.sellableProjects = me.sellableProjects || [];
+    me.sellableProjects.push({
+      uid: "sp_" + Date.now(),
+      type: "project",
+      region: ap.region,
+      name: ap.name,
+      baseValue: Math.floor(ap.sell * carBonus),
+      repGain: ap.floors * 4
+    });
     me.activeProject = null;
     broadcastMyState(false);
     renderAll();
+    toast("📋 Proje Satış Portföyüne eklendi! 'Alıcı Bulma & Görüşme' sekmesinden alıcı arayın.");
+  }
+
+  function rentFinishedProject() {
+    const me = localAccounts[currentUser];
+    const ap = me.activeProject;
+    if (!ap || ap.progress < 100) return;
+
+    const holdingBonus = me.holding ? 1.15 : 1.0;
+    const carBonus = 1 + ((me.cars || []).reduce((acc, id) => {
+      const c = CARS.find(x => x.id === id);
+      return acc + (c ? c.bonus : 0);
+    }, 0) / 100);
+
+    const rentAdd = Math.floor(ap.rent * holdingBonus * carBonus);
+    me.passive += rentAdd;
+    me.rep += ap.floors * 5;
+    me.activeProject = null;
+    broadcastMyState(false);
+    renderAll();
+    toast(`🏢 Kiraya verildi! Yeni kira geliri: +${formatTL(rentAdd)}/sn`);
   }
 
   function renderConstruction(me) {
@@ -1419,7 +1267,7 @@
             <span class="req-tag" style="${repOk ? '' : 'color:#f87171; background:rgba(239,68,68,0.15);'}">Şart: ${p.reqRep} ⭐</span>
             <div style="font-weight:700; font-size:13px; color:${p.color}">${p.name} (${p.floors} Kat)</div>
             <div style="font-size:11.5px; color:var(--muted); margin-top:3px;">
-              Maliyet: <b>${formatTL(p.cost)}</b> • Satış: <b style="color:var(--green)">${formatTL(p.sell)}</b> • Kira: <b style="color:var(--gold)">+${formatTL(p.rent)}/sn</b>
+              Maliyet: <b>${formatTL(p.cost)}</b> • Değer: <b style="color:var(--green)">${formatTL(p.sell)}</b> • Kira: <b style="color:var(--gold)">+${formatTL(p.rent)}/sn</b>
             </div>
           </div>
           <button class="btn btn-gold" style="width:auto; padding:8px 12px; font-size:11.5px; white-space:nowrap;" onclick="startProject('${p.id}')" ${(me.activeProject || !repOk) ? "disabled" : ""}>
@@ -1443,7 +1291,7 @@
       document.getElementById("buildProgress").style.width = "0%";
       document.getElementById("buildStatusText").innerText = "120 ihaleden itibarının yettiği bir projeyi seç!";
       document.getElementById("btnHammer").disabled = true;
-      document.getElementById("btnSellProject").style.display = "none";
+      document.getElementById("btnListProject").style.display = "none";
       document.getElementById("btnRentProject").style.display = "none";
 
       ctx.fillStyle = "#94a3b8";
@@ -1489,18 +1337,426 @@
 
       document.getElementById("buildStatusText").innerText = "Zorlu inşaat sürüyor... Şantiyeye tıklayarak hızlandır!";
       document.getElementById("btnHammer").disabled = false;
-      document.getElementById("btnSellProject").style.display = "none";
+      document.getElementById("btnListProject").style.display = "none";
       document.getElementById("btnRentProject").style.display = "none";
     } else {
-      document.getElementById("buildStatusText").innerText = "✅ İnşaat bitti! Peşin sat veya kiraya bağla:";
+      document.getElementById("buildStatusText").innerText = "✅ İnşaat bitti! Satış için alıcı ara veya kiraya bağla:";
       document.getElementById("btnHammer").disabled = true;
-      document.getElementById("btnSellProject").style.display = "inline-flex";
+      document.getElementById("btnListProject").style.display = "inline-flex";
       document.getElementById("btnRentProject").style.display = "inline-flex";
     }
   }
 
   // =========================================================================
-  // 2. 1.000 HAZIR EV, VİLLA & YALI SATIN ALMA (SAYFALAMALI)
+  // 2. ALICI BULMA, RANDEVU AYARLAMA & PAZARLIK MASASI
+  // =========================================================================
+  function searchBuyerForAsset(assetUid, isHome = false) {
+    const me = localAccounts[currentUser];
+    let asset = null;
+
+    if (isHome) {
+      const h = HOMES.find(x => x.id === assetUid);
+      if (!h || !(me.homes || []).includes(assetUid)) return;
+      asset = {
+        uid: "home_" + h.id,
+        type: "home",
+        homeId: h.id,
+        region: h.region,
+        name: h.name,
+        baseValue: h.price,
+        rent: h.rent,
+        repGain: Math.floor(h.rep * 0.5)
+      };
+    } else {
+      asset = (me.sellableProjects || []).find(x => x.uid === assetUid);
+    }
+
+    if (!asset) return;
+
+    // İlan ve emlak danışmanlığı masrafı (%3)
+    const adCost = Math.max(1500, Math.floor(asset.baseValue * 0.03));
+    if (me.cash < adCost) return toast(`❌ Alıcı bulma & ilan masrafı için ${formatTL(adCost)} gerekli!`);
+
+    me.cash -= adCost;
+    me.buyerLeads = me.buyerLeads || [];
+
+    // %25 ihtimalle alıcı çıkmayabilir (Hardcore)
+    if (Math.random() < 0.25) {
+      broadcastMyState(false);
+      renderAll();
+      return toast(`📉 İlan verildi (-${formatTL(adCost)}) ancak piyasada uygun alıcı bulunamadı. Tekrar deneyin!`);
+    }
+
+    const persona = BUYER_PERSONAS[Math.floor(Math.random() * BUYER_PERSONAS.length)];
+    const holdingBonus = me.holding ? 0.05 : 0;
+    const initialMult = persona.multMin + Math.random() * (persona.multMax - persona.multMin) + holdingBonus;
+    const initialOffer = Math.round(asset.baseValue * initialMult);
+
+    const lead = {
+      leadId: "lead_" + Date.now() + "_" + Math.floor(Math.random() * 999),
+      asset: asset,
+      buyerName: persona.name,
+      buyerTag: persona.tag,
+      offer: initialOffer,
+      maxBudget: Math.round(asset.baseValue * (persona.multMax + 0.06 + holdingBonus)),
+      patience: persona.patience,
+      round: 1
+    };
+
+    me.buyerLeads.push(lead);
+    broadcastMyState(false);
+    renderAll();
+    toast(`📞 Yeni Alıcı Bulundu: ${persona.name}! Görüşme randevusu ayarlayabilirsiniz.`);
+  }
+
+  function scheduleMeeting(leadId) {
+    const me = localAccounts[currentUser];
+    if (me.activeMeeting) return toast("⚠️ Zaten aktif bir görüşme masasındasın! Önce onu sonuçlandır.");
+
+    const idx = (me.buyerLeads || []).findIndex(l => l.leadId === leadId);
+    if (idx === -1) return;
+
+    const lead = me.buyerLeads[idx];
+    // Toplantı & Noter hazırlık gideri (%1)
+    const prepFee = Math.max(800, Math.floor(lead.asset.baseValue * 0.01));
+    if (me.cash < prepFee) return toast(`❌ Toplantı & Ekspertiz hazırlığı için ${formatTL(prepFee)} gerekli!`);
+
+    me.cash -= prepFee;
+    me.buyerLeads.splice(idx, 1);
+    me.activeMeeting = lead;
+    broadcastMyState(false);
+    renderAll();
+    toast(`🤝 ${lead.buyerName} ile görüşme masasına oturuldu!`);
+  }
+
+  function counterOfferMeeting(raisePct) {
+    const me = localAccounts[currentUser];
+    const m = me.activeMeeting;
+    if (!m) return;
+
+    const targetPrice = Math.round(m.offer * (1 + raisePct));
+    const patienceDrop = raisePct >= 0.08 ? 38 : 22;
+    m.patience -= patienceDrop;
+    m.round += 1;
+
+    if (m.patience <= 0 || targetPrice > m.maxBudget * 1.08) {
+      me.activeMeeting = null;
+      broadcastMyState(false);
+      renderAll();
+      return toast(`💢 ${m.buyerName} fiyatı çok yüksek buldu ve görüşme masasından kalktı!`);
+    }
+
+    if (targetPrice <= m.maxBudget) {
+      m.offer = targetPrice;
+      toast(`💬 Alıcı yeni teklifini kabul etti: ${formatTL(m.offer)} (Sabır: %${m.patience})`);
+    } else {
+      m.offer = Math.round((m.offer + m.maxBudget) / 2);
+      toast(`🤨 Alıcı orta yolu önerdi: ${formatTL(m.offer)} (Sabır: %${m.patience})`);
+    }
+
+    broadcastMyState(false);
+    renderAll();
+  }
+
+  function acceptMeetingDeal() {
+    const me = localAccounts[currentUser];
+    const m = me.activeMeeting;
+    if (!m) return;
+
+    // %4 Tapu & Satış Gelir Vergisi
+    const netCash = Math.floor(m.offer * 0.96);
+    me.cash += netCash;
+    me.rep = (me.rep || 0) + (m.asset.repGain || 15);
+
+    if (m.asset.type === "project") {
+      me.sellableProjects = (me.sellableProjects || []).filter(p => p.uid !== m.asset.uid);
+    } else if (m.asset.type === "home") {
+      me.homes = (me.homes || []).filter(id => id !== m.asset.homeId);
+      me.passive = Math.max(0, (me.passive || 0) - (m.asset.rent || 0));
+    }
+
+    // Aynı mülk için bekleyen diğer alıcı adaylarını temizle
+    me.buyerLeads = (me.buyerLeads || []).filter(l => l.asset.uid !== m.asset.uid);
+    me.activeMeeting = null;
+
+    broadcastMyState(false);
+    renderAll();
+    toast(`🎉 SATIŞ TAMAMLANDI! (%4 Tapu Harcı sonrası net: ${formatTL(netCash)})`);
+  }
+
+  function cancelMeeting() {
+    const me = localAccounts[currentUser];
+    me.activeMeeting = null;
+    broadcastMyState(false);
+    renderAll();
+    toast("❌ Görüşme sonlandırıldı.");
+  }
+
+  function renderMeetingTab(me) {
+    if (!me) return;
+
+    // 1. Satışa Hazır Mülkler (Tamamlanmış Şantiyeler + Sahip Olunan Evler)
+    const projList = me.sellableProjects || [];
+    const ownedHomeObjs = (me.homes || []).map(id => HOMES.find(h => h.id === id)).filter(Boolean);
+
+    let invHtml = "";
+    if (projList.length === 0 && ownedHomeObjs.length === 0) {
+      invHtml = `<p style="font-size:12.5px; color:var(--muted);">Satış portföyünde henüz tamamlanmış şantiye veya ev bulunmuyor. Önce bir inşaat bitir veya emlak satın al.</p>`;
+    } else {
+      invHtml += projList.map(p => {
+        const adCost = Math.max(1500, Math.floor(p.baseValue * 0.03));
+        return `
+          <div class="player-item">
+            <div>
+              <span class="region-tag">🏗️ Tamamlanmış Şantiye</span>
+              <div style="font-weight:700; font-size:13.5px;">${p.region} — ${p.name}</div>
+              <div style="font-size:11.5px; color:var(--muted);">Ekspertiz Değeri: <b style="color:var(--green)">${formatTL(p.baseValue)}</b></div>
+            </div>
+            <button class="btn btn-purple" style="white-space:nowrap;" onclick="searchBuyerForAsset('${p.uid}', false)">
+              🔍 Alıcı Bul (${formatTL(adCost)})
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      invHtml += ownedHomeObjs.slice(0, 20).map(h => {
+        const adCost = Math.max(1500, Math.floor(h.price * 0.03));
+        return `
+          <div class="player-item">
+            <div>
+              <span class="region-tag">🏠 Tapulu Mülk</span>
+              <div style="font-weight:700; font-size:13px;">${h.region} — ${h.name}</div>
+              <div style="font-size:11.5px; color:var(--muted);">Piyasa Değeri: <b>${formatTL(h.price)}</b> • Kira: +${formatTL(h.rent)}/sn</div>
+            </div>
+            <button class="btn btn-blue" style="white-space:nowrap;" onclick="searchBuyerForAsset('${h.id}', true)">
+              🔍 Alıcı Bul (${formatTL(adCost)})
+            </button>
+          </div>
+        `;
+      }).join("");
+    }
+    document.getElementById("sellableInventoryList").innerHTML = invHtml;
+
+    // 2. Aktif Görüşme Masası
+    const m = me.activeMeeting;
+    const deskEl = document.getElementById("negotiationDesk");
+    if (!m) {
+      deskEl.innerHTML = `<p style="font-size:12.5px; color:var(--muted);">Şu an görüşme masasında kimse yok. Aşağıdaki alıcı adaylarından biriyle randevu ayarlayın.</p>`;
+    } else {
+      const diffPct = (((m.offer - m.asset.baseValue) / m.asset.baseValue) * 100).toFixed(1);
+      deskEl.innerHTML = `
+        <div class="neg-box">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px;">
+            <b style="color:var(--gold); font-size:15px;">👤 ${m.buyerName}</b>
+            <span class="region-tag">${m.buyerTag} • Tur ${m.round}</span>
+          </div>
+          <div style="font-size:12px; color:var(--muted); margin-top:4px;">Konu Mülk: <b>${m.asset.name}</b> (Ekspertiz: ${formatTL(m.asset.baseValue)})</div>
+          <div style="margin-top:10px; font-size:14px;">
+            Alıcının Güncel Teklifi: <b style="color:var(--green); font-size:17px;">${formatTL(m.offer)}</b>
+            <span style="font-size:12px; color:${diffPct>=0?'#10b981':'#f87171'};">(${diffPct >= 0 ? '+' : ''}%${diffPct})</span>
+          </div>
+          <div style="font-size:11.5px; color:var(--muted); margin-top:6px;">Alıcı Sabrı: %${m.patience}</div>
+          <div class="patience-bar"><div class="patience-fill" style="width:${m.patience}%; background:${m.patience>45?'#10b981':'#ef4444'}"></div></div>
+          <div style="display:flex; flex-wrap:wrap; gap:8px; margin-top:12px;">
+            <button class="btn btn-green" onclick="acceptMeetingDeal()">✅ Teklifi Kabul Et & Sat</button>
+            <button class="btn btn-blue" onclick="counterOfferMeeting(0.05)">💬 +%5 Pazarlık Yap</button>
+            <button class="btn btn-gold" style="width:auto;" onclick="counterOfferMeeting(0.10)">🔥 +%10 Sert Diret</button>
+            <button class="btn btn-red" onclick="cancelMeeting()">Masadan Kalk</button>
+          </div>
+        </div>
+      `;
+    }
+
+    // 3. Randevu Bekleyen Alıcı Adayları
+    const leads = me.buyerLeads || [];
+    document.getElementById("buyerLeadsList").innerHTML = leads.length === 0
+      ? `<p style="font-size:12px; color:var(--muted);">Henüz randevu bekleyen alıcı adayı yok. Soldan 'Alıcı Bul' butonuna basın.</p>`
+      : leads.map(l => {
+        const prepFee = Math.max(800, Math.floor(l.asset.baseValue * 0.01));
+        return `
+          <div class="player-item">
+            <div>
+              <b>👤 ${l.buyerName}</b> <span class="req-tag">${l.buyerTag}</span>
+              <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">
+                İlgilendiği Mülk: <b>${l.asset.name}</b> • İlk Teklif: <b style="color:var(--green)">${formatTL(l.offer)}</b>
+              </div>
+            </div>
+            <button class="btn btn-gold" style="width:auto; white-space:nowrap;" onclick="scheduleMeeting('${l.leadId}')">
+              📅 Görüşme Ayarla (${formatTL(prepFee)})
+            </button>
+          </div>
+        `;
+      }).join("");
+  }
+
+  // =========================================================================
+  // 3. BANKA & KREDİ SİSTEMİ (12 BANKA + VADELİ + HAVALE)
+  // =========================================================================
+  function takeLoan(bankId) {
+    const me = localAccounts[currentUser];
+    const bank = BANKS.find(b => b.id === bankId);
+    if (!bank) return;
+
+    me.loans = me.loans || [];
+    if (me.loans.length >= 3) return toast("⚠️ Hardcore Kuralı: Aynı anda en fazla 3 aktif kredin olabilir!");
+    if (me.loans.some(l => l.bankId === bankId)) return toast("⚠️ Bu bankadan zaten aktif bir kredin var!");
+    if ((me.rep || 0) < bank.reqRep) return toast(`⭐ Yetersiz itibar! Gereken: ${bank.reqRep} ⭐`);
+    if ((me.creditScore || 1050) < bank.reqScore) return toast(`📉 Findeks Kredi Notun yetersiz! Gereken: ${bank.reqScore}`);
+
+    const totalPayback = Math.round(bank.maxLoan * (1 + bank.rate));
+    const perInstallment = Math.ceil(totalPayback / bank.installments);
+
+    me.cash += bank.maxLoan;
+    me.loans.push({
+      id: "L" + Date.now(),
+      bankId: bank.id,
+      bankName: bank.name,
+      principal: bank.maxLoan,
+      remaining: totalPayback,
+      perInstallment: perInstallment,
+      installmentsLeft: bank.installments
+    });
+
+    broadcastMyState(false);
+    renderAll();
+    toast(`🏦 ${bank.name} hesabına ${formatTL(bank.maxLoan)} kredi yatırdı!`);
+  }
+
+  function payOffLoan(loanId) {
+    const me = localAccounts[currentUser];
+    const idx = (me.loans || []).findIndex(l => l.id === loanId);
+    if (idx === -1) return;
+    const loan = me.loans[idx];
+
+    const payoffAmt = Math.floor(loan.remaining * 0.95);
+    if (me.cash < payoffAmt) return toast(`❌ Erken kapama için ${formatTL(payoffAmt)} gerekli!`);
+
+    me.cash -= payoffAmt;
+    me.loans.splice(idx, 1);
+    me.creditScore = Math.min(1900, (me.creditScore || 1050) + 25);
+    broadcastMyState(false);
+    renderAll();
+    toast(`✅ ${loan.bankName} kredisi erken kapatıldı! Kredi Notun +25 arttı.`);
+  }
+
+  function depositToBank() {
+    const amt = Math.floor(Number(document.getElementById("depositAmtInput").value) || 0);
+    if (amt <= 0) return;
+    const me = localAccounts[currentUser];
+    if (me.cash < amt) return toast("❌ Yetersiz nakit bakiye!");
+    me.cash -= amt;
+    me.deposit = (me.deposit || 0) + amt;
+    document.getElementById("depositAmtInput").value = "";
+    broadcastMyState(false);
+    renderAll();
+    toast(`💰 Vadeli mevduat hesabına ${formatTL(amt)} yatırıldı!`);
+  }
+
+  function withdrawFromBank() {
+    const me = localAccounts[currentUser];
+    if (!me.deposit || me.deposit <= 0) return toast("⚠️ Vadeli hesabında bakiye yok!");
+    const amt = me.deposit;
+    me.cash += amt;
+    me.deposit = 0;
+    broadcastMyState(false);
+    renderAll();
+    toast(`💵 Vadeli hesaptaki ${formatTL(amt)} nakit bakiyene aktarıldı!`);
+  }
+
+  function sendMoneyTransfer() {
+    const target = document.getElementById("transferUserInput").value.trim();
+    const amt = Math.floor(Number(document.getElementById("transferAmtInput").value) || 0);
+    if (!target || amt <= 0) return toast("⚠️ Geçerli bir kullanıcı adı ve tutar girin!");
+    if (target === currentUser) return toast("⚠️ Kendine havale gönderemezsin!");
+    const me = localAccounts[currentUser];
+    const totalDeduct = Math.ceil(amt * 1.02);
+    if (me.cash < totalDeduct) return toast(`❌ %2 EFT masrafı dahil ${formatTL(totalDeduct)} gerekli!`);
+
+    me.cash -= totalDeduct;
+    if (localAccounts[target]) {
+      localAccounts[target].cash += amt;
+    }
+    if (mqttClient && isConnected) {
+      mqttClient.publish(`${ROOM_TOPIC}/transfer/${encodeURIComponent(target)}`, JSON.stringify({ from: currentUser, amount: amt }));
+      mqttClient.publish(`${ROOM_TOPIC}/chat`, JSON.stringify({ sender: "BANKA EFT", text: `💸 ${currentUser} -> ${target} hesabına ${formatTL(amt)} gönderdi.` }));
+    }
+    document.getElementById("transferUserInput").value = "";
+    document.getElementById("transferAmtInput").value = "";
+    broadcastMyState(false);
+    renderAll();
+    toast(`💸 ${target} kullanıcısına ${formatTL(amt)} gönderildi!`);
+  }
+
+  function renderBank(me) {
+    if (!me) return;
+    document.getElementById("creditScoreBadge").innerText = `Findeks Kredi Notu: ${me.creditScore || 1050} / 1900`;
+    document.getElementById("depositBalanceTxt").innerText = `${formatTL(me.deposit || 0)} (+${formatTL((me.deposit || 0) * 0.0020)}/sn)`;
+
+    const loans = me.loans || [];
+    document.getElementById("activeLoansList").innerHTML = loans.length === 0
+      ? `<p style="font-size:12.5px; color:var(--muted);">Şu an aktif kredi borcun bulunmuyor.</p>`
+      : loans.map(l => `
+        <div class="player-item" style="border-color:rgba(239,68,68,0.4);">
+          <div>
+            <b>🏦 ${l.bankName}</b>
+            <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">
+              Kalan Borç: <b style="color:var(--red)">${formatTL(l.remaining)}</b> • Taksit: <b>${formatTL(l.perInstallment)}</b> (${l.installmentsLeft} taksit kaldı)
+            </div>
+          </div>
+          <button class="btn btn-green" style="font-size:11.5px; padding:7px 11px;" onclick="payOffLoan('${l.id}')">
+            Erken Kapat (${formatTL(Math.floor(l.remaining * 0.95))})
+          </button>
+        </div>
+      `).join("");
+
+    document.getElementById("banksGrid").innerHTML = BANKS.map(b => {
+      const repOk = (me.rep || 0) >= b.reqRep;
+      const scoreOk = (me.creditScore || 1050) >= b.reqScore;
+      const already = loans.some(l => l.bankId === b.id);
+      const totalPay = Math.round(b.maxLoan * (1 + b.rate));
+      const inst = Math.ceil(totalPay / b.installments);
+
+      return `
+        <div style="display:flex; justify-content:space-between; align-items:center; padding:12px; background:var(--bg); border:1px solid var(--border); border-radius:10px; margin-bottom:9px; gap:10px;">
+          <div>
+            <span class="region-tag" style="color:${b.color}; background:rgba(255,255,255,0.06);">${b.tag}</span>
+            <span class="req-tag">Şart: ${b.reqRep} ⭐ | ${b.reqScore} Not</span>
+            <div style="font-weight:700; font-size:14px; color:var(--text); margin:2px 0;">${b.name}</div>
+            <div style="font-size:11.5px; color:var(--muted);">
+              Kredi Limiti: <b style="color:var(--green)">${formatTL(b.maxLoan)}</b> • Faiz: <b>%${Math.round(b.rate*100)}</b> • Taksit: <b>${formatTL(inst)}</b> (${b.installments}x)
+            </div>
+          </div>
+          <button class="btn btn-gold" style="width:auto; padding:8px 13px; font-size:12px; white-space:nowrap;"
+            onclick="takeLoan('${b.id}')" ${(already || !repOk || !scoreOk) ? "disabled" : ""}>
+            ${already ? "✅ Aktif Kredi" : (!repOk || !scoreOk ? "🔒 Şart Yetersiz" : "💳 Kredi Çek")}
+          </button>
+        </div>
+      `;
+    }).join("");
+  }
+
+  // =========================================================================
+  // FİLTRELER
+  // =========================================================================
+  function initFilters() {
+    const pRegions = ["TÜMÜ", ...new Set(PROJECTS.map(p => p.region.split(" / ")[0]))];
+    document.getElementById("projectRegionFilter").innerHTML = pRegions.map(r =>
+      `<button class="chip ${filterProjectRegion===r?'active':''}" onclick="filterProjectRegion='${r}'; initFilters(); renderConstruction(localAccounts[currentUser]);">${r}</button>`
+    ).join("");
+
+    const hRegions = ["TÜMÜ", ...new Set(HOMES.map(h => h.region.split(" / ")[0]))];
+    document.getElementById("homeRegionFilter").innerHTML = hRegions.map(r =>
+      `<button class="chip ${filterHomeRegion===r?'active':''}" onclick="filterHomeRegion='${r}'; homePage=1; initFilters(); renderHomes(localAccounts[currentUser]);">${r}</button>`
+    ).join("");
+
+    const cCats = ["TÜMÜ", ...new Set(CARS.map(c => c.cat))];
+    document.getElementById("carCategoryFilter").innerHTML = cCats.map(c =>
+      `<button class="chip ${filterCarCat===c?'active':''}" onclick="filterCarCat='${c}'; carPage=1; initFilters(); renderCars(localAccounts[currentUser]);">${c}</button>`
+    ).join("");
+  }
+
+  // =========================================================================
+  // 4. 1.000 HAZIR EV, VİLLA & YALI SATIN ALMA (SAYFALAMALI)
   // =========================================================================
   function buyHome(homeId) {
     const me = localAccounts[currentUser];
@@ -1578,7 +1834,7 @@
   }
 
   // =========================================================================
-  // 3. 150 LÜKS ARAÇ, YAT & JET GALERİSİ (SAYFALAMALI)
+  // 5. 150 LÜKS ARAÇ, YAT & JET GALERİSİ (SAYFALAMALI)
   // =========================================================================
   function buyCar(carId) {
     const me = localAccounts[currentUser];
@@ -1655,7 +1911,7 @@
   }
 
   // =========================================================================
-  // 4. 35 CANLI BORSA, EMTİA & KRİPTO
+  // 6. 35 CANLI BORSA, EMTİA & KRİPTO (%1.5 KOMİSYONLU)
   // =========================================================================
   function tradeStock(sym, qty) {
     const me = localAccounts[currentUser];
@@ -1665,15 +1921,15 @@
     me.portfolio = me.portfolio || {};
     const owned = me.portfolio[sym] || 0;
     if (qty > 0) {
-      const totalCost = st.price * qty;
-      if (me.cash < totalCost) return toast("❌ Yetersiz bakiye!");
+      const totalCost = Math.ceil(st.price * qty * 1.015);
+      if (me.cash < totalCost) return toast("❌ %1.5 komisyon dahil yetersiz bakiye!");
       me.cash -= totalCost;
       me.portfolio[sym] = owned + qty;
       toast(`📈 ${qty} adet ${sym} alındı!`);
     } else {
       const sellQty = Math.min(owned, Math.abs(qty));
       if (sellQty <= 0) return toast("⚠️ Elinde satılacak " + sym + " yok!");
-      me.cash += st.price * sellQty;
+      me.cash += Math.floor(st.price * sellQty * 0.985);
       me.portfolio[sym] = owned - sellQty;
       toast(`💵 ${sellQty} adet ${sym} satıldı!`);
     }
@@ -1745,19 +2001,19 @@
   }
 
   // =========================================================================
-  // 5. HOLDİNG, ORTAKLIK & CANLI SOHBET
+  // 7. HOLDİNG, ORTAKLIK & CANLI SOHBET
   // =========================================================================
   function createHolding() {
     const name = document.getElementById("newHoldingName").value.trim();
     if (name.length < 3) return toast("⚠️ Holding adı en az 3 karakter olmalı!");
     const me = localAccounts[currentUser];
-    if ((me.rep || 0) < 100) return toast("⭐ Holding kurmak için en az 100 ⭐ itibar gerekli!");
-    if (me.cash < 150000) return toast("❌ Holding kurmak için 150.000 ₺ gerekli!");
+    if ((me.rep || 0) < 180) return toast("⭐ Holding kurmak için en az 180 ⭐ itibar gerekli!");
+    if (me.cash < 250000) return toast("❌ Holding kurmak için 250.000 ₺ gerekli!");
     if (onlineHoldings[name]) return toast("⚠️ Bu isimde bir holding zaten var!");
 
-    me.cash -= 150000;
+    me.cash -= 250000;
     me.holding = name;
-    const hObj = { name: name, owner: currentUser, vault: 150000, members: [currentUser] };
+    const hObj = { name: name, owner: currentUser, vault: 250000, members: [currentUser] };
     onlineHoldings[name] = hObj;
 
     broadcastMyState(false);
@@ -1866,7 +2122,7 @@
       document.getElementById("noHoldingView").style.display = "none";
       document.getElementById("activeHoldingView").style.display = "block";
       const h = onlineHoldings[me.holding] || { name: me.holding, vault: 0, members: [currentUser] };
-      document.getElementById("myHoldingTitle").innerText = "🏢 " + me.holding + " (+%20 Prim & %25 Vergi İndirimi)";
+      document.getElementById("myHoldingTitle").innerText = "🏢 " + me.holding + " (+%5 Alıcı Teklifi & %20 Vergi İndirimi)";
       document.getElementById("myHoldingVault").innerText = "Ortak Kasa: " + formatTL(h.vault || 0);
       document.getElementById("holdingMembers").innerHTML = (h.members || [currentUser]).map(m => `
         <div class="player-item"><span>👤 <b>${m}</b></span><span style="color:var(--green); font-size:12px;">● Ortak</span></div>
@@ -1882,7 +2138,7 @@
   }
 
   // =========================================================================
-  // 6. ZİNGİNLER LİGİ (NET SERVET HESABI)
+  // 8. ZİNGİNLER LİGİ (NET SERVET HESABI)
   // =========================================================================
   function calcNetWorth(u) {
     const homeVal = (u.homes || []).reduce((s, id) => {
@@ -1897,8 +2153,9 @@
       const st = stocks && stocks[sym];
       return s + (st ? st.price * qty : 0);
     }, 0);
+    const invVal = (u.sellableProjects || []).reduce((s, p) => s + (p.baseValue || 0), 0);
     const debt = calcTotalDebt(u);
-    return (u.cash || 0) + (u.deposit || 0) + homeVal + carVal + stockVal - debt;
+    return (u.cash || 0) + (u.deposit || 0) + homeVal + carVal + stockVal + invVal - debt;
   }
 
   function renderLeaderboard() {
@@ -1931,22 +2188,23 @@
   }
 
   // =========================================================================
-  // ANA RENDER & 1 SANİYELİK BANKA + HARDCORE DÖNGÜ
+  // ANA RENDER & 1 SANİYELİK ULTRA HARDCORE DÖNGÜ
   // =========================================================================
   function renderAll() {
     if (!currentUser || !localAccounts[currentUser]) return;
     const me = localAccounts[currentUser];
-    const depositInterest = Math.floor((me.deposit || 0) * 0.0035);
+    const depositInterest = Math.floor((me.deposit || 0) * 0.0020);
     const totalDebt = calcTotalDebt(me);
 
     document.getElementById("uiPlayer").innerText = `${me.username}`;
     document.getElementById("uiCash").innerText = formatTL(me.cash);
     document.getElementById("uiPassive").innerText = `+${formatTL((me.passive || 0) + depositInterest)}/sn`;
     document.getElementById("uiDebt").innerText = formatTL(totalDebt);
-    document.getElementById("uiRep").innerText = `${me.rep || 0} ⭐ • ${me.creditScore || 1100}`;
+    document.getElementById("uiRep").innerText = `${me.rep || 0} ⭐ • ${me.creditScore || 1050}`;
     document.getElementById("uiHolding").innerText = me.holding || "Bağımsız";
 
     renderConstruction(me);
+    renderMeetingTab(me);
     renderBank(me);
     renderHomes(me);
     renderCars(me);
@@ -1969,23 +2227,23 @@
     const me = localAccounts[currentUser];
 
     // Kira + Vadeli Mevduat Faizi
-    const depositInterest = Math.floor((me.deposit || 0) * 0.0035);
+    const depositInterest = Math.floor((me.deposit || 0) * 0.0020);
     if ((me.passive || 0) + depositInterest > 0) {
       me.cash += (me.passive || 0) + depositInterest;
     }
 
-    // Şantiye ilerlemesi (Temel %1.0/sn + Kiralanan ekipler)
+    // Zorlaştırılmış Şantiye ilerlemesi (Temel %0.45/sn + Kiralanan ekipler)
     if (me.activeProject && me.activeProject.progress < 100) {
       const crewBonus = (me.crew || []).reduce((sum, id) => {
         const cw = CREW_ITEMS.find(x => x.id === id);
         return sum + (cw ? cw.speedAdd : 0);
       }, 0);
-      me.activeProject.progress = Math.min(100, me.activeProject.progress + 1.0 + crewBonus);
+      me.activeProject.progress = Math.min(100, me.activeProject.progress + 0.45 + crewBonus);
     }
 
-    // Hardcore borsa dalgalanması
+    // Ultra Hardcore borsa dalgalanması (Hafif ayı piyasası eğilimli)
     Object.values(stocks).forEach(st => {
-      const changePct = (Math.random() - 0.505) * 0.08;
+      const changePct = (Math.random() - 0.515) * 0.095;
       st.price = Math.max(5, Math.round(st.price * (1 + changePct) * 100) / 100);
       st.history.push(st.price);
       if (st.history.length > 35) st.history.shift();
@@ -1997,7 +2255,7 @@
       cash: me.cash,
       passive: me.passive,
       rep: me.rep || 0,
-      creditScore: me.creditScore || 1100,
+      creditScore: me.creditScore || 1050,
       debt: calcTotalDebt(me),
       holding: me.holding || null,
       homesCount: (me.homes || []).length,
@@ -2008,8 +2266,8 @@
 
     tickCounter++;
 
-    // Her 10 saniyede bir Kredi Taksiti Tahsilatı
-    if (tickCounter % 10 === 0 && (me.loans || []).length > 0) {
+    // Her 8 saniyede bir Kredi Taksiti Tahsilatı
+    if (tickCounter % 8 === 0 && (me.loans || []).length > 0) {
       for (let i = me.loans.length - 1; i >= 0; i--) {
         const loan = me.loans[i];
         const pay = Math.min(loan.remaining, loan.perInstallment);
@@ -2017,25 +2275,26 @@
           me.cash -= pay;
           loan.remaining -= pay;
           loan.installmentsLeft = Math.max(0, loan.installmentsLeft - 1);
-          me.creditScore = Math.min(1900, (me.creditScore || 1100) + 8);
+          me.creditScore = Math.min(1900, (me.creditScore || 1050) + 6);
           if (loan.remaining <= 0) {
             me.loans.splice(i, 1);
             toast(`🎉 ${loan.bankName} kredi borcun tamamen bitti!`);
           }
         } else {
-          loan.remaining = Math.round(loan.remaining * 1.04);
-          me.creditScore = Math.max(300, (me.creditScore || 1100) - 45);
-          toast(`⚠️ ${loan.bankName} taksiti ödenemedi! Gecikme faizi işledi & Kredi Notun -45 düştü!`);
+          // Ağır gecikme cezası
+          loan.remaining = Math.round(loan.remaining * 1.07);
+          me.creditScore = Math.max(300, (me.creditScore || 1050) - 75);
+          toast(`⚠️ ${loan.bankName} taksiti ödenemedi! %7 Gecikme faizi & -75 Kredi Notu!`);
         }
       }
     }
 
-    // Her 15 saniyede bir Maliye Vergisi & Bakım Gideri
-    if (tickCounter % 15 === 0) {
+    // Her 12 saniyede bir Maliye Vergisi & Bakım Gideri
+    if (tickCounter % 12 === 0) {
       const tax = calcTaxPerCycle(me);
       if (tax > 0) {
         me.cash = Math.max(0, me.cash - tax);
-        toast(`🧾 Maliye Emlak & Bakım Vergisi kesildi: -${formatTL(tax)}`);
+        toast(`🧾 Maliye Emlak, Portföy & Filo Vergisi kesildi: -${formatTL(tax)}`);
       }
     }
 
