@@ -3,8 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MÜTEAHHİT ONLINE — Gerçek Çok Oyunculu Sunucu</title>
-  <!-- Gerçek Zamanlı Online Ağ (MQTT WebSocket) -->
+  <title>MÜTEAHHİT ONLINE — Mega 150+ Emlak, 75 Araç & 35 Borsa</title>
   <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
   <style>
     :root {
@@ -101,23 +100,30 @@
     .nav-btn.active { background: var(--gold); color: #0a0e17; border-color: var(--gold); }
 
     /* MAIN LAYOUT */
-    main { max-width: 1400px; margin: 0 auto; padding: 18px; }
+    main { max-width: 1440px; margin: 0 auto; padding: 18px; }
     .section { display: none; }
     .section.active { display: block; }
-    .grid-2 { display: grid; grid-template-columns: 1.25fr 1fr; gap: 16px; }
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(285px, 1fr)); gap: 14px; }
+    .grid-2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fill, minmax(275px, 1fr)); gap: 13px; }
     @media (max-width: 980px) { .grid-2 { grid-template-columns: 1fr; } }
 
     .card {
       background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 16px;
       margin-bottom: 16px;
     }
-    .card h3 { font-size: 15.5px; color: var(--gold); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .card h3 { font-size: 15.5px; color: var(--gold); margin-bottom: 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
 
-    .filter-bar { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+    .toolbar-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+    .search-input {
+      flex: 1; min-width: 200px; padding: 8px 12px; border-radius: 9px; border: 1px solid var(--border);
+      background: var(--bg); color: var(--text); font-size: 13px; outline: none;
+    }
+    .search-input:focus { border-color: var(--gold); }
+
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 5px; margin-bottom: 12px; }
     .chip {
-      padding: 6px 11px; border-radius: 99px; background: var(--bg); border: 1px solid var(--border);
-      color: var(--muted); font-size: 12px; font-weight: 700; cursor: pointer;
+      padding: 5px 10px; border-radius: 99px; background: var(--bg); border: 1px solid var(--border);
+      color: var(--muted); font-size: 11.5px; font-weight: 700; cursor: pointer;
     }
     .chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
 
@@ -130,25 +136,26 @@
 
     .item-card {
       background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 13px;
-      display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 9px;
     }
-    .item-card.owned { border-color: rgba(16, 185, 129, 0.55); background: rgba(16, 185, 129, 0.04); }
+    .item-card.owned { border-color: rgba(16, 185, 129, 0.6); background: rgba(16, 185, 129, 0.05); }
     .region-tag {
       display: inline-block; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700;
       background: rgba(59, 130, 246, 0.16); color: #60a5fa; margin-bottom: 4px;
     }
 
-    #stockChart { width: 100%; height: 215px; background: #060a10; border-radius: 10px; border: 1px solid var(--border); display: block; }
+    #stockChart { width: 100%; height: 225px; background: #060a10; border-radius: 10px; border: 1px solid var(--border); display: block; }
+    .stock-scroll { max-height: 490px; overflow-y: auto; padding-right: 4px; }
     .stock-row {
-      display: grid; grid-template-columns: 1.3fr 1fr 1fr 1.65fr; align-items: center; gap: 6px;
-      padding: 10px; border-bottom: 1px solid var(--border); font-size: 12.5px;
+      display: grid; grid-template-columns: 1.35fr 1fr 0.9fr 1.85fr; align-items: center; gap: 6px;
+      padding: 9px; border-bottom: 1px solid var(--border); font-size: 12.5px;
     }
-    .stock-row:hover { background: rgba(255,255,255,0.025); }
+    .stock-row:hover { background: rgba(255,255,255,0.03); }
     .up { color: var(--green); font-weight: 700; }
     .down { color: var(--red); font-weight: 700; }
 
     .chat-box {
-      height: 230px; overflow-y: auto; background: var(--bg); border: 1px solid var(--border);
+      height: 240px; overflow-y: auto; background: var(--bg); border: 1px solid var(--border);
       border-radius: 10px; padding: 10px; margin-bottom: 10px; font-size: 13px;
     }
     .chat-msg { margin-bottom: 7px; line-height: 1.4; }
@@ -179,8 +186,8 @@
 <div id="authScreen">
   <div class="auth-card">
     <div class="auth-logo">
-      <h1>🏗️ MÜTEAHHİT ONLINE</h1>
-      <p>Canlı Çok Oyunculu Sunucu • 12 Bölge Emlak • Galeri • Borsa</p>
+      <h1>🏗️ MÜTEAHHİT ONLINE MEGA</h1>
+      <p>150 Ev & Yalı • 75 Araç & Filo • 60 Şantiye • 35 Canlı Borsa</p>
     </div>
     <div class="auth-tabs">
       <button class="auth-tab active" id="tabLogin" onclick="switchAuth('login')">GİRİŞ YAP</button>
@@ -202,7 +209,7 @@
     <div class="auth-msg" id="authMsg"></div>
 
     <div class="info-box">
-      🌐 <b>Anlık Online Bağlantı Aktif:</b> Oyuna giriş yaptığınız anda sunucuya bağlı tüm arkadaşlarınız <b>Zenginler Ligi</b>nde, <b>Holding</b>lerde ve <b>Canlı Sohbet</b>te saniyesinde görünür!
+      🌐 <b>Canlı Çok Oyunculu Sunucu:</b> 150 hazır konut, 75 lüks araç/yat/jet, 60 ihale ve 35 borsa hissesi ile arkadaşlarınla canlı yarış!
     </div>
   </div>
 </div>
@@ -227,16 +234,16 @@
 
 <!-- NAVIGATION -->
 <nav>
-  <button class="nav-btn active" onclick="openTab('insaat', this)">🏗️ Şantiye & 12 Bölge İhale</button>
-  <button class="nav-btn" onclick="openTab('emlak', this)">🏘️ Hazır Ev & Villa Pazarları</button>
-  <button class="nav-btn" onclick="openTab('galeri', this)">🚘 Lüks Araç Galerisi & Garaj</button>
-  <button class="nav-btn" onclick="openTab('borsa', this)">📈 Canlı Borsa & Kripto</button>
+  <button class="nav-btn active" onclick="openTab('insaat', this)">🏗️ Şantiye & 60 İhale</button>
+  <button class="nav-btn" onclick="openTab('emlak', this)">🏘️ 150 Ev, Villa & Yalı</button>
+  <button class="nav-btn" onclick="openTab('galeri', this)">🚘 75 Araç, Yat & Jet Galerisi</button>
+  <button class="nav-btn" onclick="openTab('borsa', this)">📈 35 Canlı Borsa & Kripto</button>
   <button class="nav-btn" onclick="openTab('ortaklik', this)">🤝 Online Holding & Sohbet</button>
-  <button class="nav-btn" onclick="openTab('siralama', this)">🏆 Zenginler Ligi (Online Oyuncular)</button>
+  <button class="nav-btn" onclick="openTab('siralama', this)">🏆 Zenginler Ligi (Online)</button>
 </nav>
 
 <main>
-  <!-- 1. ŞANTİYE & PROJE İNŞAATI -->
+  <!-- 1. ŞANTİYE & 60 İHALE PROJESİ -->
   <section id="tab-insaat" class="section active">
     <div class="grid-2">
       <div class="card">
@@ -247,7 +254,7 @@
         <canvas id="siteCanvas" width="720" height="240" onclick="manualWork()"></canvas>
         <div class="progress-wrap"><div class="progress-fill" id="buildProgress"></div></div>
         <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
-          <span id="buildStatusText" style="font-size:12.5px; color:var(--muted);">Sağdan bir bölgeden ihale seçip inşaata başla!</span>
+          <span id="buildStatusText" style="font-size:12.5px; color:var(--muted);">Sağdaki 60 ihaleden birini seçip inşaata başla!</span>
           <div style="display:flex; gap:8px;">
             <button class="btn btn-blue" id="btnHammer" onclick="manualWork()" disabled>🔨 Hızlandır (+%4)</button>
             <button class="btn btn-green" id="btnSellProject" onclick="finishProject('sell')" style="display:none;">💰 Peşin Sat</button>
@@ -257,38 +264,57 @@
       </div>
 
       <div class="card">
-        <h3>🏙️ Bölgelere Göre İhale & İnşaat Projeleri</h3>
+        <h3>🏙️ Türkiye Geneli 60 İnşaat İhalesi</h3>
+        <div class="toolbar-row">
+          <input type="text" class="search-input" id="projectSearch" placeholder="İhale veya şehir ara (Örn: İzmir, Gökdelen, Otel)..." oninput="renderConstruction(localAccounts[currentUser])" />
+        </div>
         <div class="filter-bar" id="projectRegionFilter"></div>
         <div id="projectList" style="max-height: 430px; overflow-y: auto; padding-right: 4px;"></div>
       </div>
     </div>
   </section>
 
-  <!-- 2. HAZIR EV, VİLLA, YALI & REZİDANS PAZARI -->
+  <!-- 2. 150 ADET HAZIR EV, VİLLA, YALI & REZİDANS PAZARI -->
   <section id="tab-emlak" class="section">
     <div class="card">
       <h3>
-        <span>🏘️ Türkiye Geneli Hazır Konut, Villa & Yalı Portföyü</span>
-        <span id="ownedHomesCount" style="font-size:13px; color:var(--green);">Sahip Olunan Mülk: 0</span>
+        <span>🏘️ Türkiye Geneli 150 Hazır Konut, Villa & Yalı Portföyü</span>
+        <span id="ownedHomesCount" style="font-size:13px; color:var(--green);">Sahip Olunan Mülk: 0 / 150</span>
       </h3>
+      <div class="toolbar-row">
+        <input type="text" class="search-input" id="homeSearch" placeholder="150 ev içinde ara (Örn: Kemalpaşa, Yalı, Villa, Çeşme, İstanbul)..." oninput="renderHomes(localAccounts[currentUser])" />
+        <select id="homeSort" class="search-input" style="max-width:210px;" onchange="renderHomes(localAccounts[currentUser])">
+          <option value="priceAsc">Fiyat: Ucuzdan Pahalıya</option>
+          <option value="priceDesc">Fiyat: Pahalıdan Ucuza</option>
+          <option value="rentDesc">Kira Getirisi: En Yüksek</option>
+        </select>
+      </div>
       <div class="filter-bar" id="homeRegionFilter"></div>
       <div class="grid-3" id="homesGrid"></div>
     </div>
   </section>
 
-  <!-- 3. LÜKS ARAÇ GALERİSİ & GARAJ -->
+  <!-- 3. 75 ADET LÜKS ARAÇ, YAT & JET GALERİSİ -->
   <section id="tab-galeri" class="section">
     <div class="card">
       <h3>
-        <span>🚘 Lüks Otomobil Galerisi & Kişisel Garaj</span>
-        <span id="ownedCarsCount" style="font-size:13px; color:var(--cyan);">Garajdaki Araç: 0 / 14</span>
+        <span>🚘 75 Lüks Otomobil, Süper Spor, Yat & Özel Jet Galerisi</span>
+        <span id="ownedCarsCount" style="font-size:13px; color:var(--cyan);">Garaj & Filo: 0 / 75</span>
       </h3>
+      <div class="toolbar-row">
+        <input type="text" class="search-input" id="carSearch" placeholder="75 araç içinde ara (Örn: TOGG, BMW, Ferrari, Bugatti, Yat, Jet)..." oninput="renderCars(localAccounts[currentUser])" />
+        <select id="carSort" class="search-input" style="max-width:210px;" onchange="renderCars(localAccounts[currentUser])">
+          <option value="priceAsc">Fiyat: Ucuzdan Pahalıya</option>
+          <option value="priceDesc">Fiyat: Pahalıdan Ucuza</option>
+          <option value="bonusDesc">Gelir Bonusu: En Yüksek</option>
+        </select>
+      </div>
       <div class="filter-bar" id="carCategoryFilter"></div>
       <div class="grid-3" id="carsGrid"></div>
     </div>
   </section>
 
-  <!-- 4. CANLI BORSA & KRİPTO -->
+  <!-- 4. 35 ADET CANLI BORSA, EMTİA & KRİPTO -->
   <section id="tab-borsa" class="section">
     <div class="grid-2">
       <div class="card">
@@ -296,15 +322,18 @@
           <span id="chartAssetTitle">Canlı Grafik: TSF Gayrimenkul (TSFGY)</span>
           <span id="chartAssetPrice" style="color:var(--green);">120 ₺</span>
         </h3>
-        <canvas id="stockChart" width="720" height="215"></canvas>
+        <canvas id="stockChart" width="720" height="225"></canvas>
         <p style="font-size:12px; color:var(--muted); margin-top:8px;">
-          * Tüm hisseler ve kripto paralar anlık dalgalanır ve hesabınıza kaydedilir.
+          * 35 farklı hisse senedi, altın, döviz, petrol ve kripto para anlık dalgalanır. Grafiğini görmek istediğin hisseye tıkla.
         </p>
       </div>
 
       <div class="card">
-        <h3>📊 Canlı Borsa & Kripto Tahtası</h3>
-        <div id="stockBoard"></div>
+        <h3>📊 35 Canlı Borsa, Emtia & Kripto Tahtası</h3>
+        <div class="toolbar-row">
+          <input type="text" class="search-input" id="stockSearch" placeholder="Hisse kodu veya şirket ara (Örn: THYAO, ASELS, BTC, XAU)..." oninput="renderStocks(localAccounts[currentUser])" />
+        </div>
+        <div class="stock-scroll" id="stockBoard"></div>
       </div>
     </div>
   </section>
@@ -375,69 +404,281 @@
   const LOCAL_USERS_KEY = "MUTEAHHIT_GTEM_LOCAL_USERS_V1";
   const SESSION_KEY = "MUTEAHHIT_GTEM_SESSION_V1";
 
-  const DEFAULT_STOCKS = {
-    TSFGY: { name: "TSF Gayrimenkul", price: 120, history: [110, 114, 112, 118, 120] },
-    DMRCL: { name: "Kardemir Çelik", price: 85, history: [88, 86, 84, 83, 85] },
-    CMNTH: { name: "Ege Çimento", price: 64, history: [60, 61, 63, 62, 64] },
-    OTOMT: { name: "Togg & Otomotiv", price: 240, history: [225, 230, 235, 238, 240] },
-    XAU:   { name: "Gram Altın (₺)", price: 3180, history: [3110, 3135, 3150, 3165, 3180] },
-    BTC:   { name: "Bitcoin (₺)", price: 3480000, history: [3400000, 3430000, 3420000, 3460000, 3480000] }
-  };
-
-  const PROJECTS = [
-    { id: "p1", region: "İzmir / Kemalpaşa", name: "Kemalpaşa Kiraz Bahçesi Villaları", cost: 25000, sell: 44000, rent: 380, floors: 3, color: "#38bdf8" },
-    { id: "p2", region: "İzmir / Bornova", name: "Bornova Üniversite Öğrenci Rezidansı", cost: 85000, sell: 148000, rent: 1250, floors: 7, color: "#10b981" },
-    { id: "p3", region: "İzmir / Çeşme", name: "Alaçatı Taş Konak & Butik Otel", cost: 220000, sell: 390000, rent: 3400, floors: 4, color: "#06b6d4" },
-    { id: "p4", region: "İzmir / Alsancak", name: "Kordon Deniz Manzaralı Kule", cost: 480000, sell: 860000, rent: 7400, floors: 18, color: "#f59e0b" },
-    { id: "p5", region: "Ankara / Çankaya", name: "Çankaya Diplomatik İş Merkezi", cost: 750000, sell: 1350000, rent: 11500, floors: 22, color: "#6366f1" },
-    { id: "p6", region: "Antalya / Konyaaltı", name: "Akdeniz Ultra Her Şey Dahil Resort", cost: 1350000, sell: 2450000, rent: 21000, floors: 14, color: "#ec4899" },
-    { id: "p7", region: "Muğla / Bodrum", name: "Yalıkavak Marina Süper Lüks Villalar", cost: 2200000, sell: 4100000, rent: 34500, floors: 3, color: "#14b8a6" },
-    { id: "p8", region: "Bursa / Uludağ", name: "Uludağ Kış & Kayak Dağ Oteli", cost: 3100000, sell: 5800000, rent: 48000, floors: 9, color: "#8b5cf6" },
-    { id: "p9", region: "İstanbul / Kadıköy", name: "Bağdat Caddesi Prestij Konutları", cost: 4600000, sell: 8600000, rent: 72000, floors: 20, color: "#f97316" },
-    { id: "p10", region: "İstanbul / Maslak", name: "Maslak 1453 Finans Gökdeleni", cost: 7800000, sell: 14800000, rent: 125000, floors: 38, color: "#a855f7" },
-    { id: "p11", region: "İstanbul / Bebek", name: "Boğaz Hattı Tarihi Yalı Restorasyonu", cost: 14000000, sell: 27000000, rent: 225000, floors: 4, color: "#eab308" },
-    { id: "p12", region: "Trabzon / Uzungöl", name: "Karadeniz Yayla Eko-Turizm Kompleksi", cost: 950000, sell: 1720000, rent: 14800, floors: 5, color: "#22c55e" }
+  // -------------------------------------------------------------------------
+  // 1. 35 ADET CANLI BORSA HİSSESİ, EMTİA, DÖVİZ & KRİPTO PARA
+  // -------------------------------------------------------------------------
+  const STOCK_DEFS = [
+    ["TSFGY", "TSF Gayrimenkul Y.O.", 120],
+    ["EKGYO", "Emlak Konut GYO", 18],
+    ["ENKAI", "Enka İnşaat & Sanayi", 62],
+    ["DMRCL", "Kardemir Çelik A.Ş.", 85],
+    ["EREGL", "Erdemir Demir Çelik", 58],
+    ["CMNTH", "Ege Çimento Sanayi", 64],
+    ["OYAKC", "Oyak Çimento Fabrikaları", 92],
+    ["OTOMT", "Togg & Yerli Otomotiv", 240],
+    ["FROTO", "Ford Otosan Otomotiv", 1180],
+    ["TOASO", "Tofaş Türk Otomobil", 315],
+    ["THYAO", "Türk Hava Yolları", 345],
+    ["PGSUS", "Pegasus Hava Taşımacılığı", 275],
+    ["ASELS", "Aselsan Elektronik Savunma", 88],
+    ["TUPRS", "Tüpraş Rafinerileri", 195],
+    ["SASA",  "Sasa Polyester Sanayi", 48],
+    ["HEKTS", "Hektaş Tarım & Ticaret", 24],
+    ["BIMAS", "BİM Birleşik Mağazalar", 590],
+    ["MGROS", "Migros Ticaret A.Ş.", 610],
+    ["KCHOL", "Koç Holding A.Ş.", 235],
+    ["SAHOL", "Sabancı Holding A.Ş.", 115],
+    ["AKBNK", "Akbank T.A.Ş.", 72],
+    ["GARAN", "Garanti BBVA Bankası", 142],
+    ["ISCTR", "Türkiye İş Bankası (C)", 19],
+    ["TCELL", "Turkcell İletişim", 118],
+    ["TTKOM", "Türk Telekomünikasyon", 56],
+    ["ASTOR", "Astor Enerji A.Ş.", 135],
+    ["KONTR", "Kontrolmatik Teknoloji", 68],
+    ["SMRTG", "Smart Güneş Enerjisi", 52],
+    ["USDTR", "Amerikan Doları ($)", 36.5],
+    ["EURTR", "Avrupa Eurosu (€)", 39.8],
+    ["XAU",   "Gram Altın (₺)", 3240],
+    ["XAG",   "Gram Gümüş (₺)", 39],
+    ["BRENT", "Brent Petrol Varil (₺)", 2850],
+    ["ETH",   "Ethereum (₺)", 128000],
+    ["BTC",   "Bitcoin (₺)", 3650000]
   ];
 
-  const HOMES = [
-    { id: "h1", region: "İzmir / Kemalpaşa", name: "Kemalpaşa Müstakil Bahçeli Ev", price: 45000, rent: 420, rep: 15, desc: "Doğa içinde geniş bahçeli 3+1 müstakil ev." },
-    { id: "h2", region: "İzmir / Karşıyaka", name: "Bostanlı Sahil 4+1 Daire", price: 135000, rent: 1300, rep: 35, desc: "Vapur iskelesine yürüme mesafesinde modern daire." },
-    { id: "h3", region: "İzmir / Urla", name: "Urla Bağ Evi & Havuzlu Villa", price: 340000, rent: 3400, rep: 80, desc: "Özel yüzme havuzlu taş mimari bağ evi." },
-    { id: "h4", region: "Ankara / İncek", name: "İncek Göl Manzaralı Malikane", price: 580000, rent: 5900, rep: 130, desc: "Başkentin en seçkin bölgesinde akıllı villa." },
-    { id: "h5", region: "Antalya / Kaş", name: "Kalkan Sonsuzluk Havuzlu Villa", price: 890000, rent: 9200, rep: 200, desc: "Akdeniz'e hakim panoramik manzaralı tatil villası." },
-    { id: "h6", region: "İzmir / Çeşme", name: "Ilıca Plajı Sıfır Yazlık Köşk", price: 1450000, rent: 15200, rep: 320, desc: "Özel iskeleli ve termal havuzlu lüks yazlık." },
-    { id: "h7", region: "Muğla / Göcek", name: "Göcek Koy İçi Özel Yat Villası", price: 2400000, rent: 25500, rep: 500, desc: "Tekne bağlama iskelesi olan ultra lüks mülk." },
-    { id: "h8", region: "Nevşehir / Kapadokya", name: "Ürgüp Kaya Oyma Butik Konak", price: 1850000, rent: 19500, rep: 410, desc: "Balon manzaralı tarihi taş ve kaya konak." },
-    { id: "h9", region: "İstanbul / Beykoz", name: "Acarkent Orman İçi Tripleks Villa", price: 4200000, rent: 45000, rep: 850, desc: "Özel güvenlikli sitede 850 m² lüks malikane." },
-    { id: "h10", region: "İstanbul / Beşiktaş", name: "Zorlu Center Teraslı Penthouse", price: 7900000, rent: 86000, rep: 1500, desc: "Şehir ve Boğaz manzaralı akıllı rezidans katı." },
-    { id: "h11", region: "İstanbul / Sarıyer", name: "Yeniköy Boğaz'a Sıfır Tarihi Yalı", price: 18500000, rent: 210000, rep: 3500, desc: "Özel rıhtımlı, 14 odalı eşsiz Boğaz yalısı." },
-    { id: "h12", region: "Sapanca / Sakarya", name: "Sapanca Göl Kenarı Bungalov Köyü", price: 680000, rent: 7100, rep: 160, desc: "10 adet lüks bungalovdan oluşan turizm tesisi." }
+  const DEFAULT_STOCKS = {};
+  STOCK_DEFS.forEach(([sym, name, base]) => {
+    DEFAULT_STOCKS[sym] = {
+      name,
+      price: base,
+      history: [
+        Math.round(base * 0.94 * 100) / 100,
+        Math.round(base * 0.97 * 100) / 100,
+        Math.round(base * 0.96 * 100) / 100,
+        Math.round(base * 0.99 * 100) / 100,
+        base
+      ]
+    };
+  });
+
+  // -------------------------------------------------------------------------
+  // 2. 60 ADET İNŞAAT İHALESİ (TÜRKİYE GENELİ)
+  // -------------------------------------------------------------------------
+  const PROJECT_TEMPLATES = [
+    ["İzmir / Kemalpaşa", "Kiraz Bahçesi Müstakil Evleri", 25000, 44000, 380, 3, "#38bdf8"],
+    ["İzmir / Kemalpaşa", "Organize Sanayi Lojistik Deposu", 65000, 114000, 960, 4, "#0ea5e9"],
+    ["İzmir / Bornova", "Üniversite Öğrenci Rezidansı", 95000, 168000, 1400, 8, "#10b981"],
+    ["İzmir / Karşıyaka", "Mavişehir Sahil Konutları", 180000, 320000, 2750, 12, "#22c55e"],
+    ["İzmir / Çeşme", "Alaçatı Taş Konak & Butik Otel", 260000, 465000, 3950, 4, "#06b6d4"],
+    ["İzmir / Alsancak", "Kordon Deniz Manzaralı Kule", 520000, 940000, 8100, 18, "#f59e0b"],
+    ["İzmir / Bayraklı", "Yeni Kent Merkezi İş Kulesi", 1150000, 2100000, 18000, 28, "#f97316"],
+    ["Ankara / Çankaya", "Diplomatik İş & Elçilik Merkezi", 780000, 1420000, 12200, 22, "#6366f1"],
+    ["Ankara / İncek", "Göl Manzaralı Akıllı Villa Sitesi", 1300000, 2380000, 20500, 5, "#8b5cf6"],
+    ["Ankara / Söğütözü", "Başkent Finans & Kongre Kulesi", 2400000, 4450000, 38000, 32, "#a855f7"],
+    ["Antalya / Konyaaltı", "Akdeniz Ultra Her Şey Dahil Resort", 1500000, 2750000, 23500, 14, "#ec4899"],
+    ["Antalya / Belek", "Golf Sahalı 7 Yıldızlı Tatil Köyü", 3200000, 5950000, 51000, 10, "#f43f5e"],
+    ["Antalya / Alanya", "Kleopatra Sahil Panorama Rezidans", 890000, 1620000, 13800, 16, "#14b8a6"],
+    ["Muğla / Bodrum", "Yalıkavak Marina Süper Lüks Villalar", 2600000, 4850000, 41500, 3, "#0d9488"],
+    ["Muğla / Göcek", "Özel İskeleli Yat Kulübü & Otel", 3800000, 7100000, 61000, 4, "#0284c7"],
+    ["Muğla / Marmaris", "Çam Ormanı Eko-Resort Kompleksi", 1650000, 3050000, 26000, 6, "#16a34a"],
+    ["Bursa / Uludağ", "Kış & Kayak Dağ Oteli", 3100000, 5800000, 49000, 9, "#8b5cf6"],
+    ["Bursa / Nilüfer", "Modern Yaşam & AVM Kompleksi", 1400000, 2580000, 22000, 15, "#3b82f6"],
+    ["Trabzon / Uzungöl", "Karadeniz Yayla Turizm Köyü", 950000, 1750000, 15000, 5, "#22c55e"],
+    ["Nevşehir / Kapadokya", "Kaya Oyma Lüks Balon Oteli", 1900000, 3550000, 30500, 4, "#eab308"],
+    ["Sapanca / Sakarya", "Göl Kenarı VIP Bungalov Tesisi", 720000, 1320000, 11400, 3, "#10b981"],
+    ["İstanbul / Kadıköy", "Bağdat Caddesi Prestij Konutları", 4800000, 8950000, 76000, 20, "#f97316"],
+    ["İstanbul / Ataşehir", "İstanbul Finans Merkezi Kulesi", 6900000, 13100000, 112000, 34, "#6366f1"],
+    ["İstanbul / Maslak", "Maslak 1453 Mega Gökdelen", 8800000, 16800000, 145000, 42, "#a855f7"],
+    ["İstanbul / Levent", "Safir Zirve Ofis & Helikopter Pisti", 12500000, 24000000, 205000, 48, "#ec4899"],
+    ["İstanbul / Bebek", "Boğaz Hattı Tarihi Yalı Restorasyonu", 16000000, 31000000, 265000, 4, "#eab308"],
+    ["İstanbul / Sarıyer", "Zekeriyaköy Ultra Lüks Orman Malikaneleri", 9500000, 18200000, 155000, 4, "#14b8a6"],
+    ["İstanbul / Beşiktaş", "Dolmabahçe Manzaralı Süper Rezidans", 21000000, 41000000, 350000, 26, "#f59e0b"],
+    ["İstanbul / Başakşehir", "Dev Uluslararası Stadyum & Spor Kompleksi", 35000000, 69000000, 580000, 12, "#ef4444"],
+    ["İstanbul / Boğaziçi", "Özel Mega Marina & Kruvaziyer Limanı", 55000000, 110000000, 920000, 8, "#06b6d4"]
   ];
 
-  const CARS = [
-    { id: "c1", cat: "Şehir & Giriş", name: "Fiat Egea Cross 1.6", price: 35000, rep: 10, bonus: 1, speed: "190 km/s", color: "#94a3b8" },
-    { id: "c2", cat: "Yerli & SUV", name: "TOGG T10X V2 Uzun Menzil", price: 95000, rep: 35, bonus: 2, speed: "185 km/s", color: "#06b6d4" },
-    { id: "c3", cat: "Sedan & Makam", name: "Volkswagen Passat Elegance", price: 140000, rep: 45, bonus: 3, speed: "220 km/s", color: "#3b82f6" },
-    { id: "c4", cat: "Sedan & Makam", name: "BMW 520i M Sport", price: 290000, rep: 90, bonus: 5, speed: "245 km/s", color: "#2563eb" },
-    { id: "c5", cat: "Sedan & Makam", name: "Mercedes-Benz E 300 AMG", price: 360000, rep: 115, bonus: 6, speed: "250 km/s", color: "#e2e8f0" },
-    { id: "c6", cat: "Yerli & SUV", name: "Range Rover Autobiography", price: 780000, rep: 240, bonus: 10, speed: "242 km/s", color: "#10b981" },
-    { id: "c7", cat: "Sedan & Makam", name: "Mercedes-Maybach S 680", price: 1450000, rep: 450, bonus: 15, speed: "250 km/s", color: "#f59e0b" },
-    { id: "c8", cat: "Yerli & SUV", name: "Mercedes-AMG G 63 Brabus", price: 1950000, rep: 600, bonus: 18, speed: "240 km/s", color: "#1e293b" },
-    { id: "c9", cat: "Süper Spor", name: "Porsche 911 Turbo S", price: 2600000, rep: 820, bonus: 22, speed: "330 km/s", color: "#ef4444" },
-    { id: "c10", cat: "Süper Spor", name: "Lamborghini Huracán EVO", price: 3800000, rep: 1200, bonus: 28, speed: "325 km/s", color: "#eab308" },
-    { id: "c11", cat: "Süper Spor", name: "Ferrari SF90 Stradale", price: 5400000, rep: 1750, bonus: 35, speed: "340 km/s", color: "#dc2626" },
-    { id: "c12", cat: "Hiper Otomobil", name: "Rolls-Royce Phantom VIII", price: 7200000, rep: 2400, bonus: 42, speed: "250 km/s", color: "#a855f7" },
-    { id: "c13", cat: "Hiper Otomobil", name: "Bugatti Chiron Super Sport", price: 15000000, rep: 5000, bonus: 60, speed: "440 km/s", color: "#0ea5e9" },
-    { id: "c14", cat: "Özel Filo", name: "VIP Kurumsal Helikopter (Bell 429)", price: 24000000, rep: 8500, bonus: 85, speed: "287 km/s", color: "#f97316" }
+  const PROJECTS = [];
+  PROJECT_TEMPLATES.forEach((tpl, i) => {
+    PROJECTS.push({
+      id: "p" + (i * 2 + 1),
+      region: tpl[0],
+      name: tpl[1],
+      cost: tpl[2],
+      sell: tpl[3],
+      rent: tpl[4],
+      floors: tpl[5],
+      color: tpl[6]
+    });
+    PROJECTS.push({
+      id: "p" + (i * 2 + 2),
+      region: tpl[0],
+      name: tpl[1] + " (Etap II - VIP)",
+      cost: Math.round(tpl[2] * 1.45),
+      sell: Math.round(tpl[3] * 1.5),
+      rent: Math.round(tpl[4] * 1.5),
+      floors: tpl[5] + 3,
+      color: tpl[6]
+    });
+  });
+
+  // -------------------------------------------------------------------------
+  // 3. 150 ADET HAZIR EV, DAİRE, VİLLA, REZİDANS & YALI (OTOMATİK + ÖZEL)
+  // -------------------------------------------------------------------------
+  const CITY_DISTRICTS = [
+    ["İzmir / Kemalpaşa", "Kirazlıbahçe", 1.0],
+    ["İzmir / Bornova", "Küçükpark & Özkanlar", 1.35],
+    ["İzmir / Karşıyaka", "Bostanlı & Mavişehir", 1.75],
+    ["İzmir / Urla", "İskele & Kekliktepe", 2.2],
+    ["İzmir / Çeşme", "Alaçatı & Ilıca", 3.1],
+    ["İzmir / Alsancak", "Kordon Boyu", 2.6],
+    ["Ankara / Çankaya", "Oran & Gaziosmanpaşa", 1.9],
+    ["Ankara / İncek", "Gölbaşı & Tulumtaş", 2.1],
+    ["Ankara / Ümitköy", "Çayyolu Bulvarı", 1.65],
+    ["Antalya / Konyaaltı", "Liman & Gürsu", 1.85],
+    ["Antalya / Lara", "Falezler & Kundu", 2.4],
+    ["Antalya / Kaş", "Kalkan & Çukurbağ", 2.9],
+    ["Muğla / Bodrum", "Yalıkavak & Türkbükü", 4.2],
+    ["Muğla / Göcek", "Marina & İnlice", 3.8],
+    ["Muğla / Fethiye", "Ölüdeniz & Çalış", 2.15],
+    ["Bursa / Nilüfer", "Balat & Özlüce", 1.6],
+    ["Bursa / Mudanya", "Güzelyalı Sahil", 1.45],
+    ["Trabzon / Ortahisar", "Boztepe & Yomra", 1.3],
+    ["Nevşehir / Kapadokya", "Ürgüp & Göreme", 2.3],
+    ["Sapanca / Sakarya", "Kırkpınar Göl Kenarı", 1.95],
+    ["İstanbul / Kadıköy", "Bağdat Caddesi & Moda", 3.6],
+    ["İstanbul / Ataşehir", "Batı Ataşehir Finans", 2.8],
+    ["İstanbul / Beşiktaş", "Etiler & Ulus", 4.8],
+    ["İstanbul / Beykoz", "Acarkent & Kanlıca", 5.5],
+    ["İstanbul / Sarıyer", "Yeniköy & Tarabya Boğaz", 7.2]
   ];
+
+  const HOME_TYPES = [
+    { suffix: "1+1 Stüdyo Yatırım Dairesi", basePrice: 38000, baseRent: 360, baseRep: 12, desc: "Yüksek kira getirili, eşyalı modern stüdyo daire." },
+    { suffix: "2+1 Modern Site Dairesi", basePrice: 72000, baseRent: 700, baseRep: 22, desc: "Güvenlikli, otoparklı ve yüzme havuzlu site içi daire." },
+    { suffix: "3+1 Bahçe Katı Daire", basePrice: 125000, baseRent: 1240, baseRep: 38, desc: "Geniş teraslı, peyzaj manzaralı ferah aile dairesi." },
+    { suffix: "4+1 Dubleks Çatı Katı", basePrice: 230000, baseRent: 2350, baseRep: 68, desc: "Şehir panoramasına hakim geniş teraslı lüks dubleks." },
+    { suffix: "Özel Havuzlu Müstakil Villa", basePrice: 480000, baseRent: 5000, baseRep: 135, desc: "500 m² arsa içinde tam müstakil, akıllı sistemli villa." },
+    { suffix: "Ultra Lüks Malikane & Tarihi Yalı", basePrice: 1350000, baseRent: 14800, baseRep: 360, desc: "Özel güvenlikli, geniş bahçeli veya deniz sıfır prestij mülkü." }
+  ];
+
+  const HOMES = [];
+  let homeCounter = 1;
+  CITY_DISTRICTS.forEach(([region, neighborhood, mult]) => {
+    HOME_TYPES.forEach((ht) => {
+      const price = Math.round((ht.basePrice * mult) / 1000) * 1000;
+      const rent = Math.round(ht.baseRent * mult);
+      const rep = Math.max(10, Math.round(ht.baseRep * mult));
+      HOMES.push({
+        id: "h" + homeCounter++,
+        region,
+        name: `${neighborhood} ${ht.suffix}`,
+        price,
+        rent,
+        rep,
+        desc: `${region} (${neighborhood}) konumunda ${ht.desc.toLowerCase()}`
+      });
+    });
+  });
+  // Toplam: 25 bölge x 6 konut tipi = TAM 150 ADET EV & MÜLK!
+
+  // -------------------------------------------------------------------------
+  // 4. 75 ADET LÜKS ARAÇ, SÜPER SPOR, HİPER OTOMOBİL, YAT & JET
+  // -------------------------------------------------------------------------
+  const CAR_LIST_RAW = [
+    ["Şehir & Giriş", "Fiat Egea Sedan 1.4 Fire", 32000, 10, 1, "185 km/s", "#94a3b8"],
+    ["Şehir & Giriş", "Renault Clio 1.0 TCe Touch", 38000, 12, 1, "190 km/s", "#cbd5e1"],
+    ["Şehir & Giriş", "Hyundai i20 Elite", 44000, 14, 1, "192 km/s", "#60a5fa"],
+    ["Şehir & Giriş", "Toyota Corolla 1.5 Vision", 55000, 18, 2, "195 km/s", "#e2e8f0"],
+    ["Şehir & Giriş", "Honda Civic Sedan Executive+", 68000, 22, 2, "205 km/s", "#38bdf8"],
+    ["Şehir & Giriş", "Skoda Octavia RS", 82000, 28, 2, "235 km/s", "#22c55e"],
+    ["Yerli & SUV", "TOGG T10X V1 Standart Menzil", 88000, 32, 3, "185 km/s", "#06b6d4"],
+    ["Yerli & SUV", "TOGG T10X V2 Uzun Menzil (Anadolu)", 105000, 40, 3, "185 km/s", "#ef4444"],
+    ["Yerli & SUV", "TOGG T10F Fastback Özel Seri", 125000, 48, 4, "200 km/s", "#0ea5e9"],
+    ["Sedan & Makam", "Volkswagen Passat Elegance", 138000, 45, 4, "220 km/s", "#3b82f6"],
+    ["Sedan & Makam", "Volkswagen Arteon R-Line", 165000, 55, 4, "235 km/s", "#eab308"],
+    ["Yerli & SUV", "Peugeot 3008 GT", 145000, 48, 4, "210 km/s", "#14b8a6"],
+    ["Yerli & SUV", "Cupra Formentor VZ", 185000, 62, 5, "250 km/s", "#f97316"],
+    ["Sedan & Makam", "Audi A4 45 TFSI Quattro", 210000, 70, 5, "245 km/s", "#cbd5e1"],
+    ["Sedan & Makam", "BMW 320i M Sport", 225000, 75, 5, "240 km/s", "#2563eb"],
+    ["Sedan & Makam", "Mercedes-Benz C 200 AMG", 240000, 80, 6, "242 km/s", "#f8fafc"],
+    ["Yerli & SUV", "Volvo XC60 B5 AWD", 275000, 90, 6, "210 km/s", "#94a3b8"],
+    ["Sedan & Makam", "BMW 520i M Sport", 310000, 100, 7, "245 km/s", "#1d4ed8"],
+    ["Sedan & Makam", "Audi A6 50 TDI Quattro", 340000, 110, 7, "250 km/s", "#64748b"],
+    ["Sedan & Makam", "Mercedes-Benz E 300 AMG", 375000, 120, 8, "250 km/s", "#e2e8f0"],
+    ["Yerli & SUV", "Volvo XC90 Recharge T8", 440000, 140, 8, "215 km/s", "#cbd5e1"],
+    ["Yerli & SUV", "BMW X5 xDrive40i M Sport", 520000, 165, 9, "248 km/s", "#3b82f6"],
+    ["Yerli & SUV", "Mercedes-Benz GLE 450 AMG", 560000, 175, 10, "250 km/s", "#f1f5f9"],
+    ["Yerli & SUV", "Porsche Macan GTS", 620000, 195, 11, "272 km/s", "#ef4444"],
+    ["Yerli & SUV", "Range Rover Velar Autobiography", 680000, 210, 11, "240 km/s", "#10b981"],
+    ["Sedan & Makam", "BMW 740d xDrive M Sport", 790000, 245, 12, "250 km/s", "#1e40af"],
+    ["Sedan & Makam", "Audi A8 L 60 TFSI", 840000, 260, 13, "250 km/s", "#94a3b8"],
+    ["Sedan & Makam", "Mercedes-Benz S 500 4MATIC", 950000, 295, 14, "250 km/s", "#f8fafc"],
+    ["Yerli & SUV", "Porsche Cayenne Turbo GT", 1120000, 340, 15, "300 km/s", "#f97316"],
+    ["Yerli & SUV", "Range Rover SV Autobiography", 1250000, 380, 16, "250 km/s", "#059669"],
+    ["Yerli & SUV", "Cadillac Escalade V-Series", 1380000, 420, 17, "240 km/s", "#475569"],
+    ["Sedan & Makam", "Mercedes-Maybach S 680 V12", 1550000, 475, 18, "250 km/s", "#f59e0b"],
+    ["Süper Spor", "BMW M4 Competition xDrive", 1420000, 440, 17, "290 km/s", "#22c55e"],
+    ["Süper Spor", "Mercedes-AMG GT 63 S 4-Door", 1680000, 510, 19, "315 km/s", "#eab308"],
+    ["Süper Spor", "Audi RS6 Avant Performance", 1750000, 530, 20, "305 km/s", "#ef4444"],
+    ["Yerli & SUV", "Mercedes-AMG G 63 Brabus 800", 2100000, 640, 22, "240 km/s", "#334155"],
+    ["Süper Spor", "Nissan GT-R Nismo", 1980000, 600, 21, "315 km/s", "#f8fafc"],
+    ["Süper Spor", "Porsche 911 GT3 RS", 2450000, 750, 24, "296 km/s", "#10b981"],
+    ["Süper Spor", "Porsche 911 Turbo S", 2750000, 840, 25, "330 km/s", "#ef4444"],
+    ["Süper Spor", "Aston Martin Vantage F1 Edition", 2900000, 890, 26, "314 km/s", "#14b8a6"],
+    ["Süper Spor", "Maserati MC20 Cielo", 3150000, 960, 27, "325 km/s", "#38bdf8"],
+    ["Yerli & SUV", "Lamborghini Urus Performante", 3450000, 1050, 29, "306 km/s", "#eab308"],
+    ["Süper Spor", "Audi R8 V10 GT RWD", 3300000, 1000, 28, "320 km/s", "#f97316"],
+    ["Süper Spor", "McLaren 750S Spider", 3900000, 1180, 31, "332 km/s", "#fb923c"],
+    ["Süper Spor", "Lamborghini Huracán Tecnica", 4150000, 1260, 32, "325 km/s", "#84cc16"],
+    ["Süper Spor", "Ferrari 296 GTB Assetto Fiorano", 4450000, 1350, 34, "330 km/s", "#dc2626"],
+    ["Yerli & SUV", "Ferrari Purosangue V12", 4950000, 1500, 36, "310 km/s", "#ef4444"],
+    ["Süper Spor", "Ferrari F8 Tributo", 4800000, 1460, 35, "340 km/s", "#b91c1c"],
+    ["Yerli & SUV", "Rolls-Royce Cullinan Black Badge", 5600000, 1700, 38, "250 km/s", "#a855f7"],
+    ["Hiper Otomobil", "Bentley Continental GT Speed", 4300000, 1300, 33, "335 km/s", "#10b981"],
+    ["Hiper Otomobil", "Bentley Flying Spur Mulliner", 4600000, 1400, 34, "333 km/s", "#6366f1"],
+    ["Süper Spor", "Lamborghini Aventador SVJ", 5900000, 1800, 40, "350 km/s", "#eab308"],
+    ["Süper Spor", "Lamborghini Revuelto V12 Hybrid", 6500000, 2000, 43, "350 km/s", "#f97316"],
+    ["Süper Spor", "Ferrari SF90 XX Stradale", 6900000, 2150, 45, "340 km/s", "#dc2626"],
+    ["Hiper Otomobil", "Rolls-Royce Ghost Extended", 6200000, 1900, 41, "250 km/s", "#cbd5e1"],
+    ["Hiper Otomobil", "Rolls-Royce Phantom VIII", 7600000, 2400, 48, "250 km/s", "#a855f7"],
+    ["Hiper Otomobil", "Rolls-Royce Spectre Elektrikli", 7100000, 2200, 46, "250 km/s", "#38bdf8"],
+    ["Hiper Otomobil", "Aston Martin Valkyrie", 9500000, 3000, 52, "355 km/s", "#14b8a6"],
+    ["Hiper Otomobil", "Mercedes-AMG ONE F1", 10800000, 3400, 55, "352 km/s", "#10b981"],
+    ["Hiper Otomobil", "McLaren P1 GTR", 11500000, 3600, 57, "350 km/s", "#f97316"],
+    ["Hiper Otomobil", "Ferrari LaFerrari Aperta", 13200000, 4200, 60, "352 km/s", "#ef4444"],
+    ["Hiper Otomobil", "Pagani Huayra Roadster BC", 14500000, 4600, 63, "380 km/s", "#06b6d4"],
+    ["Hiper Otomobil", "Pagani Utopia", 16000000, 5100, 66, "370 km/s", "#eab308"],
+    ["Hiper Otomobil", "Koenigsegg Jesko Absolut", 17800000, 5700, 70, "531 km/s", "#f8fafc"],
+    ["Hiper Otomobil", "Koenigsegg Gemera 4 Kişilik", 15200000, 4800, 64, "400 km/s", "#94a3b8"],
+    ["Hiper Otomobil", "Bugatti Chiron Super Sport 300+", 19500000, 6300, 75, "490 km/s", "#0ea5e9"],
+    ["Hiper Otomobil", "Bugatti Mistral Roadster", 22000000, 7200, 80, "420 km/s", "#f59e0b"],
+    ["Hiper Otomobil", "Bugatti Tourbillon V16", 25000000, 8200, 85, "445 km/s", "#3b82f6"],
+    ["Deniz & Hava Filosu", "Riva Aquarama Özel Ahşap Tekne", 8500000, 2700, 50, "85 km/s", "#d97706"],
+    ["Deniz & Hava Filosu", "Sunseeker 76 Lüks Motor Yat", 18000000, 5800, 72, "60 km/s", "#0284c7"],
+    ["Deniz & Hava Filosu", "Azimut Grande 32M Süper Yat", 34000000, 11000, 95, "50 km/s", "#06b6d4"],
+    ["Deniz & Hava Filosu", "VIP Kurumsal Helikopter (Bell 429)", 28000000, 9000, 88, "287 km/s", "#f97316"],
+    ["Deniz & Hava Filosu", "Airbus ACH160 VIP Helikopter", 42000000, 13500, 105, "305 km/s", "#8b5cf6"],
+    ["Deniz & Hava Filosu", "Cessna Citation Longitude Özel Jet", 65000000, 21000, 125, "895 km/s", "#e2e8f0"],
+    ["Deniz & Hava Filosu", "Gulfstream G700 Kıtasalararası Jet", 120000000, 40000, 160, "956 km/s", "#f59e0b"]
+  ];
+
+  const CARS = CAR_LIST_RAW.map((c, idx) => ({
+    id: "c" + (idx + 1),
+    cat: c[0],
+    name: c[1],
+    price: c[2],
+    rep: c[3],
+    bonus: c[4],
+    speed: c[5],
+    color: c[6]
+  }));
 
   let authMode = "login";
   let currentUser = null;
   let localAccounts = JSON.parse(localStorage.getItem(LOCAL_USERS_KEY) || "{}");
-  let onlinePlayers = {};   // Ağdaki tüm canlı oyuncular
-  let onlineHoldings = {};  // Ağdaki tüm canlı holdingler
+  let onlinePlayers = {};
+  let onlineHoldings = {};
   let chatMessages = [
-    { sender: "SİSTEM", text: "Müteahhit Online sunucusuna bağlanıldı! Arkadaşlarınla aynı odaya bağlandınız." }
+    { sender: "SİSTEM", text: "Müteahhit Online Mega sunucusuna bağlanıldı! 150 Ev, 75 Araç, 60 İhale ve 35 Borsa aktif." }
   ];
   let stocks = JSON.parse(JSON.stringify(DEFAULT_STOCKS));
 
@@ -449,7 +690,7 @@
   let isConnected = false;
 
   // =========================================================================
-  // GERÇEK ZAMANLI MQTT WEBSOCKET AĞI (ARKADAŞLARLA ANLIK SENKRONİZASYON)
+  // GERÇEK ZAMANLI WEBSOCKET (MQTT) ONLINE AĞ
   // =========================================================================
   function connectRealtimeNetwork() {
     if (typeof mqtt === "undefined") return;
@@ -473,7 +714,6 @@
       mqttClient.subscribe(`${ROOM_TOPIC}/chat`);
       mqttClient.subscribe(`${ROOM_TOPIC}/ping`);
 
-      // Odaya girdiğimizi duyur ve diğer oyuncuların da kendini göndermesini iste
       mqttClient.publish(`${ROOM_TOPIC}/ping`, JSON.stringify({ who: currentUser || "guest", t: Date.now() }));
       if (currentUser) broadcastMyState(false);
     });
@@ -490,18 +730,15 @@
         const data = JSON.parse(payload.toString());
 
         if (topic.startsWith(`${ROOM_TOPIC}/players/`)) {
-          const uname = topic.split("/").pop();
+          const uname = decodeURIComponent(topic.split("/").pop());
           if (uname && data && data.username) {
-            // Kendi verimiz ağdan gelirse ezmeyelim, diğer tüm arkadaşları listeye alalım
             if (uname !== currentUser) {
               onlinePlayers[uname] = { ...data, lastSeen: Date.now() };
             }
-            if (currentUser) {
-              renderLeaderboard();
-            }
+            if (currentUser) renderLeaderboard();
           }
         } else if (topic.startsWith(`${ROOM_TOPIC}/holdings/`)) {
-          const hKey = topic.split("/").pop();
+          const hKey = decodeURIComponent(topic.split("/").pop());
           if (data && data.deleted) {
             delete onlineHoldings[hKey];
           } else if (data && data.name) {
@@ -515,7 +752,6 @@
             if (currentUser) renderChat();
           }
         } else if (topic === `${ROOM_TOPIC}/ping`) {
-          // Yeni biri odaya girdiğinde kendi durumumuzu hemen yayınla ki bizi hemen görsün!
           if (currentUser && data.who !== currentUser) {
             broadcastMyState(false);
             const me = localAccounts[currentUser];
@@ -553,7 +789,6 @@
     onlinePlayers[currentUser] = publicProfile;
 
     if (mqttClient && isConnected) {
-      // retain: true sayesinde arkadaşın sayfayı sonradan açsa bile senin son verini sunucudan anında çeker!
       mqttClient.publish(`${ROOM_TOPIC}/players/${encodeURIComponent(currentUser)}`, JSON.stringify(publicProfile), { retain: true });
       if (showNotify) toast("📡 Canlı verilerin tüm online oyuncularla senkronize edildi!");
     } else if (showNotify) {
@@ -601,7 +836,7 @@
     if (authMode === "register") {
       if (localAccounts[u]) {
         msg.style.color = "#ef4444";
-        msg.innerText = "Bu kullanıcı adı bu cihazda zaten kayıtlı! Giriş Yap sekmesini kullanın.";
+        msg.innerText = "Bu kullanıcı adı zaten kayıtlı! Giriş Yap sekmesini kullanın.";
         return;
       }
 
@@ -624,7 +859,7 @@
       const userObj = localAccounts[u];
       if (!userObj || userObj.pass !== p) {
         msg.style.color = "#ef4444";
-        msg.innerText = "Kullanıcı adı veya şifre hatalı! (Yeni hesap için Hesap Aç sekmesini kullanın)";
+        msg.innerText = "Kullanıcı adı veya şifre hatalı!";
         return;
       }
       userObj.homes = userObj.homes || [];
@@ -654,7 +889,7 @@
       }
     }
 
-    toast("🌐 Hoş geldin " + username + "! Online sunucu aktif.");
+    toast("🌐 Hoş geldin " + username + "! 150 Ev, 75 Araç ve 35 Borsa hazır.");
     renderAll();
   }
 
@@ -682,22 +917,22 @@
   function initFilters() {
     const pRegions = ["TÜMÜ", ...new Set(PROJECTS.map(p => p.region.split(" / ")[0]))];
     document.getElementById("projectRegionFilter").innerHTML = pRegions.map(r =>
-      `<button class="chip ${filterProjectRegion===r?'active':''}" onclick="filterProjectRegion='${r}'; initFilters(); renderAll();">${r}</button>`
+      `<button class="chip ${filterProjectRegion===r?'active':''}" onclick="filterProjectRegion='${r}'; initFilters(); renderConstruction(localAccounts[currentUser]);">${r}</button>`
     ).join("");
 
     const hRegions = ["TÜMÜ", ...new Set(HOMES.map(h => h.region.split(" / ")[0]))];
     document.getElementById("homeRegionFilter").innerHTML = hRegions.map(r =>
-      `<button class="chip ${filterHomeRegion===r?'active':''}" onclick="filterHomeRegion='${r}'; initFilters(); renderAll();">${r}</button>`
+      `<button class="chip ${filterHomeRegion===r?'active':''}" onclick="filterHomeRegion='${r}'; initFilters(); renderHomes(localAccounts[currentUser]);">${r}</button>`
     ).join("");
 
     const cCats = ["TÜMÜ", ...new Set(CARS.map(c => c.cat))];
     document.getElementById("carCategoryFilter").innerHTML = cCats.map(c =>
-      `<button class="chip ${filterCarCat===c?'active':''}" onclick="filterCarCat='${c}'; initFilters(); renderAll();">${c}</button>`
+      `<button class="chip ${filterCarCat===c?'active':''}" onclick="filterCarCat='${c}'; initFilters(); renderCars(localAccounts[currentUser]);">${c}</button>`
     ).join("");
   }
 
   // =========================================================================
-  // 1. ŞANTİYE & İNŞAAT İHALELERİ
+  // 1. ŞANTİYE & 60 İNŞAAT İHALESİ
   // =========================================================================
   function startProject(projId) {
     const me = localAccounts[currentUser];
@@ -750,7 +985,14 @@
   }
 
   function renderConstruction(me) {
-    const filtered = PROJECTS.filter(p => filterProjectRegion === "TÜMÜ" || p.region.startsWith(filterProjectRegion));
+    if (!me) return;
+    const q = (document.getElementById("projectSearch")?.value || "").toLowerCase();
+    const filtered = PROJECTS.filter(p => {
+      const regOk = filterProjectRegion === "TÜMÜ" || p.region.startsWith(filterProjectRegion);
+      const qOk = !q || p.name.toLowerCase().includes(q) || p.region.toLowerCase().includes(q);
+      return regOk && qOk;
+    });
+
     document.getElementById("projectList").innerHTML = filtered.map(p => `
       <div style="display:flex; justify-content:space-between; align-items:center; padding:11px; background:var(--bg); border:1px solid var(--border); border-radius:10px; margin-bottom:8px; gap:10px;">
         <div>
@@ -776,7 +1018,7 @@
       document.getElementById("projectTitle").innerText = "Aktif Şantiye: Boş Arsa";
       document.getElementById("projectFloorBadge").innerText = "Kat: 0 / 0";
       document.getElementById("buildProgress").style.width = "0%";
-      document.getElementById("buildStatusText").innerText = "12 bölgeden bir ihale seçip inşaata başla!";
+      document.getElementById("buildStatusText").innerText = "60 ihaleden birini seçip inşaata başla!";
       document.getElementById("btnHammer").disabled = true;
       document.getElementById("btnSellProject").style.display = "none";
       document.getElementById("btnRentProject").style.display = "none";
@@ -835,7 +1077,7 @@
   }
 
   // =========================================================================
-  // 2. HAZIR EV, VİLLA & YALI SATIN ALMA
+  // 2. 150 HAZIR EV, VİLLA & YALI SATIN ALMA
   // =========================================================================
   function buyHome(homeId) {
     const me = localAccounts[currentUser];
@@ -855,9 +1097,22 @@
   }
 
   function renderHomes(me) {
+    if (!me) return;
     const ownedList = me.homes || [];
     document.getElementById("ownedHomesCount").innerText = `Sahip Olunan Mülk: ${ownedList.length} / ${HOMES.length}`;
-    const filtered = HOMES.filter(h => filterHomeRegion === "TÜMÜ" || h.region.startsWith(filterHomeRegion));
+
+    const q = (document.getElementById("homeSearch")?.value || "").toLowerCase();
+    const sortMode = document.getElementById("homeSort")?.value || "priceAsc";
+
+    let filtered = HOMES.filter(h => {
+      const regOk = filterHomeRegion === "TÜMÜ" || h.region.startsWith(filterHomeRegion);
+      const qOk = !q || h.name.toLowerCase().includes(q) || h.region.toLowerCase().includes(q);
+      return regOk && qOk;
+    });
+
+    if (sortMode === "priceAsc") filtered.sort((a, b) => a.price - b.price);
+    else if (sortMode === "priceDesc") filtered.sort((a, b) => b.price - a.price);
+    else if (sortMode === "rentDesc") filtered.sort((a, b) => b.rent - a.rent);
 
     document.getElementById("homesGrid").innerHTML = filtered.map(h => {
       const isOwned = ownedList.includes(h.id);
@@ -865,8 +1120,8 @@
         <div class="item-card ${isOwned ? 'owned' : ''}">
           <div>
             <span class="region-tag">📍 ${h.region}</span>
-            <h4 style="font-size:15px; color:var(--text); margin:3px 0;">${h.name}</h4>
-            <p style="font-size:12px; color:var(--muted); line-height:1.4;">${h.desc}</p>
+            <h4 style="font-size:14.5px; color:var(--text); margin:3px 0;">${h.name}</h4>
+            <p style="font-size:11.5px; color:var(--muted); line-height:1.4;">${h.desc}</p>
           </div>
           <div>
             <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:8px; padding-top:8px; border-top:1px solid var(--border);">
@@ -884,7 +1139,7 @@
   }
 
   // =========================================================================
-  // 3. LÜKS ARAÇ GALERİSİ & GARAJ
+  // 3. 75 LÜKS ARAÇ, YAT & JET GALERİSİ
   // =========================================================================
   function buyCar(carId) {
     const me = localAccounts[currentUser];
@@ -903,9 +1158,22 @@
   }
 
   function renderCars(me) {
+    if (!me) return;
     const ownedCars = me.cars || [];
-    document.getElementById("ownedCarsCount").innerText = `Garajdaki Araç: ${ownedCars.length} / ${CARS.length}`;
-    const filtered = CARS.filter(c => filterCarCat === "TÜMÜ" || c.cat === filterCarCat);
+    document.getElementById("ownedCarsCount").innerText = `Garaj & Filo: ${ownedCars.length} / ${CARS.length}`;
+
+    const q = (document.getElementById("carSearch")?.value || "").toLowerCase();
+    const sortMode = document.getElementById("carSort")?.value || "priceAsc";
+
+    let filtered = CARS.filter(c => {
+      const catOk = filterCarCat === "TÜMÜ" || c.cat === filterCarCat;
+      const qOk = !q || c.name.toLowerCase().includes(q) || c.cat.toLowerCase().includes(q);
+      return catOk && qOk;
+    });
+
+    if (sortMode === "priceAsc") filtered.sort((a, b) => a.price - b.price);
+    else if (sortMode === "priceDesc") filtered.sort((a, b) => b.price - a.price);
+    else if (sortMode === "bonusDesc") filtered.sort((a, b) => b.bonus - a.bonus);
 
     document.getElementById("carsGrid").innerHTML = filtered.map(c => {
       const isOwned = ownedCars.includes(c.id);
@@ -913,8 +1181,8 @@
         <div class="item-card ${isOwned ? 'owned' : ''}">
           <div>
             <span class="region-tag" style="background:rgba(139,92,246,0.18); color:#c4b5fd;">🚘 ${c.cat}</span>
-            <h4 style="font-size:15px; color:${c.color}; margin:3px 0;">${c.name}</h4>
-            <div style="font-size:12px; color:var(--muted);">Maks. Hız: <b>${c.speed}</b> • Prestij Bonusu: <b style="color:var(--green)">+%${c.bonus} Gelir</b></div>
+            <h4 style="font-size:14.5px; color:${c.color}; margin:3px 0;">${c.name}</h4>
+            <div style="font-size:11.5px; color:var(--muted);">Maks. Hız: <b>${c.speed}</b> • Prestij Bonusu: <b style="color:var(--green)">+%${c.bonus} Gelir</b></div>
           </div>
           <div>
             <div style="display:flex; justify-content:space-between; font-size:12px; margin-bottom:8px; padding-top:8px; border-top:1px solid var(--border);">
@@ -932,7 +1200,7 @@
   }
 
   // =========================================================================
-  // 4. CANLI BORSA & KRİPTO
+  // 4. 35 CANLI BORSA, EMTİA & KRİPTO
   // =========================================================================
   function tradeStock(sym, qty) {
     const me = localAccounts[currentUser];
@@ -960,7 +1228,13 @@
   }
 
   function renderStocks(me) {
-    document.getElementById("stockBoard").innerHTML = Object.entries(stocks).map(([sym, st]) => {
+    if (!me) return;
+    const q = (document.getElementById("stockSearch")?.value || "").toLowerCase();
+    const entries = Object.entries(stocks).filter(([sym, st]) =>
+      !q || sym.toLowerCase().includes(q) || st.name.toLowerCase().includes(q)
+    );
+
+    document.getElementById("stockBoard").innerHTML = entries.map(([sym, st]) => {
       const prev = st.history[st.history.length - 2] || st.price;
       const diffPct = (((st.price - prev) / prev) * 100).toFixed(2);
       const isUp = st.price >= prev;
@@ -972,9 +1246,10 @@
           <div><b>${formatTL(st.price)}</b><div class="${isUp ? 'up' : 'down'}" style="font-size:11px;">${isUp ? '▲' : '▼'} %${Math.abs(diffPct)}</div></div>
           <div>Lot: <b>${owned}</b><div style="font-size:11px; color:var(--muted)">${formatTL(owned * st.price)}</div></div>
           <div style="display:flex; gap:4px; justify-content:flex-end;" onclick="event.stopPropagation()">
-            <button class="btn btn-green" style="padding:6px 8px; font-size:11px;" onclick="tradeStock('${sym}', 1)">+1</button>
-            <button class="btn btn-blue" style="padding:6px 8px; font-size:11px;" onclick="tradeStock('${sym}', 10)">+10</button>
-            <button class="btn btn-red" style="padding:6px 8px; font-size:11px;" onclick="tradeStock('${sym}', -999999)">Sat</button>
+            <button class="btn btn-green" style="padding:5px 7px; font-size:11px;" onclick="tradeStock('${sym}', 1)">+1</button>
+            <button class="btn btn-blue" style="padding:5px 7px; font-size:11px;" onclick="tradeStock('${sym}', 10)">+10</button>
+            <button class="btn btn-gold" style="padding:5px 7px; font-size:11px; width:auto;" onclick="tradeStock('${sym}', 100)">+100</button>
+            <button class="btn btn-red" style="padding:5px 7px; font-size:11px;" onclick="tradeStock('${sym}', -999999)">Sat</button>
           </div>
         </div>
       `;
@@ -1115,6 +1390,7 @@
 
   function renderHoldings() {
     const me = localAccounts[currentUser];
+    if (!me) return;
     const holdingsList = Object.values(onlineHoldings);
     if (!me.holding) {
       document.getElementById("noHoldingView").style.display = "block";
@@ -1185,7 +1461,7 @@
             <b style="color:${i===0?'var(--gold)':'var(--text)'}">#${i+1} ${p.username} ${isMe ? '(SEN)' : ''}</b>
             <span style="font-size:12px; color:var(--muted);"> (${p.company || 'Şirket'})</span>
             <div style="font-size:11.5px; color:#60a5fa; margin-top:3px;">
-              ${isOnline ? 'Çevrimiçi' : 'Son Görülme Az Önce'} • Holding: ${p.holding || 'Yok'} • Mülk: ${p.homesCount || 0} • Araç: ${p.carsCount || 0} • Kira: +${formatTL(p.passive || 0)}/sn
+              ${isOnline ? 'Çevrimiçi' : 'Son Görülme Az Önce'} • Holding: ${p.holding || 'Yok'} • Mülk: ${p.homesCount || 0}/150 • Araç: ${p.carsCount || 0}/75 • Kira: +${formatTL(p.passive || 0)}/sn
             </div>
           </div>
           <div style="text-align:right;">
@@ -1246,7 +1522,6 @@
       if (st.history.length > 35) st.history.shift();
     });
 
-    // Kendi güncel profilimizi listeye işle
     onlinePlayers[currentUser] = {
       username: me.username,
       company: me.company,
@@ -1262,7 +1537,6 @@
 
     renderAll();
 
-    // Her 3 saniyede bir ağı ve yerel kaydı otomatik güncelle
     tickCounter++;
     if (tickCounter % 3 === 0) {
       broadcastMyState(false);
