@@ -3,8 +3,120 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MÜTEAHHİT ONLINE ULTRA HARDCORE — Pazarlık Masası • 12 Banka • 1.000 Ev</title>
-  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <title>MÜTEAHHİT ONLINE — Piyango • Pazarlık Masası • 12 Banka • 1.000 Ev</title>
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js">
+  // =========================================================================
+  // 9. PİYANGO & KAZI KAZAN
+  // =========================================================================
+  function playLottery(cost, mult) {
+    const me = localAccounts[currentUser];
+    if (!me) return;
+    if (me.cash < cost) return toast("❌ Yetersiz bakiye! Bilet ücreti: " + formatTL(cost));
+
+    me.cash -= cost;
+    const roll = Math.random();
+    const box = document.getElementById("lotteryResultBox");
+    let winMsg = "";
+
+    if (roll < 0.03) {
+      const prize = Math.floor(cost * 18);
+      me.cash += prize;
+      me.rep = (me.rep || 0) + 12 * mult;
+      winMsg = `🎉 BÜYÜK İKRAMİYE! +${formatTL(prize)} ve +${12 * mult} ⭐ İtibar kazandın!`;
+      box.style.color = "#10b981";
+      box.style.borderColor = "#10b981";
+    } else if (roll < 0.14) {
+      const prize = Math.floor(cost * 5);
+      me.cash += prize;
+      me.rep = (me.rep || 0) + 5 * mult;
+      winMsg = `💰 Süper Ödül! +${formatTL(prize)} kazandın!`;
+      box.style.color = "#f5b942";
+      box.style.borderColor = "#f5b942";
+    } else if (roll < 0.34) {
+      const prize = Math.floor(cost * 2.2);
+      me.cash += prize;
+      winMsg = `✅ Kazandın! +${formatTL(prize)} hesabına yattı.`;
+      box.style.color = "#38bdf8";
+      box.style.borderColor = "#38bdf8";
+    } else if (roll < 0.50) {
+      const repAdd = Math.max(5, 4 * mult);
+      me.rep = (me.rep || 0) + repAdd;
+      me.creditScore = Math.min(1900, (me.creditScore || 1120) + 20);
+      winMsg = `⭐ Amorti & Prestij! +${repAdd} İtibar ve +20 Kredi Notu kazandın!`;
+      box.style.color = "#c4b5fd";
+      box.style.borderColor = "#8b5cf6";
+    } else if (roll < 0.65) {
+      me.cash += cost;
+      winMsg = `♻️ Amorti! Bilet paran iade edildi (+${formatTL(cost)}).`;
+      box.style.color = "#e2e8f0";
+      box.style.borderColor = "#64748b";
+    } else {
+      winMsg = `😢 Bu sefer çıkmadı (-${formatTL(cost)}). Şansını tekrar dene!`;
+      box.style.color = "#ef4444";
+      box.style.borderColor = "#ef4444";
+    }
+
+    box.innerText = winMsg;
+    toast(winMsg);
+    broadcastMyState(false);
+    renderAll();
+  }
+
+  function playScratch(cost) {
+    const me = localAccounts[currentUser];
+    if (!me) return;
+    if (me.cash < cost) return toast("❌ Yetersiz bakiye! Kart ücreti: " + formatTL(cost));
+
+    me.cash -= cost;
+    const symbols = ["🏗️", "🏠", "💎", "🚗", "💰"];
+    const r = Math.random();
+    let picked = [];
+    let prize = 0;
+
+    if (r < 0.08) {
+      const s = "💎";
+      picked = [s, s, s];
+      prize = cost * 8;
+    } else if (r < 0.28) {
+      const s = "💰";
+      picked = [s, s, s];
+      prize = cost * 3;
+    } else if (r < 0.50) {
+      const s = "🏠";
+      picked = [s, s, s];
+      prize = Math.floor(cost * 1.5);
+    } else {
+      picked = [
+        symbols[Math.floor(Math.random() * symbols.length)],
+        symbols[Math.floor(Math.random() * symbols.length)],
+        symbols[Math.floor(Math.random() * symbols.length)]
+      ];
+      if (picked[0] === picked[1] && picked[1] === picked[2]) {
+        picked[2] = picked[0] === "💎" ? "🏠" : "💎";
+      }
+    }
+
+    const grid = document.getElementById("scratchGrid");
+    grid.innerHTML = picked.map(sym =>
+      `<div style="background:var(--bg); border:1px solid ${prize>0?'#10b981':'var(--border)'}; border-radius:10px; padding:22px; text-align:center; font-size:28px;">${sym}</div>`
+    ).join("");
+
+    const msgEl = document.getElementById("scratchMsg");
+    if (prize > 0) {
+      me.cash += prize;
+      msgEl.style.color = "#10b981";
+      msgEl.innerHTML = `🎉 Tebrikler! 3 aynı sembol yakaladın: <b>+${formatTL(prize)}</b>`;
+      toast(`🪙 Kazı Kazan: +${formatTL(prize)} kazandın!`);
+    } else {
+      msgEl.style.color = "#ef4444";
+      msgEl.innerHTML = `Bu kartta eşleşme yok (-${formatTL(cost)}).`;
+    }
+
+    broadcastMyState(false);
+    renderAll();
+  }
+
+</script>
   <style>
     :root {
       --bg: #060910;
@@ -205,7 +317,7 @@
 <div id="authScreen">
   <div class="auth-card">
     <div class="auth-logo">
-      <h1>🏗️ MÜTEAHHİT ULTRA HARDCORE</h1>
+      <h1>🏗️ MÜTEAHHİT ONLINE</h1>
       <p>Alıcı Görüşmesi & Pazarlık • 12 Banka • 1.000 Ev • 150 Araç</p>
     </div>
     <div class="auth-tabs">
@@ -228,7 +340,7 @@
     <div class="auth-msg" id="authMsg"></div>
 
     <div class="info-box">
-      🔥 <b>Ultra Hardcore Kurallar:</b> Piyango kaldırıldı! Bitirdiğin binaları ve evleri satmak için önce <b>Alıcı Bulup Görüşme Randevusu</b> ayarlamalı ve pazarlık masasında anlaşmalısın. Vergiler ve kredi taksitleri acımasızdır!
+      🎯 <b>Dengeli & Piyangolu Sürüm:</b> Tüm özellikler aktif! <b>Piyango & Kazı Kazan</b> eklendi. Kredi faizleri, vergiler ve alıcı pazarlığı biraz daha oyuncu dostu hale getirildi.
     </div>
   </div>
 </div>
@@ -238,7 +350,7 @@
   <div class="brand">
     <h2>🏗️ MÜTEAHHİT ONLINE</h2>
     <span class="badge-live" id="netStatusBadge">● BAĞLANIYOR...</span>
-    <span class="badge-hard">💀 ULTRA HARDCORE</span>
+    <span class="badge-hard" style="background:rgba(245,185,66,0.2);color:#f5b942;border-color:rgba(245,185,66,0.5);">🎰 PİYANGOLU</span>
   </div>
   <div class="stats-bar">
     <div class="stat-pill"><span>MÜTEAHHİT</span><div id="uiPlayer">-</div></div>
@@ -261,6 +373,7 @@
   <button class="nav-btn" onclick="openTab('galeri', this)">🚘 150 Araç & Jet</button>
   <button class="nav-btn" onclick="openTab('borsa', this)">📈 35 Canlı Borsa</button>
   <button class="nav-btn" onclick="openTab('ortaklik', this)">🏢 Holding & Sohbet</button>
+  <button class="nav-btn" onclick="openTab('piyango', this)">🎰 Piyango & Kazı Kazan</button>
   <button class="nav-btn" onclick="openTab('siralama', this)">🏆 Zenginler Ligi</button>
 </nav>
 
@@ -279,7 +392,7 @@
           <div style="display:flex; flex-wrap:wrap; gap:8px; justify-content:space-between; align-items:center;">
             <span id="buildStatusText" style="font-size:12.5px; color:var(--muted);">120 ihaleden itibarının yettiği bir projeyi seç!</span>
             <div style="display:flex; gap:8px;">
-              <button class="btn btn-blue" id="btnHammer" onclick="manualWork()" disabled>🔨 Çalış (+%0.8)</button>
+              <button class="btn btn-blue" id="btnHammer" onclick="manualWork()" disabled>🔨 Çalış (+%1.5)</button>
               <button class="btn btn-purple" id="btnListProject" onclick="listFinishedProject()" style="display:none;">📋 Satış Portföyüne Al (Alıcı Ara)</button>
               <button class="btn btn-gold" id="btnRentProject" onclick="rentFinishedProject()" style="display:none;">🏢 Kiraya Bağla</button>
             </div>
@@ -334,7 +447,7 @@
             <span id="creditScoreBadge" style="font-size:13px; color:var(--cyan);">Findeks Kredi Notu: 1050 / 1900</span>
           </h3>
           <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-            * Hardcore Mod: Taksitler her <b>8 saniyede bir</b> otomatik tahsil edilir. Bakiye yetmezse <b>%7 gecikme cezası</b> işler ve Kredi Notun <b>-75 puan</b> düşer!
+            * Hardcore Mod: Taksitler her <b>12 saniyede bir</b> otomatik tahsil edilir. Bakiye yetmezse <b>%3 gecikme cezası</b> işler ve Kredi Notun <b>-30 puan</b> düşer.
           </p>
           <div id="activeLoansList"></div>
         </div>
@@ -342,7 +455,7 @@
         <div class="card">
           <h3>💰 Vadeli Mevduat Hesabı (Düşük Riskli Faiz)</h3>
           <p style="font-size:12px; color:var(--muted); margin-bottom:10px;">
-            Bankaya yatırdığın vadeli mevduat sana her saniye <b>%0.20</b> faiz kazandırır.
+            Bankaya yatırdığın vadeli mevduat sana her saniye <b>%0.30</b> faiz kazandırır.
           </p>
           <div style="background:var(--bg); padding:12px; border-radius:10px; border:1px solid var(--border); margin-bottom:10px; display:flex; justify-content:space-between; align-items:center;">
             <span>Vadeli Mevduat Bakiyesi:</span>
@@ -496,6 +609,44 @@
       <div id="leaderboardList"></div>
     </div>
   </section>
+
+  <!-- 9. PİYANGO & KAZI KAZAN -->
+  <section id="tab-piyango" class="section">
+    <div class="grid-2">
+      <div class="card">
+        <h3>🎰 Milli Müteahhit Piyangosu (Şans Çarkı)</h3>
+        <p style="font-size:12.5px; color:var(--muted); margin-bottom:14px;">
+          Şansını dene! Küçük bir bilet bedeliyle <b>Büyük İkramiye</b>, <b>İtibar Yıldızı</b> veya <b>Ücretsiz Kredi Notu</b> kazanabilirsin.
+        </p>
+        <div id="lotteryResultBox" style="background:var(--bg); border:1px dashed var(--gold); border-radius:12px; padding:18px; text-align:center; margin-bottom:14px; font-size:15px; font-weight:700; color:var(--gold);">
+          🎟️ Biletini seç ve çekilişi başlat!
+        </div>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
+          <button class="btn btn-green" onclick="playLottery(5000, 1)">🎟️ Çeyrek Bilet (5.000 ₺)</button>
+          <button class="btn btn-blue" onclick="playLottery(15000, 3)">🎫 Yarım Bilet (15.000 ₺)</button>
+          <button class="btn btn-purple" onclick="playLottery(40000, 8)">🏆 Tam Bilet (40.000 ₺)</button>
+          <button class="btn btn-gold" style="width:auto;" onclick="playLottery(100000, 22)">💎 VIP Çekiliş (100.000 ₺)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>🪙 Hızlı Kazı Kazan Kartı</h3>
+        <p style="font-size:12.5px; color:var(--muted); margin-bottom:14px;">
+          Kartı kazı, aynı 3 sembolü yakala ve nakit ödülü kap!
+        </p>
+        <div id="scratchGrid" style="display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-bottom:14px;">
+          <div style="background:var(--panel-2); border:1px solid var(--border); border-radius:10px; padding:22px; text-align:center; font-size:26px;">❓</div>
+          <div style="background:var(--panel-2); border:1px solid var(--border); border-radius:10px; padding:22px; text-align:center; font-size:26px;">❓</div>
+          <div style="background:var(--panel-2); border:1px solid var(--border); border-radius:10px; padding:22px; text-align:center; font-size:26px;">❓</div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <button class="btn btn-gold" style="flex:1;" onclick="playScratch(10000)">🪙 Kazı Kazan Oyna (10.000 ₺)</button>
+          <button class="btn btn-dark" onclick="playScratch(50000)">🔥 Altın Kart (50.000 ₺)</button>
+        </div>
+        <div id="scratchMsg" style="margin-top:12px; font-size:13px; text-align:center; color:var(--muted);"></div>
+      </div>
+    </div>
+  </section>
 </main>
 
 <script>
@@ -510,18 +661,18 @@
   // 1. 12 FARKLI BANKA & AĞIRLAŞTIRILMIŞ KREDİ PAKETLERİ
   // -------------------------------------------------------------------------
   const BANKS = [
-    { id: "b1",  name: "Ziraat Konut & Esnaf Bankası",    tag: "Kamu Bankası",       maxLoan: 90000,     rate: 0.22, installments: 10, reqRep: 0,    reqScore: 950,  color: "#ef4444" },
-    { id: "b2",  name: "Halkbank Müteahhit Destek",        tag: "Kamu Bankası",       maxLoan: 200000,    rate: 0.25, installments: 12, reqRep: 40,   reqScore: 1020, color: "#38bdf8" },
-    { id: "b3",  name: "VakıfBank Kentsel Dönüşüm",        tag: "Kamu Bankası",       maxLoan: 420000,    rate: 0.28, installments: 12, reqRep: 100,  reqScore: 1100, color: "#f59e0b" },
-    { id: "b4",  name: "Türkiye İş Bankası Ticari",        tag: "Özel Banka",         maxLoan: 850000,    rate: 0.30, installments: 14, reqRep: 220,  reqScore: 1180, color: "#3b82f6" },
-    { id: "b5",  name: "Garanti BBVA Proje Finansmanı",    tag: "Özel Banka",         maxLoan: 1700000,   rate: 0.33, installments: 15, reqRep: 420,  reqScore: 1250, color: "#10b981" },
-    { id: "b6",  name: "Akbank Kurumsal Yatırım",          tag: "Özel Banka",         maxLoan: 3000000,   rate: 0.35, installments: 16, reqRep: 750,  reqScore: 1320, color: "#dc2626" },
-    { id: "b7",  name: "Yapı Kredi İnşaat & Filo",         tag: "Özel Banka",         maxLoan: 5200000,   rate: 0.38, installments: 18, reqRep: 1200, reqScore: 1390, color: "#6366f1" },
-    { id: "b8",  name: "QNB Finansbank VIP Holding",       tag: "Yabancı Sermaye",    maxLoan: 9000000,   rate: 0.40, installments: 18, reqRep: 1900, reqScore: 1460, color: "#a855f7" },
-    { id: "b9",  name: "DenizBank Turizm & Marina",        tag: "Yabancı Sermaye",    maxLoan: 16000000,  rate: 0.42, installments: 20, reqRep: 2900, reqScore: 1530, color: "#06b6d4" },
-    { id: "b10", name: "TEB BNP Paribas Özel Bankacılık",  tag: "Avrupa Konsorsiyumu",maxLoan: 28000000,  rate: 0.44, installments: 20, reqRep: 4400, reqScore: 1600, color: "#14b8a6" },
-    { id: "b11", name: "Kuveyt Türk Katılım & Sukuk",      tag: "Katılım Finans",     maxLoan: 50000000,  rate: 0.41, installments: 22, reqRep: 6800, reqScore: 1680, color: "#22c55e" },
-    { id: "b12", name: "Swiss Global Investment Bank",     tag: "İsviçre Yatırım Fonu",maxLoan: 110000000,rate: 0.48, installments: 25, reqRep: 10500,reqScore: 1760, color: "#eab308" }
+    { id: "b1",  name: "Ziraat Konut & Esnaf Bankası",    tag: "Kamu Bankası",       maxLoan: 90000,     rate: 0.14, installments: 12, reqRep: 0,    reqScore: 950,  color: "#ef4444" },
+    { id: "b2",  name: "Halkbank Müteahhit Destek",        tag: "Kamu Bankası",       maxLoan: 200000,    rate: 0.16, installments: 14, reqRep: 40,   reqScore: 1020, color: "#38bdf8" },
+    { id: "b3",  name: "VakıfBank Kentsel Dönüşüm",        tag: "Kamu Bankası",       maxLoan: 420000,    rate: 0.18, installments: 14, reqRep: 100,  reqScore: 1100, color: "#f59e0b" },
+    { id: "b4",  name: "Türkiye İş Bankası Ticari",        tag: "Özel Banka",         maxLoan: 850000,    rate: 0.20, installments: 16, reqRep: 220,  reqScore: 1180, color: "#3b82f6" },
+    { id: "b5",  name: "Garanti BBVA Proje Finansmanı",    tag: "Özel Banka",         maxLoan: 1700000,   rate: 0.22, installments: 16, reqRep: 420,  reqScore: 1250, color: "#10b981" },
+    { id: "b6",  name: "Akbank Kurumsal Yatırım",          tag: "Özel Banka",         maxLoan: 3000000,   rate: 0.24, installments: 18, reqRep: 750,  reqScore: 1320, color: "#dc2626" },
+    { id: "b7",  name: "Yapı Kredi İnşaat & Filo",         tag: "Özel Banka",         maxLoan: 5200000,   rate: 0.26, installments: 20, reqRep: 1200, reqScore: 1390, color: "#6366f1" },
+    { id: "b8",  name: "QNB Finansbank VIP Holding",       tag: "Yabancı Sermaye",    maxLoan: 9000000,   rate: 0.28, installments: 20, reqRep: 1900, reqScore: 1460, color: "#a855f7" },
+    { id: "b9",  name: "DenizBank Turizm & Marina",        tag: "Yabancı Sermaye",    maxLoan: 16000000,  rate: 0.30, installments: 22, reqRep: 2900, reqScore: 1530, color: "#06b6d4" },
+    { id: "b10", name: "TEB BNP Paribas Özel Bankacılık",  tag: "Avrupa Konsorsiyumu",maxLoan: 28000000,  rate: 0.32, installments: 22, reqRep: 4400, reqScore: 1600, color: "#14b8a6" },
+    { id: "b11", name: "Kuveyt Türk Katılım & Sukuk",      tag: "Katılım Finans",     maxLoan: 50000000,  rate: 0.29, installments: 24, reqRep: 6800, reqScore: 1680, color: "#22c55e" },
+    { id: "b12", name: "Swiss Global Investment Bank",     tag: "İsviçre Yatırım Fonu",maxLoan: 110000000,rate: 0.34, installments: 26, reqRep: 10500,reqScore: 1760, color: "#eab308" }
   ];
 
   // -------------------------------------------------------------------------
@@ -982,9 +1133,9 @@
 
   function calcTaxPerCycle(me) {
     // Hardcore Vergi: Kira gelirinin %28'i + Araç başına 550 ₺ filo vergisi + Portföy emlak vergisi
-    const propTax = (me.passive || 0) * 0.28 * 12;
-    const carMaint = ((me.cars || []).length) * 550;
-    const invTax = ((me.sellableProjects || []).length) * 1200;
+    const propTax = (me.passive || 0) * 0.14 * 12;
+    const carMaint = ((me.cars || []).length) * 280;
+    const invTax = ((me.sellableProjects || []).length) * 600;
     const discount = me.holding ? 0.80 : 1.0;
     return Math.floor((propTax + carMaint + invTax) * discount);
   }
@@ -1065,10 +1216,10 @@
         username: u,
         pass: p,
         company: c,
-        cash: 22000,
+        cash: 45000,
         passive: 0,
         rep: 0,
-        creditScore: 1050,
+        creditScore: 1120,
         deposit: 0,
         loans: [],
         crew: [],
@@ -1182,7 +1333,7 @@
   function manualWork() {
     const me = localAccounts[currentUser];
     if (!me.activeProject || me.activeProject.progress >= 100) return;
-    me.activeProject.progress = Math.min(100, me.activeProject.progress + 0.8);
+    me.activeProject.progress = Math.min(100, me.activeProject.progress + 1.5);
     saveLocal();
     renderConstruction(me);
   }
@@ -1374,14 +1525,14 @@
     if (!asset) return;
 
     // İlan ve emlak danışmanlığı masrafı (%3)
-    const adCost = Math.max(1500, Math.floor(asset.baseValue * 0.03));
+    const adCost = Math.max(1500, Math.floor(asset.baseValue * 0.015));
     if (me.cash < adCost) return toast(`❌ Alıcı bulma & ilan masrafı için ${formatTL(adCost)} gerekli!`);
 
     me.cash -= adCost;
     me.buyerLeads = me.buyerLeads || [];
 
     // %25 ihtimalle alıcı çıkmayabilir (Hardcore)
-    if (Math.random() < 0.25) {
+    if (Math.random() < 0.10) {
       broadcastMyState(false);
       renderAll();
       return toast(`📉 İlan verildi (-${formatTL(adCost)}) ancak piyasada uygun alıcı bulunamadı. Tekrar deneyin!`);
@@ -1504,7 +1655,7 @@
       invHtml = `<p style="font-size:12.5px; color:var(--muted);">Satış portföyünde henüz tamamlanmış şantiye veya ev bulunmuyor. Önce bir inşaat bitir veya emlak satın al.</p>`;
     } else {
       invHtml += projList.map(p => {
-        const adCost = Math.max(1500, Math.floor(p.baseValue * 0.03));
+        const adCost = Math.max(1500, Math.floor(p.baseValue * 0.015));
         return `
           <div class="player-item">
             <div>
@@ -1520,7 +1671,7 @@
       }).join("");
 
       invHtml += ownedHomeObjs.slice(0, 20).map(h => {
-        const adCost = Math.max(1500, Math.floor(h.price * 0.03));
+        const adCost = Math.max(1500, Math.floor(h.price * 0.015));
         return `
           <div class="player-item">
             <div>
@@ -1690,7 +1841,7 @@
   function renderBank(me) {
     if (!me) return;
     document.getElementById("creditScoreBadge").innerText = `Findeks Kredi Notu: ${me.creditScore || 1050} / 1900`;
-    document.getElementById("depositBalanceTxt").innerText = `${formatTL(me.deposit || 0)} (+${formatTL((me.deposit || 0) * 0.0020)}/sn)`;
+    document.getElementById("depositBalanceTxt").innerText = `${formatTL(me.deposit || 0)} (+${formatTL((me.deposit || 0) * 0.0030)}/sn)`;
 
     const loans = me.loans || [];
     document.getElementById("activeLoansList").innerHTML = loans.length === 0
@@ -2193,7 +2344,7 @@
   function renderAll() {
     if (!currentUser || !localAccounts[currentUser]) return;
     const me = localAccounts[currentUser];
-    const depositInterest = Math.floor((me.deposit || 0) * 0.0020);
+    const depositInterest = Math.floor((me.deposit || 0) * 0.0030);
     const totalDebt = calcTotalDebt(me);
 
     document.getElementById("uiPlayer").innerText = `${me.username}`;
@@ -2227,7 +2378,7 @@
     const me = localAccounts[currentUser];
 
     // Kira + Vadeli Mevduat Faizi
-    const depositInterest = Math.floor((me.deposit || 0) * 0.0020);
+    const depositInterest = Math.floor((me.deposit || 0) * 0.0030);
     if ((me.passive || 0) + depositInterest > 0) {
       me.cash += (me.passive || 0) + depositInterest;
     }
@@ -2238,12 +2389,12 @@
         const cw = CREW_ITEMS.find(x => x.id === id);
         return sum + (cw ? cw.speedAdd : 0);
       }, 0);
-      me.activeProject.progress = Math.min(100, me.activeProject.progress + 0.45 + crewBonus);
+      me.activeProject.progress = Math.min(100, me.activeProject.progress + 0.85 + crewBonus);
     }
 
     // Ultra Hardcore borsa dalgalanması (Hafif ayı piyasası eğilimli)
     Object.values(stocks).forEach(st => {
-      const changePct = (Math.random() - 0.515) * 0.095;
+      const changePct = (Math.random() - 0.495) * 0.075;
       st.price = Math.max(5, Math.round(st.price * (1 + changePct) * 100) / 100);
       st.history.push(st.price);
       if (st.history.length > 35) st.history.shift();
@@ -2267,7 +2418,7 @@
     tickCounter++;
 
     // Her 8 saniyede bir Kredi Taksiti Tahsilatı
-    if (tickCounter % 8 === 0 && (me.loans || []).length > 0) {
+    if (tickCounter % 12 === 0 && (me.loans || []).length > 0) {
       for (let i = me.loans.length - 1; i >= 0; i--) {
         const loan = me.loans[i];
         const pay = Math.min(loan.remaining, loan.perInstallment);
@@ -2282,15 +2433,15 @@
           }
         } else {
           // Ağır gecikme cezası
-          loan.remaining = Math.round(loan.remaining * 1.07);
-          me.creditScore = Math.max(300, (me.creditScore || 1050) - 75);
-          toast(`⚠️ ${loan.bankName} taksiti ödenemedi! %7 Gecikme faizi & -75 Kredi Notu!`);
+          loan.remaining = Math.round(loan.remaining * 1.03);
+          me.creditScore = Math.max(300, (me.creditScore || 1120) - 30);
+          toast(`⚠️ ${loan.bankName} taksiti ödenemedi! %3 Gecikme faizi & -30 Kredi Notu!`);
         }
       }
     }
 
     // Her 12 saniyede bir Maliye Vergisi & Bakım Gideri
-    if (tickCounter % 12 === 0) {
+    if (tickCounter % 18 === 0) {
       const tax = calcTaxPerCycle(me);
       if (tax > 0) {
         me.cash = Math.max(0, me.cash - tax);
