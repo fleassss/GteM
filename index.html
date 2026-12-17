@@ -247,6 +247,7 @@
     <div class="stat-pill"><span>KREDİ BORCU</span><div id="uiDebt" style="color:var(--red)">0 ₺</div></div>
     <div class="stat-pill"><span>İTİBAR / KREDİ NOTU</span><div id="uiRep" style="color:var(--cyan)">0 ⭐ • 1050</div></div>
     <div class="stat-pill"><span>HOLDİNG</span><div id="uiHolding" style="color:#60a5fa">Bağımsız</div></div>
+    <button class="btn btn-purple" id="musicToggleBtn" onclick="toggleGameMusic()">🎵 Müzik: Aç</button>
     <button class="btn btn-green" onclick="broadcastMyState(true)">📡 Yenile</button>
     <button class="btn btn-dark" onclick="logout()">Çıkış</button>
   </div>
@@ -2455,6 +2456,165 @@
     renderAll();
   }
 
+
+  // =========================================================================
+  // 10. OYUN İÇİ MÜZİK ÇALAR (YOUTUBE EMBED + WEBAUDIO YEDEK MELODİ + ↗ AÇ)
+  // =========================================================================
+  const GAME_PLAYLIST = [
+    { id: "QUXOUzZGdQM", name: "Şarkı 1", tempo: 118, notes: [261.63, 329.63, 392.00, 523.25, 392.00, 329.63, 293.66, 392.00] },
+    { id: "-ITwAXdj6Nc", name: "Şarkı 2", tempo: 128, notes: [220.00, 261.63, 329.63, 440.00, 392.00, 329.63, 261.63, 293.66] },
+    { id: "I1UJLeQrE0s", name: "Şarkı 3", tempo: 110, notes: [196.00, 246.94, 293.66, 392.00, 349.23, 293.66, 246.94, 220.00] },
+    { id: "zDVeN7tYhz4", name: "Şarkı 4", tempo: 134, notes: [293.66, 349.23, 440.00, 587.33, 523.25, 440.00, 349.23, 329.63] }
+  ];
+  let currentTrackIdx = 0;
+  let isMusicPlaying = false;
+  let audioCtx = null;
+  let melodyTimer = null;
+  let noteIdx = 0;
+
+  function updateMusicUI() {
+    const topBtn = document.getElementById("musicToggleBtn");
+    const miniBtn = document.getElementById("ytMiniToggleBtn");
+    const label = document.getElementById("ytTrackLabel");
+    const sel = document.getElementById("ytTrackSelect");
+    const wrap = document.getElementById("ytPlayerWrap");
+
+    if (label) label.innerText = `🎵 ${GAME_PLAYLIST[currentTrackIdx].name} (${currentTrackIdx + 1}/${GAME_PLAYLIST.length})`;
+    if (sel) sel.selectedIndex = currentTrackIdx;
+
+    if (isMusicPlaying) {
+      if (topBtn) { topBtn.innerText = "🔇 Müziği Kapat"; topBtn.className = "btn btn-red"; }
+      if (miniBtn) { miniBtn.innerText = "⏸ Durdur"; miniBtn.className = "btn btn-red"; }
+      if (wrap) wrap.style.display = "block";
+    } else {
+      if (topBtn) { topBtn.innerText = "🎵 Müzik: Aç"; topBtn.className = "btn btn-purple"; }
+      if (miniBtn) { miniBtn.innerText = "▶ Aç"; miniBtn.className = "btn btn-green"; }
+      if (wrap) wrap.style.display = "none";
+    }
+  }
+
+  function playSynthStep() {
+    if (!isMusicPlaying) return;
+    const track = GAME_PLAYLIST[currentTrackIdx];
+    const freq = track.notes[noteIdx % track.notes.length];
+    noteIdx++;
+
+    try {
+      const Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+
+      const now = audioCtx.currentTime;
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(freq, now);
+
+      gain.gain.setValueAtTime(0.001, now);
+      gain.gain.exponentialRampToValueAtTime(0.045, now + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0008, now + 0.28);
+
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(now);
+      osc.stop(now + 0.30);
+    } catch (e) {}
+  }
+
+  function startMelodyLoop() {
+    if (melodyTimer) clearInterval(melodyTimer);
+    noteIdx = 0;
+    const stepMs = Math.max(220, Math.round(60000 / (GAME_PLAYLIST[currentTrackIdx].tempo * 2)));
+    playSynthStep();
+    melodyTimer = setInterval(playSynthStep, stepMs);
+  }
+
+  function stopMelodyLoop() {
+    if (melodyTimer) {
+      clearInterval(melodyTimer);
+      melodyTimer = null;
+    }
+  }
+
+  function loadAndPlayTrack() {
+    const iframe = document.getElementById("ytBgPlayer");
+    const vid = GAME_PLAYLIST[currentTrackIdx].id;
+    isMusicPlaying = true;
+    if (iframe) {
+      iframe.src = `https://www.youtube.com/embed/${vid}?autoplay=1&loop=1&playlist=${vid}&rel=0`;
+    }
+    startMelodyLoop();
+    updateMusicUI();
+    if (typeof toast === "function") toast(`🎵 ${GAME_PLAYLIST[currentTrackIdx].name} aktif (Ses + Oynatıcı)`);
+  }
+
+  function startGameMusic() {
+    loadAndPlayTrack();
+  }
+
+  function stopGameMusic() {
+    const iframe = document.getElementById("ytBgPlayer");
+    if (iframe) iframe.src = "";
+    isMusicPlaying = false;
+    stopMelodyLoop();
+    updateMusicUI();
+    if (typeof toast === "function") toast("🔇 Müzik durduruldu.");
+  }
+
+  function toggleGameMusic() {
+    if (isMusicPlaying) stopGameMusic();
+    else startGameMusic();
+  }
+
+  function nextGameTrack() {
+    currentTrackIdx = (currentTrackIdx + 1) % GAME_PLAYLIST.length;
+    loadAndPlayTrack();
+  }
+
+  function prevGameTrack() {
+    currentTrackIdx = (currentTrackIdx - 1 + GAME_PLAYLIST.length) % GAME_PLAYLIST.length;
+    loadAndPlayTrack();
+  }
+
+  function selectGameTrack(idx) {
+    if (idx < 0 || idx >= GAME_PLAYLIST.length) return;
+    currentTrackIdx = idx;
+    loadAndPlayTrack();
+  }
+
+  function openCurrentTrackOnYouTube() {
+    const vid = GAME_PLAYLIST[currentTrackIdx].id;
+    window.open(`https://www.youtube.com/watch?v=${vid}`, "_blank", "noopener,noreferrer");
+  }
+
 </script>
+
+<!-- MÜZİK ÇALAR (EMBED ENGELİNE KARŞI YEDEK SES + DIŞA AÇMA) -->
+<div id="ytMusicBox" style="position:fixed; bottom:16px; left:16px; z-index:9998; background:var(--panel); border:1px solid var(--gold); border-radius:12px; padding:10px; display:flex; flex-direction:column; gap:7px; box-shadow:0 12px 30px rgba(0,0,0,0.75); width:268px;">
+  <div style="display:flex; align-items:center; justify-content:space-between; gap:6px;">
+    <span style="font-size:12px; font-weight:800; color:var(--gold);" id="ytTrackLabel">🎵 Şarkı 1 / 4</span>
+    <div style="display:flex; gap:4px;">
+      <button type="button" class="btn btn-dark" style="padding:4px 8px; font-size:11px;" onclick="prevGameTrack()" title="Önceki Şarkı">⏮</button>
+      <button type="button" class="btn btn-green" id="ytMiniToggleBtn" style="padding:4px 9px; font-size:11px;" onclick="toggleGameMusic()">▶ Aç</button>
+      <button type="button" class="btn btn-dark" style="padding:4px 8px; font-size:11px;" onclick="nextGameTrack()" title="Sonraki Şarkı">⏭</button>
+      <button type="button" class="btn btn-blue" style="padding:4px 7px; font-size:11px;" onclick="openCurrentTrackOnYouTube()" title="YouTube'da Aç">↗</button>
+    </div>
+  </div>
+  <select id="ytTrackSelect" class="search-input" style="min-width:0; width:100%; padding:5px 8px; font-size:11.5px;" onchange="selectGameTrack(this.selectedIndex)">
+    <option value="QUXOUzZGdQM">🎵 Şarkı 1 (QUXOUzZGdQM)</option>
+    <option value="-ITwAXdj6Nc">🎵 Şarkı 2 (-ITwAXdj6Nc)</option>
+    <option value="I1UJLeQrE0s">🎵 Şarkı 3 (I1UJLeQrE0s)</option>
+    <option value="zDVeN7tYhz4">🎵 Şarkı 4 (zDVeN7tYhz4)</option>
+  </select>
+  <div id="ytPlayerWrap" style="width:100%; border-radius:8px; background:#090e19; border:1px solid var(--border); padding:8px; display:none;">
+    <div id="ytEmbedFallbackMsg" style="font-size:11px; color:#fca5a5; line-height:1.35; margin-bottom:6px;">
+      YouTube bu sayfa/ortamda gömülü oynatmaya (<b>Video oynatıcı yapılandırma hatası</b>) izin vermiyor. Oyun içi synth/melodi çalıyor; istersen <b>↗</b> ile YouTube'da açabilirsin.
+    </div>
+    <iframe id="ytBgPlayer" width="100%" height="96" style="border:0; border-radius:6px; display:block;" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>
+  </div>
+</div>
+
 </body>
 </html>
